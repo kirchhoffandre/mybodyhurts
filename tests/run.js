@@ -92,9 +92,10 @@ const run = (test) =>
       if (!ok)
         console.log(
           log
+            .trim()
             .split('\n')
-            .filter((l) => /FAIL|ERR|Error/.test(l))
-            .slice(0, 8)
+            .filter((l) => !/^ok /.test(l))
+            .slice(-25)
             .join('\n'),
         );
       done();

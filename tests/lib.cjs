@@ -23,6 +23,12 @@ exports.open = async (options = {}, inside = '') => {
       },
     });
   }, inside);
+  // SLOW=300 delays every picture by that many milliseconds, to find tests that only pass on fast machines
+  if (process.env.SLOW)
+    await p.addInitScript((ms) => {
+      const next = requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (f) => setTimeout(() => next(f), ms);
+    }, +process.env.SLOW);
   const t = Date.now();
   await p.goto(PAGE);
   await p.waitForSelector('#load', { state: 'hidden', timeout: 120000 });

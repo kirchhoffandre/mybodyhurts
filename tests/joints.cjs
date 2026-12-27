@@ -79,6 +79,7 @@ const sx = process.argv[2] || 'm',
       const s = __s();
       s.show(s.structs.find((m) => m.userData.id === id && m.userData.side === 'l'));
     }, id);
+    await p.waitForFunction(() => !app.move); // the camera has arrived
     await p.waitForTimeout(950);
     const c = await p.locator('#view canvas').boundingBox(),
       R = [];
@@ -86,11 +87,12 @@ const sx = process.argv[2] || 'm',
       for (let x = -48; x <= 48; x += 12) {
         R.push(
           await p.evaluate(
-            ([x, y]) => {
+            async ([x, y]) => {
               const c = document.querySelector('#view canvas');
               c.dispatchEvent(
                 new PointerEvent('pointermove', { clientX: x, clientY: y, pointerType: 'mouse', bubbles: true }),
               );
+              while (app.queued) await new Promise((done) => setTimeout(done, 5)); // the label comes with the next picture
               return document.querySelector('#hover').hidden ? '' : document.querySelector('#hover').textContent;
             },
             [c.x + c.width / 2 + x, c.y + c.height * 0.45 + y],

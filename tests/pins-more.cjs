@@ -27,8 +27,8 @@ const ok = (c, m, x = '') => {
   await p.keyboard.press('Enter');
   await w(1000);
   ok((await p.inputValue('#o-muscle')) === '100', 'find switches to deep muscles');
-  await p.screenshot({ path: process.cwd() + '/n1.png' });
   await p.locator('#toast button').click();
+  await p.screenshot({ path: process.cwd() + '/n1.png' });
   await w(200);
   let s = await S();
   ok(s.pins.length === 1 && s.pins[0].id === 'piriformis', 'mark it adds a pin on it', JSON.stringify(s.pins));
