@@ -1,26 +1,26 @@
-# My body hurts – Schmerzkarte
+# My body hurts
 
-Ein drehbares 3D-Modell des Körpers, auf dem du Schmerzstellen genau markieren und für den Arztbesuch zusammenfassen kannst.
+A 3D model of the body that you can turn, mark where it hurts, and summarise for a doctor's visit.
 
-- Männlicher und weiblicher Körper
-- Muskeln, Skelett, Bänder, Sehnen, Nerven, Faszien, Gelenke und große Blutgefäße, einzeln oder zusammen
-- Körper von vorn, von der Seite oder von oben aufschneiden
-- Schmerzstärke, Schmerzart, Ausstrahlung und Verlauf festhalten
-- Bild, Textbericht und einseitiges PDF für die Praxis
-- Namen auf Deutsch, Englisch und Latein
+- Male and female body
+- Muscles, skeleton, ligaments, tendons, nerves, fascia, joints and large blood vessels, alone or together
+- Cut the body open from the front, the side or above
+- Record how strong the pain is, what it feels like, where it spreads and how it changes over time
+- Picture, text report and one-page PDF for the doctor
+- Names in English, German and Latin
 
-## Öffnen
+## Open it
 
-`index.html` herunterladen und im Browser öffnen. Eine Installation ist nicht nötig. Beim Laden wird die 3D-Bibliothek Three.js aus dem Internet geholt.
+Download `index.html` and open it in a browser. There is nothing to install. The page loads the 3D library Three.js from the internet.
 
-## Daten
+## Your data
 
-Alle Eingaben bleiben im eigenen Browser. Die App schickt sie nirgendwohin.
+Everything you enter stays in your own browser. The app does not send it anywhere.
 
-## Wichtig
+## Important
 
-Die App stellt keine Diagnose. Sie nennt nur, was an einer Stelle häufig vorkommt. Formen und Lage sind vereinfacht, und die Texte sind nicht medizinisch geprüft. Im Notfall den Notruf wählen (112 in Europa).
+The app does not give a diagnosis. It only names what is common at a spot. Shapes and positions are simplified, and the texts have not been medically reviewed. In an emergency, call your emergency number (112 in Europe).
 
-## Prüfskript
+## Check script
 
-`node check/attachments.cjs` misst, ob Muskeln, Gelenke und Gefäße am Modell dort liegen, wo sie hingehören. Dafür wird Playwright gebraucht.
+`node check/attachments.cjs` measures whether muscles, joints and vessels sit where they belong on the model. It needs Playwright.
