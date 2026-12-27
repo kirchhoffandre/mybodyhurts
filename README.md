@@ -9,7 +9,17 @@ A 3D model of the body that you can turn, mark where it hurts, and summarise for
 - Picture, text report and one-page PDF for the doctor
 - Names in English, German and Latin
 
-## Open it
+## Use it
+
+Open **https://kirchhoffandre.github.io/mybodyhurts/**. To keep it like an app:
+
+- **iPhone or iPad:** in Safari, tap the share button, then "Add to Home Screen".
+- **Android:** in Chrome, tap "Install" in the side panel or in the browser menu.
+- **Computer:** in Chrome or Edge, use the install button in the address bar.
+
+It then works without internet and updates itself. The installed app may start empty: use "Save my data" in the browser first, then "Load my data" in the app.
+
+## Run it from the code
 
 You need [Node.js](https://nodejs.org) 22 or newer.
 
@@ -42,6 +52,8 @@ The app does not give a diagnosis. It only names what is common at a spot. Shape
 | `src/report` | Text report, picture and PDF |
 | `src/state.ts` | The values that more than one file changes |
 | `src/app.js` | Loads everything in the right order and starts the app |
+| `src/service-worker.js` | Keeps a copy on the device, so that the app opens without internet |
+| `public` | Icons and the description the phone reads when installing |
 | `tests` | Tests that use the app in a real browser |
 
 The 3D view uses [Three.js](https://threejs.org), the only library in the app.

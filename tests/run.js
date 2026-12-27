@@ -59,10 +59,12 @@ phone 390 664
 phone-female 320 568
 phone-peeling 390 664 f
 phone-explanations 390 664
-image-with-cut`.split('\n');
+image-with-cut
+install`.split('\n');
 
 mkdirSync(path.join(OUT, 'pdfs'), { recursive: true });
-execSync('npx vite build --mode test --logLevel warn', { cwd: path.join(HERE, '..'), stdio: 'inherit' });
+for (const mode of ['test', 'production'])
+  execSync(`npx vite build --mode ${mode} --logLevel warn`, { cwd: path.join(HERE, '..'), stdio: 'inherit' });
 
 const words = process.argv.slice(2),
   todo = TESTS.filter((t) => !words.length || words.some((w) => t.includes(w))),

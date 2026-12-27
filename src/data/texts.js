@@ -152,6 +152,12 @@ const UI = {
     vrem: 'Value removed',
     nopain: 'no pain',
     data: 'Your data',
+    inst: 'Put it on your home screen',
+    insttip:
+      'It then opens like an app and works without internet. If you have already marked spots here, save your data first: the installed app may start empty.',
+    instios: 'On an iPhone or iPad: tap the share button in Safari, then "Add to Home Screen".',
+    instgo: 'Install',
+    instok: 'Installed. You can open it from your home screen now.',
     datatip:
       'Everything is stored only in this browser. Save it as a file to keep a copy or to move it to another device. The file contains your health details and is not locked, so keep it somewhere safe.',
     bsave: 'Save my data',
@@ -444,6 +450,12 @@ const UI = {
     vrem: 'Wert entfernt',
     nopain: 'kein Schmerz',
     data: 'Meine Daten',
+    inst: 'Auf den Startbildschirm legen',
+    insttip:
+      'Dann öffnet sie sich wie eine App und läuft ohne Internet. Wenn du hier schon Stellen markiert hast, sichere vorher deine Daten: Die installierte App kann leer starten.',
+    instios: 'Auf iPhone oder iPad: In Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.',
+    instgo: 'Installieren',
+    instok: 'Installiert. Du kannst sie jetzt vom Startbildschirm öffnen.',
     datatip:
       'Alles wird nur in diesem Browser gespeichert. Als Datei sichern, um eine Kopie zu haben oder auf ein anderes Gerät umzuziehen. Die Datei enthält Gesundheitsangaben und ist nicht verschlüsselt, also sicher aufbewahren.',
     bsave: 'Daten sichern',

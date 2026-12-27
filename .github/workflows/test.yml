@@ -1,8 +1,9 @@
-name: Test
+name: Test and publish
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -21,14 +22,41 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run build:single
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: my-body-hurts-single-page
           path: dist-single/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: test-output
           path: tests/out
+
+  # Only after all tests have passed, and only once Pages is switched on: Settings > Pages > Source: GitHub Actions.
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then echo "on=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Not published: GitHub Pages is not switched on (Settings > Pages > Source: GitHub Actions)."; fi
+      - id: deploy
+        if: steps.pages.outputs.on == 'true'
+        uses: actions/deploy-pages@v5
