@@ -11,7 +11,16 @@ A 3D model of the body that you can turn, mark where it hurts, and summarise for
 
 ## Open it
 
-Download `index.html` and open it in a browser. There is nothing to install. The page loads the 3D library Three.js from the internet.
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Then open the address it prints.
+
+For one page that opens with a double-click, without a server or internet, run `npm run build:single` and open `dist-single/index.html`. GitHub also builds this page after every change: open the latest run under "Actions" and download `my-body-hurts-single-page`.
 
 ## Your data
 
@@ -21,6 +30,29 @@ Everything you enter stays in your own browser. The app does not send it anywher
 
 The app does not give a diagnosis. It only names what is common at a spot. Shapes and positions are simplified, and the texts have not been medically reviewed. In an emergency, call your emergency number (112 in Europe).
 
-## Check script
+## How the code is organised
 
-`node check/attachments.cjs` measures whether muscles, joints and vessels sit where they belong on the model. It needs Playwright.
+| Folder | What is in it |
+| --- | --- |
+| `src/data` | Names in three languages, what connects to what, conditions with their explanations and warning signs, nerves, vessels, screen texts |
+| `src/geometry` | The shapes: body, muscles, bones, ligaments, nerves, vessels, and the change to the female body |
+| `src/scene` | The 3D view: layers, camera, cutting the body open, picking and showing a part |
+| `src/pins` | Marked spots: saving, loading, moving, spreading pain |
+| `src/ui` | The panels, search, pain log, general conditions, backup |
+| `src/report` | Text report, picture and PDF |
+| `src/state.ts` | The values that more than one file changes |
+| `src/app.js` | Loads everything in the right order and starts the app |
+| `tests` | Tests that use the app in a real browser |
+
+The 3D view uses [Three.js](https://threejs.org), the only library in the app.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Runs the app while you work on it |
+| `npm run build` | Builds the app for a web server into `dist` |
+| `npm run build:single` | Builds the app as one page into `dist-single` |
+| `npm run typecheck` | Checks the TypeScript files |
+| `npm test` | Runs all tests; `npm test pdf` runs only those with "pdf" in the name. Once before the first run: `npx playwright install chromium` |
+| `npm run format` | Formats the code |

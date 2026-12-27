@@ -1,0 +1,96 @@
+const L = require('./lib.cjs');
+let bad = 0;
+const ok = (c, m, x = '') => {
+  if (!c) bad++;
+  console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : x);
+};
+(async () => {
+  const { b, p } = await L.open();
+  const H = () => p.evaluate(() => JSON.parse(localStorage['bodyPainMap.v1'] || '{}').hist),
+    w = (t) => p.waitForTimeout(t),
+    ready = () => p.waitForSelector('#load', { state: 'hidden' }),
+    rep = async () => {
+      await p.click('#txt');
+      const t = await p.inputValue('#rep');
+      await p.click('#txtx');
+      return t;
+    };
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.click('[data-l=en]');
+  ok(!/Medicines|Allergies|operations/.test(await rep()), 'unanswered is not mentioned');
+  await p.click('#histh');
+  await p.locator('#l_alg button').click();
+  let t = await rep();
+  ok(/Allergies:\n   - none known/.test(t) && !/Medicines:/.test(t), 'none known reported', t);
+  await p.fill('#a_alg', 'Penicillin');
+  await p.fill('#b_alg', 'rash');
+  await p.keyboard.press('Enter');
+  let h = await H();
+  ok(!h.alg.none && h.alg.items.length === 1, 'adding replaces none');
+  await p.fill('#a_alg', 'penicillin');
+  await p.fill('#b_alg', 'Rash');
+  await p.click('#add_alg');
+  ok((await H()).alg.items.length === 1, 'no repeats');
+  await p.fill('#a_med', 'Ibuprofen <b>x</b>');
+  await p.fill('#b_med', '400 mg, twice a day');
+  await p.click('#add_med');
+  await p.fill('#a_med', 'Metformin');
+  await p.click('#add_med');
+  await p.fill('#a_ops', 'Knee operation');
+  await p.fill('#b_ops', '2019');
+  t = await rep();
+  ok(/- Knee operation \(2019\)/.test(t), 'typed but not added still reported', t);
+  ok(/- Ibuprofen <b>x<\/b> \(400 mg, twice a day\)\n   - Metformin/.test(t), 'medicines in report', t);
+  await p.locator('aside').screenshot({ path: process.cwd() + '/k1.png' });
+  await p.click('#cams [data-t=front]');
+  await w(1200);
+  await p.mouse.click(440, 330);
+  await w(300);
+  await p.click('#save');
+  t = await rep();
+  ok(t.indexOf('Past operations:') < t.indexOf('1. '), 'above pins');
+  await p.fill('#a_ops', 'Appendix ' + 'long words here '.repeat(6));
+  await p.click('#genh');
+  await p.locator('#genlist button', { hasText: 'Gout' }).click();
+  const [d] = await Promise.all([p.waitForEvent('download'), p.click('#png')]);
+  await d.saveAs(process.cwd() + '/export4.png');
+  await p.click('#pngx');
+  h = await H();
+  ok(h.ops.items.length === 2, 'picture takes typed entry');
+  await p.locator('#l_med button').first().click();
+  ok((await H()).med.items.length === 1, 'remove');
+  await p.click('#toast button');
+  h = await H();
+  ok(h.med.items.length === 2 && /^Ibu/.test(h.med.items[0].a), 'undo in place');
+  await p.click('#clear');
+  await p.click('#clearyes');
+  ok((await H()).med.items.length === 2, 'clearing pins keeps them');
+  await p.reload();
+  await ready();
+  ok(/\(5\)/.test(await p.textContent('#histh')), 'survives reload', await p.textContent('#histh'));
+  await p.click('[data-l=de]');
+  ok(/Frühere Operationen:/.test(await rep()), 'German');
+  await p.evaluate(() => {
+    const d = JSON.parse(localStorage['bodyPainMap.v1']);
+    d.hist = { med: 5, alg: { none: true, items: [null, { a: 7 }, { a: ' ' }] }, ops: { items: 'x' } };
+    localStorage['bodyPainMap.v1'] = JSON.stringify(d);
+  });
+  await p.reload();
+  await ready();
+  ok(!/\(/.test(await p.textContent('#histh')) && /keine bekannt/.test(await rep()), 'broken data ignored');
+  await p.evaluate(() => {
+    const d = JSON.parse(localStorage['bodyPainMap.v1']);
+    delete d.hist;
+    localStorage['bodyPainMap.v1'] = JSON.stringify(d);
+  });
+  await p.reload();
+  await ready();
+  ok(!/Allergien:/.test(await rep()), 'older saves load');
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.click('#histh');
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll on phone');
+  ok(!errs.length, 'no page errors', errs.join());
+  console.log(bad ? bad + ' FAILED' : 'ALL OK');
+  await b.close();
+})();
