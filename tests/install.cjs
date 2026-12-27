@@ -18,7 +18,7 @@ const TYPES = {
 };
 
 (async () => {
-  // served from a folder below the address, as on GitHub Pages
+  // served from a folder below the address, which also covers running at the top
   const site = path.join(process.cwd(), 'site');
   fs.rmSync(site, { recursive: true, force: true });
   fs.cpSync(path.join(__dirname, '../dist'), site, { recursive: true });

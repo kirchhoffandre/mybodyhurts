@@ -1,4 +1,4 @@
-name: Test and publish
+name: Test
 
 on:
   push:
@@ -30,9 +30,6 @@ jobs:
       - run: npm test install
         env:
           WORKERS: 1
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
 
   # All tests, spread over several machines: without a graphics card, only one 3D page at a time is reliable.
   test:
@@ -59,20 +56,3 @@ jobs:
         with:
           name: test-output-${{ matrix.part }}
           path: tests/out
-
-  # Needs Pages to be switched on: Settings > Pages > Source: GitHub Actions.
-  publish:
-    needs: [build, test]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    concurrency: pages
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5

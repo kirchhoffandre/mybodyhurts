@@ -9,15 +9,19 @@ A 3D model of the body that you can turn, mark where it hurts, and summarise for
 - Picture, text report and one-page PDF for the doctor
 - Names in English, German and Latin
 
-## Use it
+## Install it
 
-Open **https://kirchhoffandre.github.io/mybodyhurts/**. To keep it like an app:
+The app has no public address yet. Once it runs on a web server, it can be kept like an app:
 
 - **iPhone or iPad:** in Safari, tap the share button, then "Add to Home Screen".
 - **Android:** in Chrome, tap "Install" in the side panel or in the browser menu.
 - **Computer:** in Chrome or Edge, use the install button in the address bar.
 
 It then works without internet and updates itself. The installed app may start empty: use "Save my data" in the browser first, then "Load my data" in the app.
+
+## Put it on the web
+
+`npm run build` puts everything into `dist`, which any web server can serve. On Vercel, import this repository: the build command is `npm run build` and the output directory is `dist`. No server code and no environment variables are needed.
 
 ## Run it from the code
 
