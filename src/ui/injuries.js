@@ -1,3 +1,4 @@
+import { suggestButton } from './suggest.js';
 import { state } from '../state.ts';
 import { ui } from '../data/texts.js';
 import { INJ, injName } from '../data/conditions.js';
@@ -47,6 +48,7 @@ export function infoBox(id) {
   add(ui('help'), ui('h' + e.u), tone(e.u));
   for (const k of [...e.x].sort((a, b) => 'EUST'.indexOf(WARN[a].u) - 'EUST'.indexOf(WARN[b].u)))
     if (!WARN[k].sx || WARN[k].sx === (INJ[id].sx || state.sex)) add(ui('x' + WARN[k].u), WARN[k][L], tone(WARN[k].u));
+  d.append(...suggestButton(injName(id)));
   return d;
 }
 function suggestion(id) {

@@ -63,7 +63,8 @@ phone-female 320 568
 phone-peeling 390 664 f
 phone-explanations 390 664
 image-with-cut
-install`.split('\n');
+install
+suggest`.split('\n');
 
 mkdirSync(path.join(OUT, 'pdfs'), { recursive: true });
 for (const mode of ['test', 'production'])

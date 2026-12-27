@@ -21,7 +21,15 @@ It then works without internet and updates itself. The installed app may start e
 
 ## Put it on the web
 
-`npm run build` puts everything into `dist`, which any web server can serve. On Vercel, import this repository: the build command is `npm run build` and the output directory is `dist`. No server code and no environment variables are needed.
+`npm run build` puts everything into `dist`, which any web server can serve. On Vercel, import this repository: the build command is `npm run build` and the output directory is `dist`. The app itself needs no settings.
+
+### The suggestion form
+
+People can suggest corrections and missing things without an account. Each suggestion becomes an issue in a private GitHub repository. The form appears only once this is set up:
+
+1. Create a **private** repository for the suggestions, for example `mybodyhurts-suggestions`. Private matters: people may write health details even when asked not to.
+2. On GitHub, create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only that repository, with the permission **Issues: Read and write**.
+3. In Vercel, under Settings > Environment Variables, add `SUGGESTIONS_REPO` (`owner/name`) and `SUGGESTIONS_TOKEN`, then deploy again.
 
 ## Run it from the code
 
@@ -38,7 +46,7 @@ For one page that opens with a double-click, without a server or internet, run `
 
 ## Your data
 
-Everything you enter stays in your own browser. The app does not send it anywhere.
+Your marked spots, notes and health details stay in your own browser. The only thing the app ever sends is a suggestion you write in the suggestion form: that text, its topic and the language.
 
 ## Important
 
@@ -57,6 +65,7 @@ The app does not give a diagnosis. It only names what is common at a spot. Shape
 | `src/state.ts` | The values that more than one file changes |
 | `src/app.js` | Loads everything in the right order and starts the app |
 | `src/service-worker.js` | Keeps a copy on the device, so that the app opens without internet |
+| `api/suggest.js` | Receives the suggestion form on Vercel |
 | `public` | Icons and the description the phone reads when installing |
 | `tests` | Tests that use the app in a real browser |
 

@@ -1075,3 +1075,23 @@ dialog textarea {
     min-height: 36px;
   }
 }
+#dsug textarea {
+  width: 100%;
+  margin-top: 0;
+  height: 22dvh;
+  min-height: 90px;
+  font: inherit;
+}
+#sugkind {
+  margin-top: 12px;
+}
+#sugabout {
+  font-weight: 650;
+  margin: 10px 0 0;
+}
+.sugbtn {
+  margin-top: 6px;
+  padding: 4px 10px;
+  min-height: 34px;
+  font-size: 13px;
+}
