@@ -62,7 +62,7 @@ jobs:
 
   # Needs Pages to be switched on: Settings > Pages > Source: GitHub Actions.
   publish:
-    needs: build
+    needs: [build, test]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
