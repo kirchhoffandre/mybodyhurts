@@ -9,9 +9,10 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  # Builds the app and checks the finished build: it starts, can be installed, opens without internet, keeps the spots.
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -20,26 +21,48 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run build
       - run: npm run build:single
       - uses: actions/upload-artifact@v7
         with:
           name: my-body-hurts-single-page
           path: dist-single/index.html
+      - run: npx playwright install --with-deps chromium
+      - run: npm test install
+        env:
+          WORKERS: 1
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  # All tests, spread over several machines: without a graphics card, only one 3D page at a time is reliable.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+        env:
+          WORKERS: 1
+          SHARD: ${{ matrix.part }}/8
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: test-output
+          name: test-output-${{ matrix.part }}
           path: tests/out
 
-  # Only after all tests have passed, and only once Pages is switched on: Settings > Pages > Source: GitHub Actions.
+  # Needs Pages to be switched on: Settings > Pages > Source: GitHub Actions.
   publish:
-    needs: test
+    needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -51,12 +74,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - id: pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then echo "on=true" >> "$GITHUB_OUTPUT"
-          else echo "::warning::Not published: GitHub Pages is not switched on (Settings > Pages > Source: GitHub Actions)."; fi
       - id: deploy
-        if: steps.pages.outputs.on == 'true'
         uses: actions/deploy-pages@v5

@@ -9,6 +9,7 @@ exports.open = async (options = {}, inside = '') => {
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
   const c = await b.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true, ...options });
+  c.setDefaultTimeout(90000); // machines without a graphics card need long for a picture
   const p = await c.newPage();
   p.on('console', (m) => /GPU stall/.test(m.text()) || console.log('LOG', m.type(), m.text().slice(0, 400)));
   p.on('pageerror', (e) => console.log('ERR', e.stack.slice(0, 600)));

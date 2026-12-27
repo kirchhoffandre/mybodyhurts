@@ -1,4 +1,7 @@
-/** Builds the app and runs all tests, a few at a time. `npm test pdf phone` runs only tests with these words in the name. */
+/**
+ * Builds the app and runs all tests, a few at a time. `npm test pdf phone` runs only tests with these words in the name.
+ * WORKERS=1 runs one at a time, for slow machines. SHARD=2/8 runs the second of eight parts.
+ */
 import { spawn, execSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -67,7 +70,8 @@ for (const mode of ['test', 'production'])
   execSync(`npx vite build --mode ${mode} --logLevel warn`, { cwd: path.join(HERE, '..'), stdio: 'inherit' });
 
 const words = process.argv.slice(2),
-  todo = TESTS.filter((t) => !words.length || words.some((w) => t.includes(w))),
+  [part, parts] = (process.env.SHARD || '1/1').split('/').map(Number),
+  todo = TESTS.filter((t, i) => i % parts === part - 1 && (!words.length || words.some((w) => t.includes(w)))),
   failed = [];
 let missing = todo.length ? 0 : 1;
 
@@ -76,7 +80,7 @@ const run = (test) =>
     const [name, ...args] = test.split(' '),
       t = Date.now();
     let log = '';
-    const child = spawn('node', [path.join(HERE, name + '.cjs'), ...args], { cwd: OUT, timeout: 240000 });
+    const child = spawn('node', [path.join(HERE, name + '.cjs'), ...args], { cwd: OUT, timeout: 420000 });
     child.stdout.on('data', (d) => (log += d));
     child.stderr.on('data', (d) => (log += d));
     child.on('close', (code) => {
@@ -100,7 +104,7 @@ const run = (test) =>
 const worker = async () => {
   while (todo.length) await run(todo.shift());
 };
-await Promise.all(Array.from({ length: Math.max(1, Math.min(4, availableParallelism())) }, worker));
+await Promise.all(Array.from({ length: +process.env.WORKERS || Math.min(4, availableParallelism()) }, worker));
 if (missing) console.log('No test has that name.');
 console.log(failed.length ? `${failed.length} FAILED: ${failed.join(', ')}` : missing ? '' : 'ALL OK');
 process.exitCode = failed.length || missing ? 1 : 0;

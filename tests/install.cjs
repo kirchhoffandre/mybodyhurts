@@ -36,6 +36,7 @@ const TYPES = {
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
   const c = await b.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+  c.setDefaultTimeout(90000);
   const p = await c.newPage();
   p.on('pageerror', (e) => console.log('ERR', e.stack.slice(0, 400)));
   const ready = () => p.waitForSelector('#load', { state: 'hidden', timeout: 60000 });
