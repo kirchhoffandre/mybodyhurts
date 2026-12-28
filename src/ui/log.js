@@ -4,6 +4,7 @@ import { label } from '../data/names.js';
 import { injName } from '../data/conditions.js';
 import { $ } from '../scene/view.js';
 import { peelUI } from '../scene/layers.js';
+import { sexUI } from '../scene/figure.js';
 import { css } from '../pins/store.js';
 import { lineText } from '../pins/spread.js';
 import { syncPins } from '../pins/markers.js';
@@ -15,8 +16,7 @@ import { genUI, histUI } from './health.js';
 
 export function logUI() {
   $('logt').textContent = `${ui('log')}${state.pins.length ? ` (${state.pins.length})` : ''}`;
-  $('none').hidden = state.pins.length > 0;
-  $('clear').hidden = !state.pins.length;
+  $('spots').hidden = !state.pins.length;
   $('log').replaceChildren(
     ...state.pins.map((p, i) => {
       const li = document.createElement('li'),
@@ -79,6 +79,7 @@ export function setLang(l) {
   for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.l === l);
   $('hover').hidden = true;
   $('sex').setAttribute('aria-label', ui('body'));
+  sexUI();
   peelUI();
   findUI();
   if (!$('list').hidden) browse(true);

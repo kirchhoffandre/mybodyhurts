@@ -59,7 +59,7 @@ import './report/text.js';
 import './report/image.js';
 import './report/pdf.js';
 import './ui/files.js';
-import { SHEET } from './ui/sheet.js';
+import './ui/sheet.js';
 import { wire } from './ui/wire.js';
 
 function loop_(now) {
@@ -87,7 +87,6 @@ export async function start() {
     return;
   }
   restore();
-  $('layers').open = !SHEET.matches;
   state.haloTex = haloTexture();
   state.pinGeo = new THREE.SphereGeometry(1, 28, 20);
   state.pinGroup = new THREE.Group();

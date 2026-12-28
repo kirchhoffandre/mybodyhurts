@@ -8,7 +8,7 @@ const ok = (c, t, x = '') => {
   console.log(c ? 'ok  ' : 'FAIL', t, c ? '' : x);
 };
 (async () => {
-  const { b, p } = await L.open({ viewport: { width: W, height: 664 }, hasTouch: true, isMobile: true });
+  const { b, p } = await L.open({ first: true, viewport: { width: W, height: 664 }, hasTouch: true, isMobile: true });
   await p.tap(`[data-l=${lang}]`);
   const still = () => p.waitForFunction(() => !app.move && !app.dirty),
     view = () =>
@@ -54,7 +54,7 @@ const ok = (c, t, x = '') => {
   // a wide font, so that the result does not depend on the fonts of the machine
   await p.addStyleTag({ content: "* { font-family: 'DejaVu Sans', Verdana, sans-serif !important }" });
   const fits = await p.evaluate(() => {
-    const r = [...document.querySelectorAll('.acts button, h1')].map((e) => e.getBoundingClientRect());
+    const r = [...document.querySelectorAll('.acts summary, h1')].map((e) => e.getBoundingClientRect());
     return (
       document.documentElement.scrollWidth <= innerWidth &&
       r.every((q) => q.left >= 0 && q.right <= innerWidth && q.height < 45)

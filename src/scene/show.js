@@ -233,7 +233,7 @@ export function show(m, inj, ten = false) {
   if (best.h)
     toast(
       inj ? injName(inj, injSide(inj, m)) : label(E ? tenName(u.id) : u.id, u.side),
-      () => drop(best.h, inj),
+      () => drop(best.h, inj, true),
       ui('mark'),
     );
   return best.n;

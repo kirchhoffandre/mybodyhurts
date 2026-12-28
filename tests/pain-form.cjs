@@ -17,7 +17,16 @@ const ok = (c, m, x = '') => {
     top = (q) => p.locator(q).evaluate((e) => e.getBoundingClientRect().top);
   await p.tap('[data-l=en]');
   await w(500);
-  await tap(205, 215); // chest
+  const at = (x, y) =>
+    p.evaluate(
+      ([x, y]) => {
+        const v = new app.THREE.Vector3(x, y, 0.1).project(app.camera),
+          r = app.view.getBoundingClientRect();
+        return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
+      },
+      [x, y],
+    );
+  await tap(...(await at(0.09, 1.33))); // chest
   ok(/heart/.test(await p.textContent('#chest')), 'chest note');
   await p.screenshot({ path: 'pf1.png' });
   const aside = await p.locator('aside').evaluate((e) => e.getBoundingClientRect().bottom);
@@ -80,7 +89,9 @@ const ok = (c, m, x = '') => {
   await p.tap('#save');
   ok((await S())[0].v === 5 && (await S())[0].ser.length === 1, 'saved with one value');
   // anything entered keeps a new spot
-  await tap(170, 400);
+  await p.tap('#cams [data-t=reset]');
+  await w(1300);
+  await tap(...(await at(-0.1, 0.75))); // thigh
   await p.tap('[data-k=dull]');
   await p.tap('#close');
   const s = await S();

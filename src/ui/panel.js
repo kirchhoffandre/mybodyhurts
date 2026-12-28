@@ -7,7 +7,7 @@ import { nerveLine } from '../data/nerve-supply.js';
 import { DOES, MOVES } from '../data/movements.js';
 import { TRAILS, trailName } from '../data/chains.js';
 import { connWord, connects, linksOf } from '../data/links.js';
-import { structs } from '../scene/structs.js';
+import { op, structs } from '../scene/structs.js';
 import { $, reduced } from '../scene/view.js';
 import { PRESET, absent, applyOpacity, below, setOps, shown, solid } from '../scene/layers.js';
 import { cutOff } from '../scene/cut.js';
@@ -54,13 +54,15 @@ export function commit() {
   if (face() !== was) state.sel.ed = Date.now();
   persist();
 }
-export function open(p, fresh = false) {
+let named = false;
+export function open(p, fresh = false, byName = false) {
+  named = byName;
   if (moving) setMoving(false);
   if (tracing) setTracing(false);
   closeSheet();
   const m =
     !fresh && p.layer !== 'skin' && structs.find((q) => q.userData.id === bare(p.id) && q.userData.side === p.side);
-  if (m && (!shown(m) || solid(m) < 40)) reveal(m);
+  if (m && (!shown(m) || solid(m) < 40 || (op.skin > 60 && !state.solo))) reveal(m);
   if (state.sel && state.sel !== p) commit();
   state.sel = p;
   state.isNew = fresh;
@@ -90,6 +92,7 @@ export function closeEntry() {
   const p = state.sel,
     empty =
       state.isNew &&
+      !named &&
       draft.v == null &&
       !draft.types.length &&
       !draft.notes.trim() &&

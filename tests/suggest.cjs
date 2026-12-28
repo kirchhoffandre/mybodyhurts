@@ -103,7 +103,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 
   ok(!(await p.isVisible('#suggo')), 'no form where nobody would receive it');
   setUp(true);
   await go();
+  await p.tap('#who');
   await p.tap('[data-l=de]');
+  await p.tap('#who');
   await p.tap('#suggo');
   ok((await p.innerText('#sugsend')) === 'Senden', 'form opens, in German');
   await p.tap('#sugsend');
@@ -127,7 +129,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 
   );
 
   // from an explanation
+  await p.tap('#who');
   await p.tap('[data-l=en]');
+  await p.tap('#who');
   await p.fill('#find', 'tennis elbow');
   await p.locator('#found button').first().tap();
   await p.waitForTimeout(1200);

@@ -68,7 +68,9 @@ const TYPES = {
       }),
     ),
   );
+  await p.click('#who');
   await p.click('[data-l=de]');
+  await p.click('#who');
   ok((await p.innerText('#instgo')) === 'Installieren', 'install button appears, in German');
   ok(!(await p.isVisible('#instios')), 'no iPhone hint on other phones');
   await p.screenshot({ path: 'install.png' });

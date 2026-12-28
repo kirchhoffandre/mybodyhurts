@@ -35,7 +35,8 @@ export interface State {
 
 export const state: State = {
   // data/texts.js
-  lang: 'all',
+  /** German for browsers set to German, else English, until the person chooses */
+  lang: navigator.language.startsWith('de') ? 'de' : 'en',
 
   // geometry/figure.js
   /** The model is built once, in the male shape. The female shape is a smooth change of that space, so skin, muscles, bones and
