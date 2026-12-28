@@ -29,7 +29,7 @@ export const tissue = (id, layer) =>
                       : layer in BASIC
                         ? layer
                         : 'skin';
-/** What is common around a pin, nearest first. */
+/** What is common around a pin, nearest first: all of it, and split into injuries (i) and conditions (c). */
 export function common(p) {
   const q = [Math.abs(p.p[0]), p.p[1], p.p[2]],
     under = p.under.map((u) => u[0]),
@@ -53,5 +53,5 @@ export function common(p) {
   }
   near.sort((a, b) => a[1] - b[1]);
   const ids = [...near.map((a) => a[0]), ...BASIC[tissue(p.id, p.layer)]];
-  return { i: ids.filter((id) => INJ[id].k === 'i'), c: ids.filter((id) => INJ[id].k === 'c') };
+  return { all: ids, i: ids.filter((id) => INJ[id].k === 'i'), c: ids.filter((id) => INJ[id].k === 'c') };
 }
