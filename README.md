@@ -6,6 +6,7 @@ A 3D model of the body that you can turn, mark where it hurts, and summarise for
 - Muscles, skeleton, ligaments, tendons, nerves, fascia, joints and large blood vessels, alone or together
 - Cut the body open from the front, the side or above
 - Record how strong the pain is, what it feels like, where it spreads and how it changes over time
+- Read what is common at a spot, when to get help and what usually helps
 - Picture, text report and one-page PDF for the doctor
 - Names in English, German and Latin
 
@@ -51,13 +52,13 @@ Your marked spots, notes and health details stay in your own browser. The only t
 
 ## Important
 
-The app does not give a diagnosis. It only names what is common at a spot. Shapes and positions are simplified, and the texts have not been medically reviewed. In an emergency, call your emergency number (112 in Europe).
+The app does not give a diagnosis or a treatment plan. It only names what is common at a spot and what usually helps. Shapes and positions are simplified, and the texts have not been medically reviewed. In an emergency, call your emergency number (112 in Europe).
 
 ## How the code is organised
 
 | Folder | What is in it |
 | --- | --- |
-| `src/data` | Names in three languages, what connects to what, conditions with their explanations and warning signs, nerves, vessels, screen texts |
+| `src/data` | Names in three languages, what connects to what, conditions with their explanations, warning signs and what usually helps, nerves, vessels, screen texts |
 | `src/geometry` | The shapes: body, muscles, bones, ligaments, nerves, vessels, and the change to the female body |
 | `src/scene` | The 3D view: layers, camera, cutting the body open, picking and showing a part |
 | `src/pins` | Marked spots: saving, loading, moving, spreading pain |

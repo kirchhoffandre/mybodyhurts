@@ -3,6 +3,7 @@ import { state } from '../state.ts';
 import { ui } from '../data/texts.js';
 import { INJ, injName } from '../data/conditions.js';
 import { INFO, WARN } from '../data/condition-info.js';
+import { AID } from '../data/condition-help.js';
 import { common } from '../data/lookup.js';
 import { region } from '../geometry/regions.js';
 import { $ } from '../scene/view.js';
@@ -48,6 +49,7 @@ export function infoBox(id) {
   add(ui('help'), ui('h' + e.u), tone(e.u));
   for (const k of [...e.x].sort((a, b) => 'EUST'.indexOf(WARN[a].u) - 'EUST'.indexOf(WARN[b].u)))
     if (!WARN[k].sx || WARN[k].sx === (INJ[id].sx || state.sex)) add(ui('x' + WARN[k].u), WARN[k][L], tone(WARN[k].u));
+  add(ui('aid'), AID[id][L]);
   d.append(...suggestButton(injName(id)));
   return d;
 }

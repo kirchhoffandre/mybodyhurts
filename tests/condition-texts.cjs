@@ -6,7 +6,7 @@ const ok = (c, m, x = '') => {
   console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : x);
 };
 (async () => {
-  const h = 'window.__s=()=>({INJ,INFO,WARN,infoBox,setLang});';
+  const h = 'window.__s=()=>({INJ,INFO,WARN,AID,GEN,GENAID,infoBox,setLang});';
   const { b, p } = await L.open({ viewport: { width: 1280, height: 1000 } }, h);
   const w = (t) => p.waitForTimeout(t);
   ok(
@@ -15,6 +15,15 @@ const ok = (c, m, x = '') => {
       return Object.keys(s.INJ).every((k) => s.INFO[k]) && Object.keys(s.INFO).every((k) => s.INJ[k]);
     }),
     'every entry explained',
+  );
+  ok(
+    await p.evaluate(() => {
+      const s = __s(),
+        same = (a, b) => Object.keys(a).sort().join() === Object.keys(b).sort().join(),
+        full = (t) => Object.values(t).every((x) => x.en?.length > 40 && x.de?.length > 40);
+      return same(s.INJ, s.AID) && same(s.GEN, s.GENAID) && full(s.AID) && full(s.GENAID);
+    }),
+    'every entry says what usually helps, in both languages',
   );
   for (const l of ['en', 'de', 'all', 'la']) {
     const q = p.locator(`[data-l=${l}]`);
@@ -45,6 +54,7 @@ const ok = (c, m, x = '') => {
   );
   await p.locator('.sug .nm').first().click();
   ok(/When to get help/.test(await p.innerText('.sug .info')), 'explanation unfolds');
+  ok(/What usually helps/.test(await p.innerText('.sug .info')), 'help shown');
   ok((await p.locator('.info').count()) === 1 && !(await p.locator('#injset').isVisible()), 'reading does not add it');
   await p.screenshot({ path: process.cwd() + '/w1.png' });
   await p.locator('.sug .nm').nth(1).click();
@@ -58,7 +68,7 @@ const ok = (c, m, x = '') => {
   await p.screenshot({ path: process.cwd() + '/w2.png' });
   await p.click('#save');
   await p.click('#txt');
-  ok(!/Typical signs/.test(await p.inputValue('#rep')), 'explanations stay out of the report');
+  ok(!/Typical signs|What usually helps/.test(await p.inputValue('#rep')), 'explanations stay out of the report');
   await p.click('#txtx');
   await p.setViewportSize({ width: 390, height: 844 });
   await p.fill('#find', 'calf strain');

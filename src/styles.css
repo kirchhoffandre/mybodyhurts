@@ -426,6 +426,14 @@ input[type='range'] {
   margin-bottom: 6px;
   font-weight: 650;
 }
+.gen .aid {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.gen .aid b {
+  display: inline;
+}
 .gen .rm {
   border-radius: 7px;
 }

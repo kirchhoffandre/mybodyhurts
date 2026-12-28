@@ -14,6 +14,7 @@ const ok = (c, m, x = '') => {
   ok((await p.locator('#genlist .chips button').count()) === 29, '29 choices');
   await p.locator('#genlist button', { hasText: 'Rheumatoid arthritis' }).click();
   await p.locator('#genset button').first().click();
+  ok(/What usually helps/.test(await p.innerText('#genset .gen')), 'says what usually helps');
   await p.fill('#genown', '<i>My own</i> illness');
   await p.keyboard.press('Enter');
   await p.fill('#genown', '<I>my own</i> illness');
