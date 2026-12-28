@@ -51,6 +51,8 @@ const ok = (c, t, x = '') => {
     ok((await view()) === first, 'reset: ' + name, (await view()) + '\n' + first);
   }
   ok((await p.evaluate(() => app.pins.length)) === 1, 'the spot is kept');
+  // a wide font, so that the result does not depend on the fonts of the machine
+  await p.addStyleTag({ content: "* { font-family: 'DejaVu Sans', Verdana, sans-serif !important }" });
   const fits = await p.evaluate(() => {
     const r = [...document.querySelectorAll('.acts button, h1')].map((e) => e.getBoundingClientRect());
     return (
