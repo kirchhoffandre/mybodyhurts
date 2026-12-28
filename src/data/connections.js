@@ -86,7 +86,7 @@ interspinales|spine of one vertebra|spine of the next vertebra|Dornfortsatz eine
 intertrans|side of one vertebra|side of the next vertebra|Querfortsatz eines Wirbels|Querfortsatz des nächsten Wirbels
 levCostarum|side of vertebrae C7 to T11|rib below|Querfortsätze der Wirbel C7 bis Th11|darunterliegende Rippe
 intercostExt|lower edge of one rib|upper edge of the rib below|Unterrand einer Rippe|Oberrand der Rippe darunter
-intercostInt|upper edge of one rib|lower edge of the rib above|Oberrand einer Rippe|Unterrand der Rippe darüber
+intercostInt|lower edge of one rib, on the inside|upper edge of the rib below|innen am Unterrand einer Rippe|Oberrand der Rippe darunter
 intercostIntimi|inner side of one rib|inner side of the next rib|Innenseite einer Rippe|Innenseite der nächsten Rippe
 subcostales|inner side of the lower ribs near the back|inner side of the ribs 2 or 3 levels away|Innenseite der unteren Rippen nahe dem Rücken|Innenseite der Rippen 2 oder 3 Etagen entfernt
 lumbricalsH|tendons of the deep finger flexor|extensor tendons of fingers 2 to 5|Sehnen des tiefen Fingerbeugers|Strecksehnen der Finger 2 bis 5
@@ -684,7 +684,7 @@ shTibPost:tibPost
 shFDL:fdl
 shFHL:fhl
 shFib:fibularis fibBrev
-shDigF:fdl fdbP
+shDigF:fdl fhl fdbP
 caHum:humerus jcShould
 caGlen:scapula lbGlen jcShould
 caElbH:humerus jcElb
