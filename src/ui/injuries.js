@@ -66,12 +66,15 @@ function suggestion(id) {
       },
       'nm',
     ),
+    kind = document.createElement('span'),
     a = chip(ui('add'), null, () => choose({ id }), 'add');
   d.className = 'sug';
   n.dataset.id = id;
   n.setAttribute('aria-expanded', on);
   a.setAttribute('aria-label', `${ui('add')}: ${injName(id)}`);
-  d.append(n, a);
+  kind.className = 'kind';
+  kind.textContent = ui('k' + INJ[id].k);
+  d.append(n, kind, a);
   if (on) d.append(infoBox(id));
   return d;
 }
@@ -136,32 +139,26 @@ export function injUI() {
     $('chest').hidden = !k;
     if (k) $('chest').textContent = ui(k) + (k === 'chest' && state.sex === 'f' ? ' ' + ui('chestf') : '');
   }
-  const C = common(state.sel);
-  $('injlist').replaceChildren(
-    ...['i', 'c']
-      .filter((k) => C[k].length)
-      .flatMap((k) => {
-        const h = document.createElement('div'),
-          d = document.createElement('div'),
-          all = wide[k] || C[k].length <= 5;
-        h.className = 'f';
-        h.textContent = ui('c' + k);
-        d.append(...(all ? C[k] : C[k].slice(0, 4)).map(suggestion));
-        if (!all)
-          d.append(
-            chip(
-              ui('showmore'),
-              null,
-              () => {
-                wide[k] = true;
-                injUI();
-              },
-              'more',
-            ),
-          );
-        return [h, d];
-      }),
-  );
+  const C = common(state.sel).all,
+    all = wide.inj || C.length <= 7,
+    h = document.createElement('div'),
+    d = document.createElement('div');
+  h.className = 'f';
+  h.textContent = ui('cic');
+  d.append(...(all ? C : C.slice(0, 6)).map(suggestion));
+  if (!all)
+    d.append(
+      chip(
+        ui('showmore'),
+        null,
+        () => {
+          wide.inj = true;
+          injUI();
+        },
+        'more',
+      ),
+    );
+  $('injlist').replaceChildren(h, d);
   const t = $('injfind').value.trim(),
     q = t.toLowerCase();
   $('injfound').replaceChildren(
