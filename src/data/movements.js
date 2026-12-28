@@ -37,20 +37,20 @@ elF|Bend the elbow|Ellenbogen beugen|elE|biceps brachialis brachiorad pronator
 elE|Straighten the elbow|Ellenbogen strecken|elF|triceps anconeus
 foP|Turn the palm down|Handfläche nach unten drehen|foS|pronator pronQuad
 foS|Turn the palm up|Handfläche nach oben drehen|foP|supinator biceps
-wrF|Bend the wrist|Handgelenk beugen|wrE|fcr fcu palmaris fds fdp
-wrE|Bend the wrist back|Handgelenk strecken|wrF|ecr ecrb ecu extDig
-wrR|Tilt the hand to the thumb side|Hand zur Daumenseite neigen|wrU|fcr ecr ecrb
-wrU|Tilt the hand to the little finger side|Hand zur Kleinfingerseite neigen|wrR|fcu ecu
+wrF|Bend the wrist|Handgelenk beugen|wrE|fcr fcu palmaris fds fdp fpl
+wrE|Bend the wrist back|Handgelenk strecken|wrF|ecr ecrb ecu extDig epl epb edm
+wrR|Tilt the hand to the thumb side|Hand zur Daumenseite neigen|wrU|fcr ecr ecrb apl epb epl
+wrU|Tilt the hand to the little finger side|Hand zur Kleinfingerseite neigen|wrR|fcu ecu edm
 fiF|Bend the fingers|Finger beugen|fiE|fds fdp
 fiE|Straighten the fingers|Finger strecken|fiF|extDig extIndicis edm lumbricalsH interossei interossPalm
 fiB|Bend the base joints of the fingers|Fingergrundgelenke beugen|fiE|lumbricalsH interossei interossPalm fdmbH adminH
-fiA|Spread the fingers|Finger spreizen|fiD|interossei adminH
+fiA|Spread the fingers|Finger spreizen|fiD|interossei adminH edm
 fiD|Close the fingers together|Finger zusammenführen|fiA|interossPalm
-thF|Bend the thumb|Daumen beugen|thE|fpl fpb
-thE|Straighten the thumb|Daumen strecken|thF|epl epb apl
+thF|Bend the thumb|Daumen beugen|thE|fpl fpb addPoll
+thE|Straighten the thumb|Daumen strecken|thF|epl epb apl apl
 thA|Move the thumb away from the hand|Daumen abspreizen|thD|apl apb
-thD|Pull the thumb to the hand|Daumen heranziehen|thA|addPoll
-thO|Bring thumb and little finger together|Daumen und Kleinfinger zusammenführen||oppPoll oppDm
+thD|Pull the thumb to the hand|Daumen heranziehen|thA|addPoll epl
+thO|Bring thumb and little finger together|Daumen und Kleinfinger zusammenführen||oppPoll oppDm fpb addPoll
 hpF|Bend the hip|Hüfte beugen|hpE|iliopsoas psoas iliacus rectusFem sartorius tfl pectineus addLong addBrev gracilis
 hpE|Straighten the hip|Hüfte strecken|hpF|gluteMax bicepsFem semitend semimemb addMag
 hpA|Move the leg out to the side|Bein abspreizen|hpD|gluteMed gluteMin tfl sartorius piriformis
