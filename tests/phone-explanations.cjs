@@ -13,8 +13,8 @@ const [w, h] = process.argv.slice(2).map(Number),
     html,
   );
   const W = (t) => p.waitForTimeout(t);
-  await p.locator('#sex [data-s=f]').tap();
-  await p.locator('#lang [data-l=de]').tap();
+  await p.tap('[data-s=f]');
+  await p.tap('[data-l=de]');
   await W(900);
   const F = await p.evaluate(() => {
     const s = __s();
@@ -64,7 +64,7 @@ const [w, h] = process.argv.slice(2).map(Number),
   await p.locator('[data-p=pSkin]').tap();
   await W(300);
   await p.screenshot({ path: `${process.cwd()}/m4f_${w}_skin.png` });
-  await p.locator('#sex [data-s=m]').tap();
+  await p.tap('[data-s=m]');
   await W(900);
   ok((await p.evaluate(() => __s().sex)) === 'm', 'switch works while layers open');
   console.log(bad ? bad + ' FAILED' : 'ALL OK');

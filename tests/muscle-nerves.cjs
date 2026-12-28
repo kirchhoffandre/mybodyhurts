@@ -64,7 +64,7 @@ const sx = process.argv[2] || 'm';
         const s = __s();
         s.show(s.structs.find((m) => m.userData.id === id && (!m.userData.side || m.userData.side === sd)));
         document.querySelector('#toast').lastElementChild.onclick();
-        for (const d of ['links', 'moves']) document.querySelector('#' + d).open = true;
+        for (const d of ['about', 'links', 'moves']) document.querySelector('#' + d).open = true;
         return {
           id: s.pins.at(-1).id,
           nby: document.querySelector('#nby').textContent,

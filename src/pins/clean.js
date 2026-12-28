@@ -17,7 +17,7 @@ export const STOPS = [
 ];
 export const okTime = (t) => (Number.isFinite(+t) && +t > 9e11 && +t < 4e12 ? +t : 0),
   sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
-/** Pain values of a spot over time, at most one a day: the last one of the day counts. */
+/** Pain values of a spot over time, at most one a day: the last one of the day counts. Empty while no value (null) was given. */
 export function cleanSer(a, v, at) {
   const o = [];
   for (const e of (Array.isArray(a) ? a : [])
@@ -27,7 +27,7 @@ export function cleanSer(a, v, at) {
     if (o.length && sameDay(o[o.length - 1].t, e.t)) o.pop();
     o.push(e);
   }
-  return o.length ? o.slice(-1500) : [{ t: at, v }];
+  return o.length ? o.slice(-1500) : v == null ? [] : [{ t: at, v }];
 }
 export function record(p, v, t = Date.now()) {
   p.ser = cleanSer([...p.ser, { t, v }], v, t);
@@ -73,7 +73,7 @@ export function cleanPins(a) {
     )
     .map((p) => {
       const at = okTime(p.at) || Date.now(),
-        ser = cleanSer(p.ser, Number.isFinite(+p.v) && p.v != null ? clamp(Math.round(+p.v), 0, 10) : 5, at);
+        ser = cleanSer(p.ser, Number.isFinite(+p.v) && p.v != null ? clamp(Math.round(+p.v), 0, 10) : null, at);
       const calf = (i) =>
         i === 'gastroc'
           ? Math.abs(p.p[0]) > 0.1
@@ -94,7 +94,7 @@ export function cleanPins(a) {
         under: (Array.isArray(p.under) ? p.under : [])
           .filter((u) => u && (u[0] === 'gastroc' || u[0] === 'disc' || u[0] === 'tsPulley' || has(DICT, u[0])))
           .map((u) => [calf(u[0]), has(SIDE, u[1]) ? u[1] : null]),
-        v: ser[ser.length - 1].v,
+        v: ser.at(-1)?.v ?? null,
         ser,
         ask: cleanAsk(p.ask),
         spread: (Array.isArray(p.spread) ? p.spread : []).filter(v3).slice(0, SPRMAX),

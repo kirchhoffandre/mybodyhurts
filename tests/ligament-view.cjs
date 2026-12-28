@@ -142,7 +142,7 @@ const fs = require('fs'),
     await p.waitForSelector('#load', { state: 'hidden' });
     ok(/^false,2f86e0/.test(await col()), 'blue after reload');
     await p.click('[data-l=de]');
-    ok((await p.innerText('[data-p=pLig]')) === 'Bänder', 'German');
+    ok((await p.textContent('[data-p=pLig]')) === 'Bänder', 'German');
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#png')]);
     await d.saveAs(process.cwd() + '/export5.png');
     console.log(bad ? bad + ' FAILED' : 'ALL OK');

@@ -89,6 +89,7 @@ const sx = process.argv[2] || 'm',
   }
   ok(/bicepsFem|semi|gastroc/.test(hit || ''), 'tap marks a muscle of the chain', hit);
   let e = await p.evaluate(() => {
+    document.querySelector('#about').open = true;
     document.querySelector('#links').open = true;
     return document.querySelector('#entry').innerText;
   });

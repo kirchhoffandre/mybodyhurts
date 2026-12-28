@@ -3,8 +3,8 @@ import { state } from '../state.ts';
 import { TYPES, ui } from '../data/texts.js';
 import { toBody, toBodyN } from '../geometry/figure.js';
 import { op } from '../scene/structs.js';
-import { $, camera, controls, renderer, view } from '../scene/view.js';
-import { HOME, PRESET, applyOpacity, peel, setOps, setPeel } from '../scene/layers.js';
+import { $, camera, controls, reduced, renderer, view } from '../scene/view.js';
+import { DEPTHS, HOME, PRESET, applyOpacity, depthOf, peel, setDepth, setOps, setPeel } from '../scene/layers.js';
 import { fit } from '../scene/build.js';
 import { setSex } from '../scene/figure.js';
 import { CUTR, CUTV, cut, cutCam, cutOff, cutSet, cutShow, kept } from '../scene/cut.js';
@@ -16,8 +16,8 @@ import { pick, pickPin, setHover } from '../scene/picking.js';
 import { drop, moveTo, moving, setMoving } from '../pins/place.js';
 import { browse } from '../scene/show.js';
 import { findUI } from './find.js';
-import { askCount, commit, draft, entryUI, open, remove, setTrail, shut, toast } from './panel.js';
-import { saveToday } from './trend.js';
+import { askCount, closeEntry, commit, draft, entryUI, open, remove, setTrail, shut, toast } from './panel.js';
+import { firstTap, saveToday } from './trend.js';
 import { injUI } from './injuries.js';
 import { addGen, addHist, flush, genUI, histUI } from './health.js';
 import { logUI, refresh, setLang } from './log.js';
@@ -25,7 +25,7 @@ import { copyReport, report } from '../report/text.js';
 import { compose } from '../report/image.js';
 import { openPdf, pdfRun, savePdf, sharePdf, shutPdf } from '../report/pdf.js';
 import { download, readFile, saveFile, takeIn } from './files.js';
-import { SHEET, sheet } from './sheet.js';
+import { SHEET, closeMenus, sheet } from './sheet.js';
 
 let down = null,
   touches = 0;
@@ -46,7 +46,9 @@ function preset(k) {
 function resetView() {
   shut();
   cutOff();
-  preset('pAll');
+  setHover(null);
+  setDepth(0);
+  persist();
   $('find').value = '';
   findUI();
   if (!$('list').hidden) browse(false);
@@ -116,6 +118,41 @@ export function wire() {
       return b;
     }),
   );
+  let sliding = 0;
+  const depth = (v) => {
+    cancelAnimationFrame(sliding);
+    setHover(null);
+    setDepth(v);
+  };
+  $('depth').oninput = (e) => depth(e.target.value / 100);
+  $('depth').onchange = (e) => {
+    const v = e.target.value / 100,
+      n = Math.round(v);
+    depth(Math.abs(v - n) <= 0.15 ? n : v);
+    persist();
+  };
+  $('stops').append(
+    ...DEPTHS.map((k, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.t = k;
+      b.style.setProperty('--i', i);
+      b.onclick = () => {
+        const a = depthOf(),
+          t0 = performance.now(),
+          ms = reduced ? 1 : 260 * Math.sqrt(Math.abs(i - a)) + 1,
+          go = (now) => {
+            const q = Math.min(1, Math.max(0, now - t0) / ms);
+            depth(q < 1 ? a + (i - a) * q * (2 - q) : i);
+            if (q < 1) sliding = requestAnimationFrame(go);
+            else persist();
+          };
+        cancelAnimationFrame(sliding);
+        go(reduced ? Infinity : t0);
+      };
+      return b;
+    }),
+  );
   const peelTo = (v) => {
     const was = peel;
     state.solo = null;
@@ -178,7 +215,7 @@ export function wire() {
     state.move = null;
     state.queued = null;
     $('hover').hidden = true;
-    down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: e.button !== 0 || touches > 1 };
+    down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: closeMenus() || e.button !== 0 || touches > 1 };
   });
   addEventListener('pointercancel', () => {
     touches = 0;
@@ -220,6 +257,10 @@ export function wire() {
     draft.v = +e.target.value;
     refresh();
   };
+  firstTap($('int'), () => {
+    draft.v = null;
+    refresh();
+  });
   $('since').oninput = (e) => {
     draft.ask.since = e.target.value;
     const n = askCount(draft.ask);
@@ -287,7 +328,7 @@ export function wire() {
     shut();
     toast(ui('saved'));
   };
-  $('close').onclick = () => shut();
+  $('close').onclick = closeEntry;
   $('move').onclick = () => setMoving(!moving);
   $('find').oninput = findUI;
   $('find').onkeydown = (e) => {
@@ -319,6 +360,19 @@ export function wire() {
   };
   $('log').onclick = go;
   $('log').onkeydown = go;
+  for (const m of document.querySelectorAll('.menu')) {
+    m.ontoggle = () => m.open && closeMenus(m);
+    m.onkeydown = (e) => {
+      if (e.key !== 'Escape' || !m.open) return;
+      m.open = false;
+      m.querySelector('summary').focus();
+    };
+    for (const b of m.querySelectorAll('.drop > button')) b.addEventListener('click', () => closeMenus());
+  }
+  // the 3D view closes them itself, so that this tap marks no spot
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target !== el && !e.target.closest('.menu')) closeMenus();
+  });
   $('rst').onclick = () => $('drst').showModal();
   $('rstno').onclick = () => $('drst').close();
   $('rstview').onclick = () => {
@@ -349,11 +403,8 @@ export function wire() {
     for (const k of HK) $('a_' + k).value = $('b_' + k).value = '';
     put({ pins: [], gen: [], hist: cleanHist() });
     cutOff();
-    state.solo = null;
-    state.tendV = state.nervV = state.vessV = state.fascV = state.jointV = false;
     setHover(null);
-    setOps(PRESET.pAll);
-    applyOpacity();
+    setDepth(0);
     persist();
     document.querySelector('#cams [data-t=reset]').click();
     toast(ui('wiped'), () => put(old));
@@ -411,7 +462,7 @@ export function wire() {
     'pointerdown',
     (e) => {
       const t = range(e);
-      held = t && e.pointerType !== 'mouse' ? { t, v: t.value } : null;
+      held = t && e.pointerType !== 'mouse' ? { t, v: t.value, blank: t.classList.contains('blank') } : null;
     },
     true,
   );
@@ -419,9 +470,13 @@ export function wire() {
     'pointercancel',
     () => {
       if (!held) return;
-      const { t, v } = held;
+      const { t, v, blank } = held;
       held = null;
       const back = () => {
+        if (blank) {
+          t.value = v;
+          return t.dispatchEvent(new Event('blank'));
+        }
         if (t.value === v) return;
         t.value = v;
         t.dispatchEvent(new Event('input', { bubbles: true }));
@@ -436,7 +491,7 @@ export function wire() {
   addEventListener('pagehide', commit);
   document.addEventListener('visibilitychange', () => document.hidden && commit());
   SHEET.onchange = () => {
-    $('layers').open = !SHEET.matches;
+    $('layers').open = false;
     sheet();
   };
   $('layers').ontoggle = sheet;

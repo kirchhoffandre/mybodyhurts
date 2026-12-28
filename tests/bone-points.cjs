@@ -31,6 +31,7 @@ const sx = process.argv[2] || 'm',
     await p.evaluate((k) => document.querySelector(`[data-p=${k}]`).click(), k);
     ok((await nb()) === n, 'points in ' + k, await nb());
   }
+  await p.evaluate(() => (document.querySelector('#about').open = true));
   const mark = (id, sd = 'l') =>
     p.evaluate(
       ([id, sd]) => {

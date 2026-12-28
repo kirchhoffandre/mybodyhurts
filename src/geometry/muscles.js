@@ -67,9 +67,9 @@ export const crom = (p, t) => {
   );
 };
 export const LIGC = [0.62, 0.7, 0.6];
-export const RED = [0.5, 0.092, 0.07],
+export const RED = [0.4, 0.108, 0.09],
   TEN = [0.7, 0.58, 0.43],
-  DEEP = [0.25, 0.045, 0.04];
+  DEEP = [0.2, 0.052, 0.046];
 /**
  * A muscle is a pillow stretched between rails that follow its fibres.
  * It is pressed onto the body, `gap` under the skin, and sinks by `h` towards its edges.

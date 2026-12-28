@@ -103,6 +103,7 @@ const sx = process.argv[2] || 'm',
       s.show(s.structs.find((m) => m.userData.id === id && m.userData.side !== 'r'));
       document.querySelector('#toast').lastElementChild.onclick();
       const q = s.pins.at(-1);
+      document.querySelector('#about').open = true;
       document.querySelector('#links').open = true;
       return { id: q.id, c: s.common(q), t: document.querySelector('#entry').innerText };
     }, id);

@@ -113,6 +113,7 @@ const sx = process.argv[2] || 'm',
   });
   await p.evaluate(() => document.querySelector('#toast').lastElementChild.onclick());
   let e = await p.evaluate(() => {
+    document.querySelector('#about').open = true;
     document.querySelector('#links').open = true;
     const s = __s();
     return { id: s.pins.at(-1).id, t: document.querySelector('#entry').innerText, c: s.common(s.pins.at(-1)) };

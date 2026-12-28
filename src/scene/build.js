@@ -273,9 +273,12 @@ export function fit() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  const px = 1.88 / Math.max(h - (h < 420 ? 66 : 96), 120),
+  // free room above the head and below the feet, where the bar and the view buttons are
+  const top = h < 420 ? 9 : 24,
+    low = Math.max(h < 420 ? 57 : 72, view.getBoundingClientRect().bottom - $('deep').getBoundingClientRect().top + 6),
+    px = 1.88 / Math.max(h - top - low, 120),
     k = Math.max(1, 0.96 / (px * w));
   HOME[2] = (px * k * h) / 2 / Math.tan(rad(15));
-  HOME[1] = 0.905 - 24 * px * k;
+  HOME[1] = 0.905 - ((low - top) / 2) * px * k;
   state.dirty = true;
 }

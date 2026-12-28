@@ -74,7 +74,7 @@ const sx = process.argv[2] || 'm';
     }
   }
   const c = await mark('coxae', 'r');
-  await p.evaluate(() => (document.querySelector('#links').open = true));
+  await p.evaluate(() => document.querySelectorAll('#about, #links').forEach((e) => (e.open = true)));
   const g = await p.evaluate(() =>
     [...document.querySelectorAll('#linksb .f')].map((e) => e.textContent + ': ' + e.nextSibling.children.length),
   );

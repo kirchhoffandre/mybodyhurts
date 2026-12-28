@@ -71,7 +71,7 @@ The app does not give a diagnosis or a treatment plan. It only names what is com
 | `public` | Icons and the description the phone reads when installing |
 | `tests` | Tests that use the app in a real browser |
 
-The 3D view uses [Three.js](https://threejs.org), the only library in the app.
+The 3D view uses [Three.js](https://threejs.org), the only library in the app. The typeface is [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), made for people with low vision; its licence is in `src/fonts`.
 
 ## Commands
 

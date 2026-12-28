@@ -1,3 +1,10 @@
+/* Atkinson Hyperlegible Next, made for people with low vision. Licence: src/fonts/LICENSE.txt */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --drape: #16403f;
@@ -7,6 +14,7 @@
   --line: #d3dcdb;
   --paper: #fff;
   --wash: #eef3f2;
+  --field: #6f8584;
   --act: #0f5e5b;
   --red: #b3261e;
 }
@@ -21,12 +29,9 @@ body {
 body {
   margin: 0;
   font:
-    15px/1.45 'Avenir Next',
-    'Segoe UI Variable Text',
+    16px/1.45 'Atkinson Hyperlegible Next',
     'Segoe UI',
     system-ui,
-    -apple-system,
-    'Helvetica Neue',
     sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -56,6 +61,7 @@ button:hover {
 }
 button:focus-visible,
 input:focus-visible,
+summary:focus-visible,
 textarea:focus-visible,
 li:focus-visible {
   outline: 3px solid #3aa39c;
@@ -69,8 +75,16 @@ button.main {
 button.main:hover {
   background: #0a4745;
 }
-button.danger {
+/* red is kept for pain, emergencies and the last question before something is deleted */
+dialog button.danger {
   color: var(--red);
+}
+input[type='text'],
+input[type='search'] {
+  border: 1px solid var(--field);
+  border-radius: 7px;
+  padding: 8px 11px;
+  background: #fff;
 }
 button[disabled] {
   opacity: 0.45;
@@ -80,6 +94,8 @@ button[disabled] {
   display: none !important;
 }
 header {
+  position: relative;
+  z-index: 6;
   grid-area: head;
   display: flex;
   align-items: center;
@@ -119,6 +135,81 @@ h2 {
   display: flex;
   gap: 8px;
 }
+.menu {
+  position: relative;
+}
+.menu > summary {
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+.menu > summary::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 1px 3px 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.menu > summary:hover {
+  background: var(--wash);
+}
+.menu > summary.main {
+  background: var(--act);
+  border-color: var(--act);
+  color: #fff;
+}
+.menu > summary.main:hover {
+  background: #0a4745;
+}
+.drop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 8;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 20px);
+  padding: 14px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 40px #0c272766;
+}
+.drop .f {
+  margin: 0 0 -3px;
+}
+.drop .f:not(:first-child),
+.drop #rst {
+  margin-top: 8px;
+}
+.seg button {
+  flex: auto;
+  white-space: nowrap;
+}
+#hint {
+  padding-block: 30px 26px;
+}
+#hint h2 {
+  font-size: 50px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+#hint .empty {
+  margin-top: 14px;
+  color: var(--ink);
+}
 #view {
   grid-area: view;
   position: relative;
@@ -135,10 +226,13 @@ h2 {
   outline: 0;
 }
 #layers {
+  z-index: 2;
   position: absolute;
   left: 14px;
   top: 14px;
   width: 228px;
+  max-height: calc(100% - 98px);
+  overflow: auto;
   background: #fffffff2;
   border-radius: 11px;
   padding: 12px 14px;
@@ -147,6 +241,10 @@ h2 {
 #layers summary {
   font-weight: 650;
   cursor: pointer;
+}
+#layers:not([open]) {
+  width: auto;
+  padding: 8px 13px;
 }
 .op {
   display: grid;
@@ -266,7 +364,7 @@ input[type='range'] {
 }
 #find {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -333,11 +431,13 @@ input[type='range'] {
   cursor: pointer;
   min-height: 26px;
 }
+#about,
 #injury {
   margin-top: 14px;
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+#about > summary,
 #injury summary {
   font-weight: 600;
   font-size: 14px;
@@ -372,7 +472,7 @@ input[type='range'] {
 }
 #injury input {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -395,7 +495,8 @@ input[type='range'] {
   border-style: dashed !important;
 }
 #general summary,
-#history summary {
+#history summary,
+#data summary {
   font-weight: 600;
   cursor: pointer;
   min-height: 26px;
@@ -404,7 +505,7 @@ input[type='range'] {
 #history input {
   flex: 1;
   min-width: 0;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -492,13 +593,90 @@ input[type='range'] {
   background: var(--ink);
   color: #fff;
 }
-#cams {
+/* Below the feet: how deep to look, and from which side. */
+#dock {
   position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
+  inset: auto 0 12px;
   display: flex;
-  background: #fffffff2;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 0 8px;
+  pointer-events: none;
+  color: #fff;
+}
+#dock > * {
+  pointer-events: auto;
+}
+#deep {
+  position: relative;
+  width: min(390px, 100%);
+  padding: 0 14px;
+}
+#deep.off {
+  opacity: 0.6;
+}
+#depth {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 30px;
+  touch-action: none;
+  /* what lies at each depth: skin, muscle, deep muscle, bone */
+  background: linear-gradient(90deg, #e6b999 9%, #b0645b 25%, #8d4a44 52%, #6d3834 76%, #f1e8d4 96%) center/100% 10px
+    no-repeat;
+}
+#depth::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid var(--drape2);
+  box-shadow: 0 0 0 2px #fff;
+}
+#depth::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid var(--drape2);
+  box-shadow: 0 0 0 2px #fff;
+}
+#stops {
+  position: relative;
+  height: 28px;
+  margin: 0 13px;
+}
+#stops button {
+  position: absolute;
+  left: calc(var(--i) * 25%);
+  transform: translateX(-50%);
+  border: 0;
+  background: none;
+  padding: 2px 6px;
+  min-height: 28px;
+  font-size: 14px;
+  color: #d5e4e2;
+}
+#stops button:hover {
+  color: #fff;
+}
+#stops button[aria-pressed='true'] {
+  color: #fff;
+  font-weight: 700;
+}
+#view :focus-visible {
+  outline-color: #fff;
+}
+#layers :focus-visible,
+#solo:focus-visible {
+  outline-color: #3aa39c;
+}
+#cams {
+  display: flex;
+  background: #0c2727b3;
   border-radius: 10px;
   padding: 4px;
   touch-action: auto;
@@ -510,12 +688,12 @@ input[type='range'] {
   white-space: nowrap;
 }
 #cams button:hover {
-  background: var(--wash);
+  background: #ffffff24;
 }
 #tracebar {
   position: absolute;
   left: 50%;
-  bottom: 72px;
+  bottom: 88px;
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 16px);
@@ -614,11 +792,19 @@ aside > form {
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
 }
+#etitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--soft);
+}
 #name {
-  margin: 2px 0 0;
-  font-size: 19px;
-  font-weight: 650;
-  line-height: 1.25;
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .alt {
   color: var(--soft);
@@ -672,6 +858,18 @@ label.f,
   border: 3px solid #fff;
   box-shadow: 0 0 0 1.5px var(--ink);
 }
+/* No strength given yet: no handle, no number, no colour. */
+input.blank::-webkit-slider-thumb {
+  opacity: 0;
+}
+input.blank::-moz-range-thumb {
+  opacity: 0;
+}
+#val.blank,
+.day output.blank {
+  border: 2px dashed #7d9291;
+  color: var(--soft);
+}
 .ends {
   display: flex;
   justify-content: space-between;
@@ -697,7 +895,7 @@ label.f,
 }
 textarea {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 9px 11px;
   font-size: 16px;
@@ -786,7 +984,7 @@ textarea {
 }
 #since {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -957,31 +1155,41 @@ dialog textarea {
   .acts {
     gap: 5px;
   }
-  .acts button {
-    padding: 6px 8px;
-    min-height: 36px;
+  .menu > summary {
+    padding: 6px 9px;
     font-size: 14px;
-  }
-  .seg {
-    order: 3;
-    width: 100%;
   }
   .seg button {
-    flex: 1;
-    padding: 5px 4px;
+    padding: 5px 8px;
     font-size: 14px;
+  }
+  #hint {
+    padding-block: 18px;
+  }
+  #hint h2 {
+    font-size: 36px;
+  }
+  #hint .empty {
+    margin-top: 9px;
   }
   #layers {
     left: 8px;
     top: 8px;
     padding: 9px 11px;
   }
-  #cams {
-    bottom: 8px;
-  }
   #cams button {
     padding: 6px 9px;
     font-size: 14px;
+  }
+  /* the view buttons stand beside the body, which leaves it more height */
+  #cams {
+    position: absolute;
+    right: 8px;
+    bottom: 66px;
+    flex-direction: column;
+  }
+  #cams button {
+    min-height: 34px;
   }
   #solo {
     right: 8px;
@@ -1001,14 +1209,35 @@ dialog textarea {
   .acts {
     gap: 4px;
   }
-  .acts button {
-    padding: 6px;
+  .menu > summary {
+    padding: 6px 7px;
     font-size: 13px;
+  }
+  .menu > summary::after {
+    margin-left: 5px;
+  }
+  #who span {
+    display: none;
+  }
+  .menu {
+    position: static;
+  }
+  .drop {
+    right: 10px;
+    top: 50px;
+    min-width: 0;
   }
 }
 @media (max-width: 360px) {
+  .menu > summary {
+    padding: 6px 5px;
+  }
+  .menu > summary::after {
+    margin-left: 3px;
+  }
   #cams button {
-    padding: 6px;
+    padding: 3px 7px;
+    min-height: 28px;
     font-size: 13px;
   }
 }
@@ -1023,10 +1252,6 @@ dialog textarea {
   h1 {
     font-size: 17px;
   }
-  .seg {
-    order: 0;
-    width: auto;
-  }
   aside {
     border-top: 0;
     border-left: 1px solid var(--line);
@@ -1036,8 +1261,15 @@ dialog textarea {
     top: 8px;
     padding: 8px 12px;
   }
+  /* low and wide: the view buttons stand beside the body */
+  #dock {
+    bottom: 4px;
+  }
   #cams {
-    bottom: 6px;
+    position: absolute;
+    right: 8px;
+    bottom: 62px;
+    flex-direction: column;
   }
   #cams button {
     padding: 4px 8px;
@@ -1049,6 +1281,11 @@ dialog textarea {
 @media (max-width: 1199px), (max-aspect-ratio: 5/4), (max-height: 560px) {
   #layers {
     width: auto;
+  }
+  #dock {
+    flex-direction: column;
+    gap: 4px;
+    bottom: 6px;
   }
   #layers summary {
     min-height: 26px;
@@ -1068,6 +1305,7 @@ dialog textarea {
     flex: 1;
   }
   #layers[open] {
+    max-height: none;
     position: fixed;
     left: var(--sl, 0);
     top: var(--st, 60%);

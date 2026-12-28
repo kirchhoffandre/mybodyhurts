@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { state } from '../state.ts';
-import { ui } from '../data/texts.js';
+import { ui, score } from '../data/texts.js';
 import { label } from '../data/names.js';
 import { clamp } from '../geometry/math.js';
 import { rad } from '../geometry/muscles.js';
-import { camera, controls, renderer } from '../scene/view.js';
+import { camera, controls, renderer, FONT } from '../scene/view.js';
 import { below } from '../scene/layers.js';
 import { fit } from '../scene/build.js';
 import { render } from '../scene/cut.js';
@@ -58,7 +58,7 @@ export function compose() {
     c = document.createElement('canvas'),
     g = c.getContext('2d'),
     P = 36,
-    fnt = (z, w = 400) => (g.font = `${w} ${z}px "Avenir Next","Segoe UI",system-ui,sans-serif`);
+    fnt = (z, w = 400) => (g.font = `${w} ${z}px ${FONT}`);
   const shots = [
     ['vNow', Math.round(H0 * aNow), now, tgt],
     ...['front', 'back'].map((k) => {
@@ -152,7 +152,7 @@ export function compose() {
     const xx = x + 50,
       ww = w - 50;
     y = text(label(p.id, p.side), 21, 650, '#12292a', xx, y, ww, paint);
-    y = text([`${p.v}/10`, typeList(p)].filter(Boolean).join(' · '), 19, 500, '#12292a', xx, y, ww, paint);
+    y = text([score(p.v), typeList(p)].filter(Boolean).join(' · '), 19, 500, '#12292a', xx, y, ww, paint);
     if (below(p).length)
       y = text(
         `${ui('beneath')}: ${below(p)

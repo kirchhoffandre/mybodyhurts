@@ -74,7 +74,7 @@ const sx = process.argv[2] || 'm';
   });
   await p.waitForTimeout(300);
   let d = await st();
-  ok(!d.pins.length && !d.tv && d.op.skin === 30, 'delete everything');
+  ok(!d.pins.length && !d.tv && d.op.skin === 100, 'delete everything');
   ok(await p.isVisible('#toast button'), 'undo offered');
   await p.tap('#toast button');
   ok((await st()).pins.length === R.n, 'undo brings all back');

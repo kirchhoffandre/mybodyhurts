@@ -4,7 +4,7 @@ const { chromium } = require('playwright'),
   url = require('url');
 const PAGE = url.pathToFileURL(path.join(__dirname, '../dist-test/index.html')).href;
 
-exports.open = async (options = {}, inside = '') => {
+exports.open = async ({ first = false, ...options } = {}, inside = '') => {
   const b = await chromium.launch({
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
@@ -33,5 +33,26 @@ exports.open = async (options = {}, inside = '') => {
   await p.goto(PAGE);
   await p.waitForSelector('#load', { state: 'hidden', timeout: 120000 });
   console.log('built in', Date.now() - t, 'ms');
+  // Buttons in the menus of the top bar, the layer panel and "Your data": open these first, as a person would.
+  for (const how of ['click', 'tap']) {
+    const act = p[how].bind(p);
+    p[how] = async (q, o) => {
+      const menu = await p.evaluate((q) => {
+        let e = document.querySelector(q);
+        if (e?.tagName === 'SUMMARY') return false;
+        const d = e?.closest('.menu, #layers, #data details');
+        if (d) d.open = true;
+        return !!d?.matches('.menu');
+      }, q);
+      await act(q, o);
+      if (menu) await p.evaluate(() => document.querySelectorAll('.menu[open]').forEach((m) => (m.open = false)));
+    };
+  }
+  // Most tests are about muscles and three languages at once; `first` keeps what a new visitor sees.
+  if (!first)
+    await p.evaluate(() => {
+      document.querySelector('[data-p=pAll]').click();
+      document.querySelector('[data-l=all]').click();
+    });
   return { b, c, p };
 };

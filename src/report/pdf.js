@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { state } from '../state.ts';
-import { ui } from '../data/texts.js';
+import { ui, score } from '../data/texts.js';
 import { label } from '../data/names.js';
 import { V, clamp } from '../geometry/math.js';
 import { body } from '../geometry/body.js';
 import { toBody, toBodyN } from '../geometry/figure.js';
 import { rad } from '../geometry/muscles.js';
-import { $, camera, controls, renderer, stage } from '../scene/view.js';
+import { $, camera, controls, renderer, stage, FONT } from '../scene/view.js';
 import { below } from '../scene/layers.js';
 import { fit } from '../scene/build.js';
 import { render } from '../scene/cut.js';
@@ -119,7 +119,7 @@ function pdfPage(pics, who, S) {
   g.fillStyle = '#fff';
   g.fillRect(0, 0, PW, PH);
   let cut = false;
-  const fnt = (z, w = 400) => (g.font = `${w} ${z}px "Avenir Next","Segoe UI",system-ui,sans-serif`),
+  const fnt = (z, w = 400) => (g.font = `${w} ${z}px ${FONT}`),
     put = (t, x, y, z, al = 'left') => {
       g.textAlign = al;
       g.fillText(t, x, y);
@@ -233,7 +233,7 @@ function pdfPage(pics, who, S) {
       put(String(i + 1), x + R, top + R + 0.6 + z * 0.33, z * 0.94, 'center');
     }
     line(label(p.id, p.side), 700, ink, 99, z * 1.06);
-    line([`${p.v}/10`, typeList(p)].filter(Boolean).join(' · '), 600, ink);
+    line([score(p.v), typeList(p)].filter(Boolean).join(' · '), 600, ink);
     if (C.under && below(p).length)
       line(
         `${ui('beneath')}: ${below(p)
@@ -421,7 +421,7 @@ function pdfPage(pics, who, S) {
       g.fillStyle = css(state.pins[s.n].v);
       g.fill();
       g.strokeStyle = '#fff';
-      g.lineWidth = 0.8;
+      g.lineWidth = 1.2;
       g.stroke();
       const z = s.n > 8 ? R * 1.25 : R * 1.5;
       fnt(z, 700);

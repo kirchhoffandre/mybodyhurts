@@ -28,7 +28,7 @@ const ok = (c, m, x = '') => {
   for (const l of ['en', 'de', 'all', 'la']) {
     const q = p.locator(`[data-l=${l}]`);
     if (!(await q.count())) continue;
-    await q.click();
+    await q.evaluate((e) => e.click());
     const x = await p.evaluate(() => {
       const s = __s();
       return Object.keys(s.INFO).filter((k) => {
