@@ -32,6 +32,19 @@ const ok = (c, m, x = '') => {
         },
         [x, y],
       );
+  /** Tap a stop and wait until the bar has got there; how long that takes depends on the machine. */
+  const stop = async (i) => {
+    await p.locator('#stops button').nth(i).tap();
+    await p
+      .waitForFunction((i) => document.querySelector('#stops').children[i].ariaPressed === 'true', i, {
+        timeout: 20000,
+      })
+      .catch(() => {});
+    await still();
+  };
+  // until the first picture is drawn, and nothing is still moving
+  const still = () => p.waitForFunction(() => !app.dirty && !app.move);
+  await still();
   await W(400);
   await p.screenshot({ path: `fv_${w}.png` });
   ok(
@@ -86,8 +99,7 @@ const ok = (c, m, x = '') => {
     [4, '14,3,100,0'],
     [0, '100,0,100,100'],
   ]) {
-    await p.locator('#stops button').nth(i).tap();
-    await W(900);
+    await stop(i);
     ok((await ops()) === want, 'stop ' + i, await ops());
     ok((await p.locator('#stops button').nth(i).getAttribute('aria-pressed')) === 'true', 'marked as chosen');
   }
@@ -95,8 +107,7 @@ const ok = (c, m, x = '') => {
   ok((await ops()).startsWith('27,0.55'), 'between two stops', await ops());
   await p.evaluate(() => document.querySelector('[data-p=pNerv]').click());
   ok(await p.locator('#deep').evaluate((e) => e.classList.contains('off')), 'a view of its own leaves the bar');
-  await p.locator('#stops button').nth(1).tap();
-  await W(900);
+  await stop(1);
   ok(!(await p.evaluate(() => app.nervV)) && (await ops()) === '30,0,100,100', 'and the bar leads back');
   // a muscle spot under solid skin is laid open when picked from the list
   await p.touchscreen.tap(...(await at(-0.1, 0.75)));
@@ -104,10 +115,9 @@ const ok = (c, m, x = '') => {
   ok((await p.evaluate(() => app.pins.at(-1).layer)) !== 'skin', 'spot on a muscle');
   await p.tap('[data-k=dull]');
   await p.tap('#save');
-  await p.locator('#stops button').nth(0).tap();
-  await W(900);
+  await stop(0);
   await p.tap('#log li:last-child');
-  await W(900);
+  await still();
   ok((await p.evaluate(() => app.op.skin)) <= 30, 'skin opens for it');
   await p.reload();
   await p.waitForSelector('#load', { state: 'hidden', timeout: 60000 });
