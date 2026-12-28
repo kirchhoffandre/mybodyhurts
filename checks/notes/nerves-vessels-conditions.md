@@ -2,9 +2,11 @@
 
 ## For the owner to decide
 
+- Warning signs after a blow to the head (`head`, shown for `concussion`, `skullfx`, `nosefx`, `cheekfx`): the app names not waking up. [gesundheitsinformation.de](https://www.gesundheitsinformation.de/gehirnerschuetterung.html) says to call 112 after passing out even briefly; the [NHS](https://www.nhs.uk/conditions/head-injury-and-concussion/) names only not waking up. The NHS also names a black eye without a blow to the eye, bruising behind the ears, a dent or something inside the wound, and an accident at high speed. Should these be added?
+
 ## Could not be checked yet
 
-- Injuries and conditions: only the ICD-10 codes have been checked so far, see below.
+- `scapfx`: cause, treatment and the other signs are correct. No source was found that breathing in makes the pain worse. Sources: [StatPearls NBK537312](https://www.ncbi.nlm.nih.gov/books/NBK537312/) (search text), [orthoinfo.aaos.org](https://orthoinfo.aaos.org/en/diseases--conditions/scapula-shoulder-blade-fractures/) (search text)
 
 ## Checked
 
@@ -131,3 +133,31 @@ Every nerve, vessel and fascia was drawn against the skeleton and its course was
 ### ICD-10 codes
 
 All codes of the 252 injuries and conditions and of the 34 general conditions were compared with the WHO list, version 2019, taken from the Python package [simple-icd-10](https://pypi.org/project/simple-icd-10/). Every code exists and its title fits the entry. Nothing was changed.
+
+### Injuries
+
+"Search text" means that only the text shown in search results could be read, not the whole page.
+
+- `concussion`: correct. Sources: [NHS: head injury and concussion](https://www.nhs.uk/conditions/head-injury-and-concussion/), [gesundheitsinformation.de: gehirnerschuetterung](https://www.gesundheitsinformation.de/gehirnerschuetterung.html), [gesundheitsinformation.de: behandlung einer gehirnerschuetterung](https://www.gesundheitsinformation.de/behandlung-einer-gehirnerschuetterung.html)
+- `skullfx`: correct. Sources: [NHS: head injury and concussion](https://www.nhs.uk/conditions/head-injury-and-concussion/), [StatPearls NBK470175](https://www.ncbi.nlm.nih.gov/books/NBK470175/) (search text)
+- `nosefx`: correct. Sources: [NHS: broken nose](https://www.nhs.uk/conditions/broken-nose/), [Wikipedia: Nasal fracture](https://en.wikipedia.org/wiki/Nasal_fracture)
+- `orbitfx`: correct. Sources: [Wikipedia: Orbital blowout fracture](https://en.wikipedia.org/wiki/Orbital_blowout_fracture), [StatPearls NBK534825](https://www.ncbi.nlm.nih.gov/books/NBK534825/) (search text), [uhsussex.nhs.uk](https://www.uhsussex.nhs.uk/wp-content/uploads/2024/02/2290-Orbital-fractures-2022.pdf) (search text)
+- `cheekfx`: correct. Sources: [Wikipedia: Zygoma fracture](https://en.wikipedia.org/wiki/Zygoma_fracture), [Wikipedia: Zygomaticomaxillary complex fracture](https://en.wikipedia.org/wiki/Zygomaticomaxillary_complex_fracture), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4145677/) (search text)
+- `jawfx`: correct. Sources: [StatPearls NBK507705](https://www.ncbi.nlm.nih.gov/books/NBK507705/) (search text), [StatPearls NBK553119](https://www.ncbi.nlm.nih.gov/books/NBK553119/) (search text)
+- `jawdisl`: correct. Sources: [Wikipedia: Dislocation of jaw](https://en.wikipedia.org/wiki/Dislocation_of_jaw), [StatPearls NBK549809](https://www.ncbi.nlm.nih.gov/books/NBK549809/) (search text), [medlineplus.gov](https://medlineplus.gov/ency/article/000019.htm) (search text)
+- `whiplash`: correct. Sources: [NHS: whiplash](https://www.nhs.uk/conditions/whiplash/), [Wikipedia: Whiplash (medicine)](<https://en.wikipedia.org/wiki/Whiplash_(medicine)>)
+- `claviclefx`: changed: the text read as if the sling were worn for 6 to 12 weeks. It is usually worn for 2 to 6 weeks; the bone heals in about 6 to 12. Sources: [NHS: broken collarbone](https://www.nhs.uk/conditions/broken-collarbone/), [ruh.nhs.uk](https://www.ruh.nhs.uk/patients/patient_information/ORT038_Advice_after_breaking_your_clavicle.pdf) (search text), [StatPearls NBK507892](https://www.ncbi.nlm.nih.gov/books/NBK507892/) (search text)
+- `neckfx`: correct. Sources: [Wikipedia: Cervical fracture](https://en.wikipedia.org/wiki/Cervical_fracture), [StatPearls NBK448129](https://www.ncbi.nlm.nih.gov/books/NBK448129/) (search text), [StatPearls NBK557546](https://www.ncbi.nlm.nih.gov/books/NBK557546/) (search text)
+- `acsep`: correct. Sources: [StatPearls NBK493188](https://www.ncbi.nlm.nih.gov/books/NBK493188/) (search text), [medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000562.htm) (search text), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6396285/) (search text)
+- `scsprain`: correct. Sources: [StatPearls NBK507894](https://www.ncbi.nlm.nih.gov/books/NBK507894/) (search text), [orthoinfo.aaos.org](https://orthoinfo.aaos.org/en/diseases--conditions/sternoclavicular-sc-joint-disorders/) (search text)
+- `shoulderdisl`: correct. Sources: [NHS: dislocated shoulder](https://www.nhs.uk/conditions/dislocated-shoulder/), [NHS: broken arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/)
+- `cufftear`: correct. Sources: [StatPearls NBK547664](https://www.ncbi.nlm.nih.gov/books/NBK547664/) (search text), [medlineplus.gov](https://medlineplus.gov/rotatorcuffinjuries.html) (search text), [orthoinfo.aaos.org](https://orthoinfo.aaos.org/en/diseases--conditions/rotator-cuff-tears/) (search text)
+- `slap`: correct. Sources: [StatPearls NBK538284](https://www.ncbi.nlm.nih.gov/books/NBK538284/) (search text), [orthoinfo.aaos.org](https://orthoinfo.aaos.org/en/diseases--conditions/slap-tears/) (search text), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5894372/) (search text)
+- `bicepsprox`: correct. Sources: [StatPearls NBK513235](https://www.ncbi.nlm.nih.gov/books/NBK513235/) (search text), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8771414/) (search text)
+- `humproxfx`: correct. Sources: [NHS: broken arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/), [StatPearls NBK470346](https://www.ncbi.nlm.nih.gov/books/NBK470346/) (search text), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC9211385/) (search text)
+- `humshaftfx`: correct. Sources: [NHS: broken arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/), [StatPearls NBK448074](https://www.ncbi.nlm.nih.gov/books/NBK448074/) (search text), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC10374687/) (search text)
+- `pectear`: correct. Sources: [StatPearls NBK549875](https://www.ncbi.nlm.nih.gov/books/NBK549875/) (search text), [orthoinfo.aaos.org](https://orthoinfo.aaos.org/en/diseases--conditions/pectoralis-tendon-tear/) (search text), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC6378447/) (search text)
+- `ribfx`: correct. Sources: [NHS: broken or bruised ribs](https://www.nhs.uk/conditions/broken-or-bruised-ribs/)
+- `ribbruise`: correct. Sources: [NHS: broken or bruised ribs](https://www.nhs.uk/conditions/broken-or-bruised-ribs/)
+
+### Conditions
