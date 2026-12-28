@@ -437,7 +437,7 @@ How to work through this list: [README.md](README.md). What was found: [notes/ne
 - [x] Pregnancy · Schwangerschaft (`preg`)
 - [x] Breastfeeding · Stillzeit (`lact`)
 - [x] Endometriosis · Endometriose (`gendo`)
-- [x] Polycystic ovary syndrome (PCOS) · Polyzystisches Ovarialsyndrom (PCOS) (`pcos`)
+- [x] Polyendocrine metabolic ovarian syndrome (PMOS, formerly PCOS) · Polyendokrines metabolisches Ovarialsyndrom (PMOS, früher PCOS) (`pcos`)
 - [x] Menopause or perimenopause · Wechseljahre (`meno`)
 - [x] Enlarged prostate · Vergrößerte Prostata (`bph`)
 
