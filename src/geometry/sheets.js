@@ -399,7 +399,11 @@ export const PADS = [
     () => B(0.003, (s) => s.ell([0.088, 0.944, 0.0285], [0.011, 0.017, 0.0032], 0.003, false, 0, -0.25)),
   ],
   ['buTroch', 'bursa', () => B(0.003, (s) => s.ell([0.1585, 0.908, -0.012], [0.0032, 0.021, 0.014]))],
-  ['buIsch', 'bursa', () => B(0.003, (s) => s.ell([0.066, 0.86, -0.046], [0.013, 0.0045, 0.011]))],
+  [
+    'buIsch',
+    'bursa',
+    () => B(0.003, (s) => s.ell([0.066, 0.86, -0.0455], [0.013, 0.011, 0.0035], 0.003, false, 0, -0.3)),
+  ],
   ['buSuprapat', 'bursa', () => B(0.004, (s) => s.ell([0.103, 0.56, 0.0195], [0.016, 0.022, 0.0036]))],
   ['buPrepat', 'bursa', () => B(0.003, (s) => s.ell([0.1, 0.516, 0.0425], [0.0145, 0.0165, 0.0028]))],
   ['buInfrapat', 'bursa', () => B(0.003, (s) => s.ell([0.1, 0.468, 0.03], [0.0095, 0.0085, 0.003]))],
@@ -524,7 +528,8 @@ export function joints() {
           l = V.len(q);
         return min(0.0335 - l, (dot(q, n) / l - 0.45) * 0.02, 0.0195 - V.len(sub(p, GL)));
       }),
-    caElbH: () => cap(['humerus'], face(['ulna', 'radius'], 0.0125, -0.35)),
+    // The height limit keeps it inside the joint capsule, below the hollow for the tip of the elbow
+    caElbH: () => cap(['humerus'], (p, n) => min(face(['ulna', 'radius'], 0.0125, -0.35)(p, n), 1.145 - p[1])),
     caElbU: () => cap(['ulna'], face(['humerus'], 0.0055, 0.25)),
     caElbR: () => cap(['radius'], face(['humerus'], 0.011, 0.2)),
     caWrR: () => cap(['radius'], face(['scaphoideum', 'lunatum'], 0.01, 0.35)),

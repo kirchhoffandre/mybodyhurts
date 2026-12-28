@@ -42,12 +42,12 @@ RadHead|Caput radii|Head of the radius|Speichenkopf|radius|8|f:65 24 2|||lgAnnul
 RadTub|Tuberositas radii|Biceps bump of the radius|Bizeps-Rauigkeit der Speiche|radius|8|f:165 6 6||biceps|
 RadSt|Processus styloideus radii|Tip of the radius at the thumb side of the wrist|Griffelfortsatz der Speiche|radius|8|f:965 17 0||brachiorad|lgRCLwr
 Scaph|Tuberculum ossis scaphoidei|Bump of the scaphoid (palm side)|Kahnbeinhöcker (Handfläche)|scaphoideum|5|h:12 14 7|apb||lgFlexRet
-Trapz|Tuberculum ossis trapezii|Bump of the trapezium (palm side)|Höcker des großen Vielecksbeins|trapezium|5|h:23 17 8|apb oppPoll fpb||lgFlexRet
+Trapz|Tuberculum ossis trapezii|Bump of the trapezium (palm side)|Höcker des großen Vieleckbeins|trapezium|5|h:23 17 8|apb oppPoll fpb||lgFlexRet
 Hook|Hamulus ossis hamati|Hook of the hamate|Hakenbeinhaken|hamatum|5|h:22 -13 7|fdmbH oppDm|fcu|lgFlexRet
 Crest|Crista iliaca|Top of the hip bone (iliac crest)|Beckenkamm|coxae|20|131 1062 -12|latissimus obliquusInt transvAbd quadLumb|obliquusExt|tsLumb lgIliolumb
 ASIS|Spina iliaca anterior superior|Front upper hip spine (ASIS)|Vorderer oberer Darmbeinstachel (SIAS)|coxae|9|118 1012 50|sartorius tfl||lgInguinal
 AIIS|Spina iliaca anterior inferior|Front lower hip spine (AIIS)|Vorderer unterer Darmbeinstachel|coxae|9|102 966 44|rectusFem||lgIliofem
-PSIS|Spina iliaca posterior superior|Back upper hip spine (PSIS, dimple of the lower back)|Hinterer oberer Darmbeinstachel (SIPS)|coxae|9|45 1004 -88|multifidus||lgSIpost
+PSIS|Spina iliaca posterior superior|Back upper hip spine (PSIS, dimple of the lower back)|Hinterer oberer Darmbeinstachel (SIPS)|coxae|9|45 1004 -88|multifidus||lgSIpost lgSacrotub
 IliacF|Fossa iliaca|Inner hollow of the hip bone|Darmbeingrube|coxae|16|106 1016 -10|iliacus||
 Ischium|Tuber ischiadicum|Sit bone (ischial tuberosity)|Sitzbeinhöcker|coxae|13|66 860 -42|bicepsFem semitend semimemb addMag quadFem gemInf||lgSacrotub buIsch
 PubTub|Tuberculum pubicum|Bump of the pubic bone|Schambeinhöcker|coxae|8|18 915 54||psoasMin|lgInguinal
