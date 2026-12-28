@@ -35,7 +35,13 @@ const TYPES = {
   const b = await chromium.launch({
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
-  const c = await b.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+  const c = await b.newContext({
+    viewport: { width: 390, height: 664 },
+    hasTouch: true,
+    isMobile: true,
+    userAgent:
+      'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36',
+  });
   c.setDefaultTimeout(90000);
   const p = await c.newPage();
   p.on('pageerror', (e) => console.log('ERR', e.stack.slice(0, 400)));
@@ -119,6 +125,16 @@ const TYPES = {
   ok(await q.isVisible('#instios'), 'iPhone: the way through the share menu is explained');
   ok(!(await q.isVisible('#instgo')), 'iPhone: no button that would do nothing');
   await q.locator('#instsec').screenshot({ path: 'install-iphone.png' });
+
+  const d = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  await d.goto(url);
+  await d.waitForSelector('#load', { state: 'hidden', timeout: 60000 });
+  await d.evaluate(() => dispatchEvent(new Event('beforeinstallprompt')));
+  ok(!(await d.isVisible('#instsec')), 'computer: installing is not offered');
+  const dcdp = await d.context().newCDPSession(d);
+  const { url: manifest } = await dcdp.send('Page.getAppManifest');
+  ok(!manifest, 'computer: the browser finds no app to install', manifest);
+  ok(await d.evaluate(() => navigator.serviceWorker.ready.then(() => true)), 'computer: still works without internet');
   await b.close();
   server.close();
   console.log(bad ? bad + ' FAILED' : 'ALL OK');

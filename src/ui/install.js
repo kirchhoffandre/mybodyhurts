@@ -13,6 +13,11 @@ export function offerInstall() {
   // iPhones and iPads have no install question, only the share menu. New iPads call themselves Macs.
   const apple =
     /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!apple && !/Android/.test(navigator.userAgent)) {
+    // only phones and tablets: without the manifest, browsers on computers see an ordinary page, not an app
+    document.querySelector('link[rel=manifest]')?.remove();
+    return;
+  }
   $('instios').hidden = !apple;
   $('instsec').hidden = !apple;
   let ask = null;
