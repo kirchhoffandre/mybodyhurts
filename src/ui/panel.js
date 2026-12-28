@@ -11,7 +11,7 @@ import { op, structs } from '../scene/structs.js';
 import { $, reduced } from '../scene/view.js';
 import { PRESET, absent, applyOpacity, below, setOps, shown, solid } from '../scene/layers.js';
 import { cutOff } from '../scene/cut.js';
-import { cam, goBack } from '../scene/camera.js';
+import { cam, goBack, refit } from '../scene/camera.js';
 import { cleanAsk, cleanInj, record } from '../pins/clean.js';
 import { css, persist } from '../pins/store.js';
 import { setTracing, spreadUI, tracing } from '../pins/spread.js';
@@ -56,7 +56,12 @@ export function commit() {
 }
 /** On a phone the form gets most of the screen while it is filled in; drawing and moving need the body. */
 export function roomUI() {
-  document.body.classList.toggle('form', !!state.sel && !tracing && !moving);
+  const c = document.body.classList,
+    on = !!state.sel && !tracing && !moving;
+  if (c.contains('form') !== on) {
+    c.toggle('form', on);
+    refit(); // at once: the next tap may come before the browser reports the new size
+  }
   if (!state.sel || tracing) goBack();
 }
 /** After the form is closed by hand: show the list, with the focus on its spot. */

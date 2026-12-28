@@ -275,7 +275,8 @@ export function fit() {
   camera.updateProjectionMatrix();
   // free room above the head and below the feet, where the bar and the view buttons are
   const top = h < 420 ? 9 : 24,
-    low = Math.max(h < 420 ? 57 : 72, view.getBoundingClientRect().bottom - $('deep').getBoundingClientRect().top + 6),
+    bar = $('deep').getBoundingClientRect(), // not there on low phones while the form is open
+    low = bar.height ? Math.max(h < 420 ? 57 : 72, view.getBoundingClientRect().bottom - bar.top + 6) : top,
     px = 1.88 / Math.max(h - top - low, 120),
     k = Math.max(1, 0.96 / (px * w));
   HOME[2] = (px * k * h) / 2 / Math.tan(rad(15));

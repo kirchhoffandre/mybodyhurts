@@ -4,11 +4,10 @@ import { TYPES, ui } from '../data/texts.js';
 import { toBody, toBodyN } from '../geometry/figure.js';
 import { op } from '../scene/structs.js';
 import { $, camera, controls, reduced, renderer, view } from '../scene/view.js';
-import { DEPTHS, HOME, PRESET, applyOpacity, depthOf, peel, setDepth, setOps, setPeel } from '../scene/layers.js';
-import { fit } from '../scene/build.js';
+import { DEPTHS, PRESET, applyOpacity, depthOf, peel, setDepth, setOps, setPeel } from '../scene/layers.js';
 import { setSex } from '../scene/figure.js';
 import { CUTR, CUTV, cut, cutCam, cutOff, cutSet, cutShow, kept } from '../scene/cut.js';
-import { CAMS, cam, climb, glide, stay, zoom } from '../scene/camera.js';
+import { CAMS, cam, climb, glide, refit, stay, zoom } from '../scene/camera.js';
 import { HK, cleanHist } from '../pins/clean.js';
 import { objs, persist } from '../pins/store.js';
 import { addSpread, near, setSpread, setTracing, tracing, unmount } from '../pins/spread.js';
@@ -549,15 +548,5 @@ export function wire() {
       $('layers').querySelector('summary').focus();
     }
   };
-  new ResizeObserver(() => {
-    const d = HOME[2];
-    fit();
-    if (d && !state.move) {
-      const o = camera.position.clone().sub(controls.target);
-      if (Math.abs(o.length() - d) < 0.02) {
-        controls.target.y = HOME[1];
-        camera.position.copy(controls.target).add(o.setLength(HOME[2]));
-      }
-    }
-  }).observe(view);
+  new ResizeObserver(refit).observe(view);
 }

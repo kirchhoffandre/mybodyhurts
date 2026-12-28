@@ -53,6 +53,17 @@ export const CAMS = {
   right: [-1, 0.02, 0],
   reset: [0.34, 0.1, 1],
 };
+/** The view has a new size. A camera that shows the whole body keeps showing the whole body. */
+export function refit() {
+  const d = HOME[2];
+  fit();
+  if (!d || state.move) return;
+  const o = from();
+  if (Math.abs(o.length() - d) < 0.02) {
+    controls.target.y = HOME[1];
+    camera.position.copy(controls.target).add(o.setLength(HOME[2]));
+  }
+}
 export const cam = (k) => {
   fit(); // closing the form may just have changed the size of the view
   glide(new THREE.Vector3(0, HOME[1], 0), CAMS[k], HOME[2]);

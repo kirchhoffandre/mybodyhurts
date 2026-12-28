@@ -87,6 +87,8 @@ const ok = (c, m, x = '') => {
   await still();
   ok((await box('#view')).height === v0.height && (await far()) > 0.95, 'whole body for drawing', await far());
   await p.tap('#traced');
+  await still();
+  ok(Math.abs((await far()) - 1) < 0.02, 'the whole body also fits above the form', await far());
   await p.tap('[data-k=dull]');
   await p.evaluate(() => (document.querySelector('aside').scrollTop = 600));
   await p.tap('#save');
@@ -98,6 +100,20 @@ const ok = (c, m, x = '') => {
   ok(await p.evaluate(() => document.activeElement === document.querySelector('#log li')), 'and has the focus');
   ok((await box('#toast')).bottom <= side.top, 'the message does not cover the list');
   ok((await far()) > 0.95, 'whole body again', await far());
+  // the camera follows the size of the view at once, also in the cut view
+  const shape = await p.evaluate(() => {
+    const off = () => Math.abs(app.camera.aspect / (app.view.clientWidth / app.view.clientHeight) - 1);
+    app.cutSet('y');
+    app.open(app.pins[0]);
+    const a = off();
+    document.querySelector('#save').click();
+    const b = off();
+    app.cutOff();
+    app.cam('reset');
+    return Math.max(a, b);
+  });
+  ok(shape < 0.01, 'camera and view have the same shape', shape);
+  await still();
   // a part that was looked up stays offered, and Enter in the search does not mark it at once
   await p.fill('#find', 'piriformis');
   await p.keyboard.press('Enter');
