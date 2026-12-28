@@ -19,6 +19,7 @@ import './geometry/attachments.js';
 import './data/tendons.js';
 import './data/conditions.js';
 import './data/condition-info.js';
+import './data/condition-help.js';
 import './data/general.js';
 import './geometry/diaphragm.js';
 import './data/nerves.js';

@@ -299,9 +299,10 @@ const UI = {
     how: 'How did it happen?',
     howph: 'e.g. twisted the knee playing football',
     injtip:
-      'These are common around this spot. It is general information, not a diagnosis, and pain can come from somewhere else. Tap a name to read more.',
+      'These are common around this spot. It is general information, not a diagnosis, and pain can come from somewhere else. Tap a name to read more. Before taking any medicine, ask a doctor or pharmacist whether it suits you.',
     signs: 'Typical signs:',
     help: 'When to get help:',
+    aid: 'What usually helps:',
     hE: 'If this is new, it is an emergency. Call your emergency number (112 in Europe) or go to an emergency department.',
     hU: 'If this is new, get it checked today.',
     hS: 'Have it checked by a doctor in the next few days.',
@@ -624,9 +625,10 @@ const UI = {
     how: 'Wie ist es passiert?',
     howph: 'z. B. Knie beim Fußball verdreht',
     injtip:
-      'Das kommt an dieser Stelle häufig vor. Es sind allgemeine Informationen, keine Diagnose, und Schmerz kann auch von woanders kommen. Für mehr auf einen Namen tippen.',
+      'Das kommt an dieser Stelle häufig vor. Es sind allgemeine Informationen, keine Diagnose, und Schmerz kann auch von woanders kommen. Für mehr auf einen Namen tippen. Vor der Einnahme von Medikamenten ärztlich oder in der Apotheke fragen, ob sie geeignet sind.',
     signs: 'Typische Anzeichen:',
     help: 'Wann Hilfe holen:',
+    aid: 'Was meist hilft:',
     hE: 'Wenn es neu ist, ist es ein Notfall. Den Notruf (112 in Europa) wählen oder in eine Notaufnahme gehen.',
     hU: 'Wenn es neu ist, noch heute untersuchen lassen.',
     hS: 'In den nächsten Tagen ärztlich untersuchen lassen.',

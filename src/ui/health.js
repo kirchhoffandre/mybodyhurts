@@ -2,6 +2,7 @@ import { state } from '../state.ts';
 import { ui } from '../data/texts.js';
 import { fits } from '../geometry/figure.js';
 import { GEN, genName } from '../data/general.js';
+import { GENAID } from '../data/condition-help.js';
 import { $ } from '../scene/view.js';
 import { HK, cleanGen, cleanHist } from '../pins/clean.js';
 import { persist } from '../pins/store.js';
@@ -126,6 +127,14 @@ export function genUI() {
       );
       c.lastChild.setAttribute('aria-label', `${ui('injx')}: ${genName(j)}`);
       d.append(b, c);
+      if (j.id) {
+        const h = document.createElement('p'),
+          x = document.createElement('b');
+        h.className = 'aid';
+        x.textContent = ui('aid') + ' ';
+        h.append(x, GENAID[j.id][state.lang === 'de' ? 'de' : 'en']);
+        d.append(h);
+      }
       return d;
     }),
   );
