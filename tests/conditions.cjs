@@ -117,25 +117,6 @@ const ok = (c, m, x = '') => {
   await w(400);
   await p.locator('aside').screenshot({ path: process.cwd() + '/i2.png' });
   ok((await p.locator('#injlist .sug').count()) > 3, 'suggestions shown');
-  const list = () =>
-    p.evaluate(() => ({
-      heads: [...document.querySelectorAll('#injlist .f')].map((e) => e.textContent),
-      rows: [...document.querySelectorAll('#injlist .sug')].map((e) => [
-        e.querySelector('.nm').dataset.id,
-        e.querySelector('.kind').textContent,
-      ]),
-      ...(({ INJ, common, pins }) => ({ want: common(pins.at(-1)).all.map((id) => [id, INJ[id].k]) }))(__s()),
-    }));
-  let l = await list();
-  ok(l.heads.join() === 'Common injuries and conditions here', 'one list', l.heads.join());
-  ok(l.want.length > 7 && l.rows.length === 6, 'six shown at first', l.rows.length + ' of ' + l.want.length);
-  await p.click('#injlist .more');
-  l = await list();
-  ok(
-    l.rows.join() === l.want.map(([id, k]) => [id, k === 'i' ? 'Injury' : 'Condition']).join(),
-    'show more gives all, nearest first, each labelled',
-    l.rows.join(' '),
-  );
   await p.fill('#injfind', 'my odd injury');
   await p.locator('#injfound button').last().click();
   ok(await p.locator('#injgw').isVisible(), 'grade offered for own words');
@@ -184,6 +165,33 @@ const ok = (c, m, x = '') => {
   await p.click('#log li:nth-child(1)');
   await p.locator('#injury').evaluate((e) => (e.open = true));
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll on phone');
+  // a part picked by name, not by a click, so that the spot is the same on every machine
+  await p.click('[data-l=en]');
+  await p.evaluate(() => {
+    const s = __s();
+    s.show(s.structs.find((m) => m.userData.id === 'faCrur' && m.userData.side !== 'r'));
+    document.querySelector('#toast').lastElementChild.onclick();
+    document.querySelector('#injury').open = true;
+  });
+  const list = () =>
+    p.evaluate(() => ({
+      heads: [...document.querySelectorAll('#injlist .f')].map((e) => e.textContent),
+      rows: [...document.querySelectorAll('#injlist .sug')].map((e) => [
+        e.querySelector('.nm').dataset.id,
+        e.querySelector('.kind').textContent,
+      ]),
+      ...(({ INJ, common, pins }) => ({ want: common(pins.at(-1)).all.map((id) => [id, INJ[id].k]) }))(__s()),
+    }));
+  let l = await list();
+  ok(l.heads.join() === 'Common injuries and conditions here', 'one list', l.heads.join());
+  ok(l.want.length > 7 && l.rows.length === 6, 'six shown at first', l.rows.length + ' of ' + l.want.length);
+  await p.click('#injlist .more');
+  l = await list();
+  ok(
+    l.rows.join() === l.want.map(([id, k]) => [id, k === 'i' ? 'Injury' : 'Condition']).join(),
+    'show more gives all, nearest first, each labelled',
+    l.rows.join(' '),
+  );
   console.log(bad ? bad + ' FAILED' : 'ALL OK');
   await b.close();
 })();
