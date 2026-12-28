@@ -115,7 +115,6 @@ export const DICT = {
   transvAbd: ['Musculus transversus abdominis', 'Transversus abdominis', 'Querer Bauchmuskel'],
   diaphragma: ['Diaphragma', 'Diaphragm', 'Zwerchfell'],
   sternohyoid: ['Musculus sternohyoideus', 'Sternohyoid', 'Brustbein-Zungenbein-Muskel'],
-  scalMed: ['Musculus scalenus medius', 'Middle scalene', 'Mittlerer Treppenmuskel'],
   apb: ['Musculus abductor pollicis brevis', 'Abductor pollicis brevis', 'Kurzer Daumenabspreizer'],
   adminH: ['Musculus abductor digiti minimi manus', 'Abductor digiti minimi (hand)', 'Kleinfingerabspreizer'],
   addLong: ['Musculus adductor longus', 'Adductor longus', 'Langer Schenkelanzieher'],
