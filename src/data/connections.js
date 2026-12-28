@@ -576,7 +576,7 @@ lgSphenomand:os_sphenoidale mandibula
 lgStylohyoid:os_temporale hyoid
 lgThyrohy:thyroidC hyoid
 lgCricothy:cricoidC thyroidC
-lgNuchae:os_occipitale C2-C7
+lgNuchae:os_occipitale C1-C7
 lgAlar:C2 os_occipitale
 lgApicis:C2 os_occipitale
 lgTransAtl:C1
@@ -601,9 +601,9 @@ lgAnnulare:ulna radius
 lgChorda:ulna radius
 lgMembAnt:ulna radius
 lgTFCC:ulna radius
-lgRCpalm:radius lunatum capitatum
+lgRCpalm:radius scaphoideum lunatum capitatum
 lgRCdors:radius triquetrum
-lgUCpalm:ulna lunatum triquetrum
+lgUCpalm:ulna lunatum triquetrum capitatum
 lgUCLwr:ulna triquetrum
 lgRCLwr:radius scaphoideum
 lgScapholun:scaphoideum lunatum
@@ -653,7 +653,7 @@ lgCFL:fibula calcaneus
 lgPTFL:fibula talus
 lgTaloCalc:talus calcaneus
 lgSpring:calcaneus naviculare
-lgLongPlant:calcaneus cuboideum
+lgLongPlant:calcaneus cuboideum mt2-mt4
 lgShortPlant:calcaneus cuboideum
 lgBifurc:calcaneus naviculare cuboideum
 lgTaloNav:talus naviculare

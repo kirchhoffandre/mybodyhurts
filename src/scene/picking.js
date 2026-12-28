@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { state } from '../state.ts';
+import { score } from '../data/texts.js';
 import { isCaps, isFasc, isInner, isJoint, isMark, isNerve, isVeil, isVess } from '../data/kinds.js';
 import { DICT } from '../data/terms.js';
 import { LI, has, names } from '../data/names.js';
@@ -244,7 +245,7 @@ export function hover(e) {
   nameLines(tip, id, side);
   if (p) {
     const s = document.createElement('span');
-    s.textContent = `#${state.pins.indexOf(p) + 1} · ${p.v}/10`;
+    s.textContent = `#${state.pins.indexOf(p) + 1} · ${score(p.v)}`;
     tip.append(s);
   }
   tip.hidden = false;

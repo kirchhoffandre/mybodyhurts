@@ -7,7 +7,7 @@ import { nerveLine } from '../data/nerve-supply.js';
 import { DOES, MOVES } from '../data/movements.js';
 import { TRAILS, trailName } from '../data/chains.js';
 import { connWord, connects, linksOf } from '../data/links.js';
-import { structs } from '../scene/structs.js';
+import { op, structs } from '../scene/structs.js';
 import { $, reduced } from '../scene/view.js';
 import { PRESET, absent, applyOpacity, below, setOps, shown, solid } from '../scene/layers.js';
 import { cutOff } from '../scene/cut.js';
@@ -19,11 +19,11 @@ import { setHover } from '../scene/picking.js';
 import { moving, setMoving } from '../pins/place.js';
 import { reveal, show } from '../scene/show.js';
 import { trendUI } from './trend.js';
-import { chip, injUI } from './injuries.js';
+import { chip, injUI, warnUI } from './injuries.js';
 import { refresh } from './log.js';
 import { closeSheet } from './sheet.js';
 
-export let draft = { v: 5, types: [], notes: '', inj: null, ask: cleanAsk() },
+export let draft = { v: null, types: [], notes: '', inj: null, ask: cleanAsk() },
   wide = {},
   toastT;
 export function toast(t, undo, act = ui('undo')) {
@@ -54,13 +54,15 @@ export function commit() {
   if (face() !== was) state.sel.ed = Date.now();
   persist();
 }
-export function open(p, fresh = false) {
+let named = false;
+export function open(p, fresh = false, byName = false) {
+  named = byName;
   if (moving) setMoving(false);
   if (tracing) setTracing(false);
   closeSheet();
   const m =
     !fresh && p.layer !== 'skin' && structs.find((q) => q.userData.id === bare(p.id) && q.userData.side === p.side);
-  if (m && (!shown(m) || solid(m) < 40)) reveal(m);
+  if (m && (!shown(m) || solid(m) < 40 || (op.skin > 60 && !state.solo))) reveal(m);
   if (state.sel && state.sel !== p) commit();
   state.sel = p;
   state.isNew = fresh;
@@ -85,7 +87,23 @@ export function shut(save = true) {
   state.isNew = false;
   refresh();
 }
-export function remove(p) {
+/** Close: a new spot in which nothing was entered was probably a stray tap and is not kept. */
+export function closeEntry() {
+  const p = state.sel,
+    empty =
+      state.isNew &&
+      !named &&
+      draft.v == null &&
+      !draft.types.length &&
+      !draft.notes.trim() &&
+      !draft.inj &&
+      !askCount(draft.ask) &&
+      !p.spread.length;
+  if (!empty) return shut();
+  if (moving) setMoving(false);
+  remove(p, 'dropped');
+}
+export function remove(p, said = 'deleted') {
   if (tracing) setTracing(false);
   delete state.tod[p.key];
   const i = state.pins.indexOf(p);
@@ -97,7 +115,7 @@ export function remove(p) {
   state.pins.splice(i, 1);
   persist();
   refresh();
-  toast(ui('deleted'), () => {
+  toast(ui(said), () => {
     state.pins.splice(Math.min(i, state.pins.length), 0, p);
     persist();
     refresh();
@@ -296,6 +314,7 @@ export function entryUI() {
   $('alt').hidden = L.length < 2;
   $('conn').hidden = !connects(state.sel.id);
   $('conn').textContent = `${connWord(state.sel.id)}: ${connects(state.sel.id)}`;
+  warnUI();
   linkUI();
   moveUI();
   $('nby').hidden = !nerveLine(state.sel.id);
@@ -306,10 +325,15 @@ export function entryUI() {
   $('under').textContent = `${ui('beneath')}: ${below(state.sel)
     .map((u) => label(...u))
     .join('; ')}`;
+  $('about').hidden = [...$('about').children].slice(1).every((e) => e.hidden);
   $('int').min = state.isNew ? 1 : 0;
-  $('int').value = draft.v;
-  $('int').setAttribute('aria-valuetext', draft.v ? `${draft.v}/10` : ui('nopain'));
-  $('val').textContent = draft.v;
+  const blank = draft.v == null;
+  $('int').value = draft.v ?? 5;
+  $('int').setAttribute('aria-valuetext', blank ? ui('pno') : draft.v ? `${draft.v}/10` : ui('nopain'));
+  $('int').classList.toggle('blank', blank);
+  $('val').classList.toggle('blank', blank);
+  $('unset').hidden = !blank;
+  $('val').textContent = draft.v ?? '–';
   $('val').style.background = css(draft.v);
   $('int').style.setProperty('--c', css(draft.v));
   $('save').textContent = ui(state.isNew ? 'save' : 'update');

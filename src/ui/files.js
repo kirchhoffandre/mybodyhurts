@@ -75,7 +75,7 @@ function joinPins(A, B) {
     const b = B.find((q) => q.key === a.key);
     if (!b) return a;
     const ser = cleanSer([...a.ser, ...b.ser], a.v, a.at);
-    return { ...(b.ed > a.ed ? b : a), ser, v: ser[ser.length - 1].v };
+    return { ...(b.ed > a.ed ? b : a), ser, v: ser.at(-1)?.v ?? null };
   });
   return [...o, ...B.filter((b) => !A.some((a) => a.key === b.key))];
 }

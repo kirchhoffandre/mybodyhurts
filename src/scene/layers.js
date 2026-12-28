@@ -44,6 +44,19 @@ export const setPeel = (v) => {
     op.muscle = v < 3 ? 100 : 0;
   },
   level = () => Math.min(3, Math.round(peel) + 1);
+/* One bar from outside to inside: 0 skin, 1 muscles, 2 and 3 the deeper ones, 4 bones. Between 0 and 1 the skin fades, after that muscles are peeled. */
+export const DEPTHS = ['d0', 'd1', 'd2', 'd3', 'd4'],
+  depthOf = () => (op.skin > 60 || (op.skin > 30 && !peel) ? (100 - op.skin) / 70 : 1 + peel);
+export function setDepth(v) {
+  state.solo = state.boneWas = null;
+  state.trail = '';
+  state.tendV = state.nervV = state.vessV = state.fascV = state.jointV = false;
+  setPeel(Math.max(0, v - 1));
+  op.skin = Math.round(v < 1 ? 100 - 70 * v : 30 - (16 / 3) * (v - 1));
+  op.bone = 100;
+  op.lig = v < 4 ? 100 : 0;
+  applyOpacity();
+}
 /** How solid a muscle is right now, 0 to 1. */
 export const alpha = (u) => {
   const d = u.depth ?? 1;
@@ -117,6 +130,8 @@ export const shown = (m) => {
   if (absent(m)) return false;
   if (state.solo) return m === state.solo;
   if (state.trail) return inTrail(u);
+  // solid skin hides all of it, also where a muscle lies a hair above the skin
+  if (op.skin === 100 && u.layer !== 'skin' && !cut.ax) return false;
   if (isMark(u.id) && (op.muscle > 0 || op.lig >= 40 || state.tendV || state.nervV || state.vessV)) return false;
   if (isBursa(u.id) && (op.muscle > 0 || state.fascV || state.jointV)) return false;
   if (isJoint(u.id) ? !state.jointV : state.jointV && u.layer === 'lig' && !JOINTX.includes(u.id)) return false;
@@ -292,6 +307,14 @@ export const peelUI = () => {
   $('o-muscle').value = peel * 100;
   $('o-muscle').setAttribute('aria-valuetext', t);
   $('v-muscle').textContent = t;
+  const d = depthOf(),
+    // a view of its own, such as only the nerves, has no place on the bar
+    own = !!(state.solo || state.trail || state.tendV || state.nervV || state.vessV || state.fascV || state.jointV);
+  $('depth').value = d * 100;
+  $('depth').setAttribute('aria-valuetext', ui(DEPTHS[Math.round(d)]));
+  $('deep').classList.toggle('off', own);
+  for (const [i, b] of [...$('stops').children].entries())
+    b.setAttribute('aria-pressed', !own && Math.abs(d - i) < 0.03);
 };
 export const paint = (g, fn) => {
   g.col = [];

@@ -1,5 +1,5 @@
 import { state } from '../state.ts';
-import { ui } from '../data/texts.js';
+import { ui, score } from '../data/texts.js';
 import { label } from '../data/names.js';
 import { nerveLine } from '../data/nerve-supply.js';
 import { connWord, connects } from '../data/links.js';
@@ -43,7 +43,7 @@ export function report() {
           { nerve: 'pNerv', vess: 'pVess', tendon: 'pTend', fasc: 'pFasc', caps: 'pJoint' }[tissue(p.id, p.layer)] ||
             p.layer,
         ),
-      pad('intensity') + `${p.v}/10`,
+      pad('intensity') + (p.v == null ? ui('pno') : score(p.v)),
       ...(p.ser.length > 1 ? [pad('trend') + serLine(p)] : []),
       pad('type') + (typeList(p) || ui('unspec')),
       ...(p.spread.length ? [pad('sprl') + lineText(p)] : []),

@@ -1,4 +1,5 @@
 import { state } from '../state.ts';
+import { ui } from '../data/texts.js';
 import { V } from '../geometry/math.js';
 import { cof, female, jac } from '../geometry/figure.js';
 import { structs } from './structs.js';
@@ -73,4 +74,8 @@ export function setSex(v) {
 }
 export const sexUI = () => {
   for (const b of $('sex').children) b.setAttribute('aria-pressed', b.dataset.s === state.sex);
+  const l = document.createElement('span'); // left out on phones, where the bar is narrow
+  l.textContent = `, ${ui('l_' + state.lang)}`;
+  $('who').replaceChildren(ui(state.sex), l);
+  $('who').setAttribute('aria-label', ui(state.sex) + l.textContent);
 };

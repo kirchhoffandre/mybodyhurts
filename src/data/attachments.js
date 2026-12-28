@@ -142,7 +142,7 @@ tsBiceps|Aponeurosis musculi bicipitis brachii (lacertus fibrosus)|Biceps tendon
 lgTMJ|Ligamentum laterale articulationis temporomandibularis|Lateral ligament of the jaw joint|Seitenband des Kiefergelenks|7|1.4|58 1669 8>54 1652 -3
 lgStylomand|Ligamentum stylomandibulare|Stylomandibular ligament|Griffel-Unterkiefer-Band|4|1|46 1621 5>47 1614 10
 lgSphenomand|Ligamentum sphenomandibulare|Sphenomandibular ligament|Keilbein-Unterkiefer-Band|4|1|32 1648 6>44 1630 9
-lgStylohyoid|Ligamentum stylohyoideum|Stylohyoid ligament|Griffel-Zungenbein-Band|2.5|1|46 1620 4>22 1571 8
+lgStylohyoid|Ligamentum stylohyoideum|Stylohyoid ligament|Griffel-Zungenbein-Band|2.5|1|46 1620 4>12 1566 25
 lgThyrohy|Membrana thyrohyoidea|Thyrohyoid membrane|Schildknorpel-Zungenbein-Membran|18|1|7 1544 27>7 1561 29
 lgCricothy|Ligamentum cricothyroideum medianum|Median cricothyroid ligament|Mittleres Ring-Schildknorpel-Band|8|1|m0 1519 27>0 1531 28
 lgNuchae|Ligamentum nuchae|Nuchal ligament|Nackenband|0|.8|m0 1672 -88>0 1590 -62>v:C7 0 -6 -46=0 1640 -44>v:C3 0 0 -32>v:C7 0 0 -36
@@ -150,7 +150,7 @@ lgAlar|Ligamenta alaria|Alar ligaments|Flügelbänder|4|1.4|m2 1598 -9>13 1612 -
 lgApicis|Ligamentum apicis dentis|Apical ligament of the dens|Zahnspitzenband|3|1|m0 1601 -9>0 1613 -6
 lgTransAtl|Ligamentum transversum atlantis|Transverse ligament of the atlas|Querband des Atlas|6|1.2|m0 1595 -17>9 1595 -16>17 1595 -13
 lgTectoria|Membrana tectoria|Tectorial membrane|Deckmembran|10|.8|m0 1575 -25>0 1613 -20
-lgAOant|Membrana atlantooccipitalis anterior|Anterior atlanto-occipital membrane|Vordere Atlas-Hinterhaupt-Membran|22|.8|m0 1598 3>0 1614 6
+lgAOant|Membrana atlantooccipitalis anterior|Anterior atlanto-occipital membrane|Vordere Atlas-Hinterhaupt-Membran|0|.8|m0 1598 3>0 1606 0>0 1614 -4=11 1598 1>10 1606 -2>9 1614 -6
 lgAOpost|Membrana atlantooccipitalis posterior|Posterior atlanto-occipital membrane|Hintere Atlas-Hinterhaupt-Membran|22|.8|m0 1597 -41>0 1624 -44
 lgSCant|Ligamentum sternoclaviculare anterius|Anterior sternoclavicular ligament|Vorderes Brustbein-Schlüsselbein-Band|11|1.3|8 1442 42>24 1452 40
 lgSCpost|Ligamentum sternoclaviculare posterius|Posterior sternoclavicular ligament|Hinteres Brustbein-Schlüsselbein-Band|10|1.3|8 1442 26>24 1452 20
@@ -222,7 +222,7 @@ lgCFL|Ligamentum calcaneofibulare|Calcaneofibular ligament (CFL)|Mittleres Auße
 lgPTFL|Ligamentum talofibulare posterius|Posterior talofibular ligament (PTFL)|Hinteres Außenband des Sprunggelenks|6|1.5|121 78 -28>102 74 -34
 lgTaloCalc|Ligamentum talocalcaneum interosseum|Interosseous talocalcaneal ligament|Zwischenknochenband von Sprung- und Fersenbein|9|1.6|103 66 2>105 56 0
 lgSpring|Ligamentum calcaneonaviculare plantare|Spring ligament|Pfannenband|10|1.5|92 52 0>88 50 32
-lgLongPlant|Ligamentum plantare longum|Long plantar ligament|Langes Sohlenband|12 18|1.5|102 20 -28>110 30 22>118 30 58
+lgLongPlant|Ligamentum plantare longum|Long plantar ligament|Langes Sohlenband|0|1.5|96 20 -28>104 30 22>100 34 64=108 20 -28>118 30 22>120 32 60
 lgShortPlant|Ligamentum calcaneocuboideum plantare|Plantar calcaneocuboid ligament|Kurzes Sohlenband|10|1.4|110 31 10>118 30 30
 lgBifurc|Ligamentum bifurcatum|Bifurcate ligament|Gabelband|5|1.2|110 54 14>98 64 32/110 54 14>119 54 32
 lgTaloNav|Ligamentum talonaviculare|Dorsal talonavicular ligament|Sprungbein-Kahnbein-Band|11|1.2|93 78 22>91 73 36

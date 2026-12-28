@@ -85,7 +85,7 @@ const sx = process.argv[2] || 'm';
         continue;
       }
       const c = s.common(p),
-        t = document.querySelector('#entry').innerText;
+        t = document.querySelector('#entry').textContent;
       if (!c.i.includes('b_nervinj') || !c.c.includes('b_nerve')) o.push(u.id + ' basics');
       if (/undefined|NaN|null/.test(t) || !/What it does/.test(t)) o.push(u.id + ' text');
     }

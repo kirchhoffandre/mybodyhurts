@@ -108,7 +108,7 @@ const data = {
   ok(
     await p.evaluate(
       () =>
-        [...document.querySelectorAll('.acts button')].every((e) => {
+        [...document.querySelectorAll('.acts summary')].every((e) => {
           const r = e.getBoundingClientRect();
           return r.left >= 0 && r.right <= innerWidth && e.scrollWidth <= e.clientWidth + 1 && r.height < 50;
         }) && document.documentElement.scrollWidth <= innerWidth,

@@ -45,7 +45,7 @@ import { CAMS, stepMove } from './scene/camera.js';
 import './pins/clean.js';
 import { restore } from './pins/store.js';
 import './pins/spread.js';
-import { draw, haloTexture } from './pins/markers.js';
+import { draw, haloTexture, rimTexture } from './pins/markers.js';
 import { hover } from './scene/picking.js';
 import './pins/place.js';
 import './scene/show.js';
@@ -59,7 +59,7 @@ import './report/text.js';
 import './report/image.js';
 import './report/pdf.js';
 import './ui/files.js';
-import { SHEET } from './ui/sheet.js';
+import './ui/sheet.js';
 import { wire } from './ui/wire.js';
 
 function loop_(now) {
@@ -87,8 +87,10 @@ export async function start() {
     return;
   }
   restore();
-  $('layers').open = !SHEET.matches;
+  // numbers, picture and PDF are drawn with it; without it they fall back to a font of the device
+  await document.fonts.load('700 16px "Atkinson Hyperlegible Next"').catch(() => {});
   state.haloTex = haloTexture();
+  state.rimTex = rimTexture();
   state.pinGeo = new THREE.SphereGeometry(1, 28, 20);
   state.pinGroup = new THREE.Group();
   scene.add(state.pinGroup);

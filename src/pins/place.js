@@ -44,13 +44,14 @@ export function setMoving(v) {
   if (v) toast(ui('movehint'));
 }
 export let moving = false;
-export function drop(h, injId) {
+/** `named`: marked by name with a button, so never a stray tap. */
+export function drop(h, injId, named = false) {
   commit();
   const t = Date.now(),
     p = {
       key: newKey(),
-      v: 5,
-      ser: [{ t, v: 5 }],
+      v: null, // not stated until the person sets it
+      ser: [],
       ask: cleanAsk(),
       spread: [],
       types: [],
@@ -61,6 +62,6 @@ export function drop(h, injId) {
     };
   locate(p, h);
   state.pins.push(p);
-  open(p, true);
+  open(p, true, named);
   persist();
 }

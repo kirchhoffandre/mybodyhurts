@@ -30,7 +30,7 @@ const [w, h] = process.argv.slice(2, 4).map(Number),
     box = () => p.locator('#o-muscle').boundingBox(),
     st = () => p.evaluate(() => document.querySelector('#layers').scrollTop),
     shot = (n) => p.screenshot({ path: `${process.cwd()}/m6_${w}_${sx}_${n}.png` });
-  await p.locator(`#sex [data-s=${sx}]`).tap();
+  await p.tap(`[data-s=${sx}]`);
   await p.locator('#cams [data-t=back]').tap();
   await W(1300);
   await p.locator('#layers summary').tap();
@@ -94,7 +94,7 @@ const [w, h] = process.argv.slice(2, 4).map(Number),
   const q = await p.evaluate(() => {
     const s = __s(),
       r = s.renderer.domElement.getBoundingClientRect(),
-      c = document.querySelector('#cams').getBoundingClientRect().top;
+      c = document.querySelector('#deep').getBoundingClientRect().top;
     for (let y = r.top + r.height * 0.2; y < c - 20; y += 3)
       for (let x = r.left + r.width * 0.35; x < r.left + r.width * 0.65; x += 3) {
         const h = s.pick({ clientX: x, clientY: y, pointerType: 'touch' });

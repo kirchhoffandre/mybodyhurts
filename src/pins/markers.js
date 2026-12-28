@@ -21,6 +21,22 @@ export function haloTexture() {
   g.fillRect(0, 0, 128, 128);
   return new THREE.CanvasTexture(c);
 }
+/** White disc with a fine dark edge: keeps a spot apart from muscle, bone and skin alike. */
+export function rimTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.beginPath();
+  g.arc(64, 64, 58, 0, 7);
+  g.fillStyle = '#fff';
+  g.fill();
+  g.lineWidth = 5;
+  g.strokeStyle = '#0c2727';
+  g.stroke();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
 export function syncPins() {
   for (const [k, o] of objs)
     if (!state.pins.some((p) => p.key === k)) {
@@ -53,6 +69,15 @@ export function syncPins() {
             toneMapped: false,
           }),
         ),
+        edge = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: state.rimTex,
+            transparent: true,
+            depthTest: false,
+            depthWrite: false,
+            toneMapped: false,
+          }),
+        ),
         ring = new THREE.Mesh(
           new THREE.TorusGeometry(1.75, 0.13, 10, 44),
           new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, transparent: true }),
@@ -62,12 +87,14 @@ export function syncPins() {
       ball.renderOrder = 40;
       ring.renderOrder = 41;
       ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...nw));
+      edge.renderOrder = 39.5;
+      edge.scale.setScalar(3);
       halo.scale.setScalar(6.2);
       g.position.set(...toBody(p.p, p.layer));
       ball.userData.pin = p.key;
-      g.add(halo, ghost, ball, ring);
+      g.add(halo, ghost, edge, ball, ring);
       state.pinGroup.add(g);
-      o = { g, ball, ghost, halo, ring, nw, n: 0 };
+      o = { g, ball, ghost, halo, edge, ring, nw, n: 0 };
       objs.set(p.key, o);
     }
     if (o.n !== n) {
@@ -122,6 +149,7 @@ export function placePins(hideFar = false) {
     o.g.scale.setScalar(s);
     const a = step(-0.12, 0.12, f);
     o.num.material.opacity = a;
+    o.edge.material.opacity = a;
     o.halo.material.opacity = 0.12 + 0.68 * a;
     o.ghost.material.opacity = hideFar ? 0 : 0.16 + 0.3 * a;
     o.g.visible = !hideFar || a > 0.02;

@@ -15,7 +15,7 @@ const [w, h] = process.argv.slice(2).map(Number),
   });
   const W = (t) => p.waitForTimeout(t);
   await W(500);
-  await p.locator('#sex [data-s=f]').tap();
+  await p.tap('[data-s=f]');
   await W(1800);
   ok((await p.getAttribute('#sex [data-s=f]', 'aria-pressed')) === 'true', 'female on');
   for (const [i, n] of [

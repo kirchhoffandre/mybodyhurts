@@ -22,7 +22,8 @@ const rgb = (v) => {
     }
   return STOPS[3].slice(1);
 };
-export const css = (v) => `rgb(${rgb(v)})`;
+/** Colour of a pain value; grey if none was given. */
+export const css = (v) => (v == null ? '#dbe4e3' : `rgb(${rgb(v)})`);
 export function persist() {
   try {
     localStorage.setItem(

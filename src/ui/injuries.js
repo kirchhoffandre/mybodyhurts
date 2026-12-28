@@ -87,6 +87,17 @@ function choose(v) {
   logUI();
   $('injname').scrollIntoView({ block: 'nearest' });
 }
+/** Pain in the chest or low in the belly can be an emergency: said at the top, whatever else is filled in. */
+export function warnUI() {
+  const R = region(...state.sel.p)[0],
+    k = ['rChest', 'rBreast', 'rStern', 'rEpi', 'rSideT'].includes(R)
+      ? 'chest'
+      : ['rHypo', 'rGroin', 'rUro'].includes(R)
+        ? 'low' + state.sex
+        : '';
+  $('chest').hidden = !k;
+  if (k) $('chest').textContent = ui(k) + (k === 'chest' && state.sex === 'f' ? ' ' + ui('chestf') : '');
+}
 export function injUI() {
   if (!state.sel) return;
   const j = draft.inj;
@@ -130,16 +141,6 @@ export function injUI() {
       $(id).placeholder = ui(k === 'date' ? 'sinceph' : 'howph');
     }
     return;
-  }
-  {
-    const R = region(...state.sel.p)[0],
-      k = ['rChest', 'rBreast', 'rStern', 'rEpi', 'rSideT'].includes(R)
-        ? 'chest'
-        : ['rHypo', 'rGroin', 'rUro'].includes(R)
-          ? 'low' + state.sex
-          : '';
-    $('chest').hidden = !k;
-    if (k) $('chest').textContent = ui(k) + (k === 'chest' && state.sex === 'f' ? ' ' + ui('chestf') : '');
   }
   const C = common(state.sel).all,
     all = wide.inj || C.length <= 7,

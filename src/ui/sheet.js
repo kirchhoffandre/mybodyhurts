@@ -17,6 +17,16 @@ export function sheet() {
   }
   a.inert = SHEET.matches && l.open;
 }
+/** Close the menus of the top bar; true if one was open. */
+export function closeMenus(but) {
+  let was = false;
+  for (const m of document.querySelectorAll('.menu[open]'))
+    if (m !== but) {
+      m.open = false;
+      was = true;
+    }
+  return was;
+}
 export function closeSheet() {
   if (SHEET.matches && $('layers').open) {
     $('layers').open = false;
