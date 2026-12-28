@@ -4,7 +4,7 @@
 
 - `occipitalis`: the app says it is also fixed to the temporal bone. [Kenhub](https://www.kenhub.com/en/library/anatomy/occipitofrontalis-muscle) names only the occipital bone; [Wikipedia](https://en.wikipedia.org/wiki/Occipitofrontalis_muscle) also names the mastoid process of the temporal bone. Left as it is.
 - `orbOris`: the app lets it start at the upper and lower jaw and nearby face muscles. [Kenhub](https://www.kenhub.com/en/library/anatomy/orbicularis-oris-muscle) lets it start at the knot of muscles at the corner of the mouth (modiolus), mostly from the buccinator; [Wikipedia](https://en.wikipedia.org/wiki/Orbicularis_oris_muscle) names both jaws. Left as it is.
-- `addMag`: the model shows a narrow band and a thin tendon to the inner knee. [Kenhub](https://www.kenhub.com/en/library/anatomy/adductor-magnus) describes a broad muscle fixed along almost the whole back of the thigh bone. Left as a simplification; should it be redrawn?
+- `addMag`: the model shows a narrow band and a thin tendon to the inner knee. [Kenhub](https://www.kenhub.com/en/library/anatomy/adductor-magnus) describes a broad muscle fixed along almost the whole back of the thigh bone. Left as a simplification; should it be redrawn? The same goes for `addLong`, whose belly stays away from the thigh bone, and `splenius`, which is drawn in two pieces with a step between them.
 
 ## Could not be checked yet
 
@@ -17,10 +17,11 @@
 - `semimemb`: start, end, nerve and movements correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/semimembranosus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-semimembranosus)
 - `multifidus`: start, end, nerve and movements correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/multifidus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-multifidus)
 - `sternohyoid`: start, end, nerve and movement correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/sternohyoid-muscle)
-- Shapes: muscles were compared with their bones by measurements. The middle scalene showed that this can miss a wrong shape, so pictures of all ticked muscles still have to be looked at.
 - NCBI (StatPearls) blocks automatic readers and the Terminologia Anatomica site did not answer, so Latin names were compared with Kenhub.
 
 ## Checked
+
+All muscles up to `interossPlant` were also looked at in pictures together with the bones they are fixed to.
 
 Place and course were compared as measurements of the model against its bones, not by eye.
 
@@ -68,7 +69,7 @@ Place and course were compared as measurements of the model against its bones, n
 - `gastrocL`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/gastrocnemius-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-gastrocnemius)
 - `gastrocM`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/gastrocnemius-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-gastrocnemius)
 - `soleus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/soleus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-soleus)
-- `edb`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-digitorum-brevis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-digitorum-brevis)
+- `edb`: changed: its shape started on the shin above the ankle; it now starts on the front of the heel bone. Everything else correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-digitorum-brevis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-digitorum-brevis)
 - `supraspinatus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/supraspinatus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-supraspinatus)
 - `teresMinor`: changed: added to "Pull the arm to the body". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/teres-minor-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-teres-minor)
 - `subscapularis`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/subscapularis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-subscapularis)
