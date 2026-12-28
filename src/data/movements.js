@@ -7,8 +7,8 @@ lidO|Open the eye|Auge öffnen|lidC|levPalp
 lidC|Close the eye|Auge schließen|lidO|orbOculi
 evU|Look up|Nach oben schauen|evD|rectSup oblInf
 evD|Look down|Nach unten schauen|evU|rectInf oblSup
-evM|Turn the eye towards the nose|Auge zur Nase drehen|evL|rectMed
-evL|Turn the eye outwards|Auge nach außen drehen|evM|rectLat
+evM|Turn the eye towards the nose|Auge zur Nase drehen|evL|rectMed rectSup rectInf
+evL|Turn the eye outwards|Auge nach außen drehen|evM|rectLat oblSup oblInf
 hyU|Raise the hyoid bone (swallowing)|Zungenbein heben (Schlucken)|hyD|digastric stylohyoid mylohyoid geniohyoid
 hyD|Lower the hyoid bone|Zungenbein senken|hyU|sternohyoid sternothyroid omohyoid thyrohyoid
 nkF|Bend the head and neck forward|Kopf und Hals nach vorne beugen|nkE|scm longusColli longusCap rectCapAnt scalAnt
