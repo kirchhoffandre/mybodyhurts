@@ -69,6 +69,7 @@ rectCapPMin|Musculus rectus capitis posterior minor|Rectus capitis posterior min
 oblCapSup|Musculus obliquus capitis superior|Obliquus capitis superior|Oberer schräger Kopfmuskel|3|7|3|v:C1 29 0 -6>32 1652 -48
 oblCapInf|Musculus obliquus capitis inferior|Obliquus capitis inferior|Unterer schräger Kopfmuskel|3|7|3.5|v:C2 4 -4 -31>v:C1 28 0 -8
 scalAnt|Musculus scalenus anterior|Anterior scalene|Vorderer Treppenmuskel|2|9|3.5|v:C3 23 0 -10>v:C6 27 0 2>50 1449 16
+scalMed|Musculus scalenus medius|Middle scalene|Mittlerer Treppenmuskel|2|9|3.5|v:C2 25 0 -14>v:C5 33 0 -8>56 1459 -6/v:C7 25 0 -16>43 1473 -16>54 1460 -12
 scalPost|Musculus scalenus posterior|Posterior scalene|Hinterer Treppenmuskel|2|8|3|v:C5 24 0 -16>50 1475 -34>70 1428 -28
 spleniusCerv|Musculus splenius cervicis|Splenius cervicis|Riemenmuskel des Halses|2|11|2.5|v:C1 27 0 -8>v:C7 22 0 -38>v:T4 6 -14 -44>v:T6 4 -14 -46
 semispCap|Musculus semispinalis capitis|Semispinalis capitis|Halbdornmuskel des Kopfes|2|15|4|v:T3 26 0 -34>v:C6 14 0 -32>14 1664 -72
