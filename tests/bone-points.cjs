@@ -38,7 +38,7 @@ const sx = process.argv[2] || 'm',
         const s = __s(),
           n = s.show(s.structs.find((m) => m.userData.id === id && (!m.userData.side || m.userData.side === sd)));
         const so = s.solo?.userData.id;
-        document.querySelector('#toast').lastElementChild.onclick();
+        document.querySelector('#markit').onclick();
         const q = s.pins.at(-1),
           c = s.common(q);
         const r = {

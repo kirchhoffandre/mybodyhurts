@@ -286,7 +286,7 @@ export function applyOpacity() {
   }
   peelUI();
   $('vstip').hidden = !state.vessV || !!state.solo;
-  for (const b of $('presets').children)
+  for (const b of $('presets').querySelectorAll('button'))
     b.setAttribute(
       'aria-pressed',
       PRESET[b.dataset.p].every((v, i) => !state.solo && v === op[OPS[i]]) &&

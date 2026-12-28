@@ -93,8 +93,6 @@ const sx = process.argv[2] || 'm';
   ok(F.pins[0].spread.length === 2, 'in the backup file');
   await p.evaluate(() => document.querySelector('#log li').click());
   await p.waitForTimeout(900);
-  // the message about the saved file lies over the button for a few seconds
-  await p.waitForSelector('#toast', { state: 'hidden' });
   await p.click('#sprx');
   ok((await st()).pins[0].spread.length === 0 && !(await p.isVisible('#sprl')), 'line removed');
   await p.tap('#toast button');

@@ -87,6 +87,14 @@ function choose(v) {
   logUI();
   $('injname').scrollIntoView({ block: 'nearest' });
 }
+/** Text of an emergency warning, its first sentence bold. Left alone if unchanged, so that it is read out only once. */
+export function alarm(id, text) {
+  if ($(id).textContent === text) return;
+  const b = document.createElement('b'),
+    i = text.search(/[.:] /) + 1 || text.length;
+  b.textContent = text.slice(0, i);
+  $(id).replaceChildren(b, text.slice(i));
+}
 /** Pain in the chest or low in the belly can be an emergency: said at the top, whatever else is filled in. */
 export function warnUI() {
   const R = region(...state.sel.p)[0],
@@ -96,7 +104,7 @@ export function warnUI() {
         ? 'low' + state.sex
         : '';
   $('chest').hidden = !k;
-  if (k) $('chest').textContent = ui(k) + (k === 'chest' && state.sex === 'f' ? ' ' + ui('chestf') : '');
+  if (k) alarm('chest', ui(k) + (k === 'chest' && state.sex === 'f' ? ' ' + ui('chestf') : ''));
 }
 export function injUI() {
   if (!state.sel) return;

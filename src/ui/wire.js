@@ -8,15 +8,15 @@ import { DEPTHS, HOME, PRESET, applyOpacity, depthOf, peel, setDepth, setOps, se
 import { fit } from '../scene/build.js';
 import { setSex } from '../scene/figure.js';
 import { CUTR, CUTV, cut, cutCam, cutOff, cutSet, cutShow, kept } from '../scene/cut.js';
-import { CAMS, cam, glide } from '../scene/camera.js';
+import { CAMS, cam, climb, glide, stay, zoom } from '../scene/camera.js';
 import { HK, cleanHist } from '../pins/clean.js';
 import { objs, persist } from '../pins/store.js';
 import { addSpread, near, setSpread, setTracing, tracing, unmount } from '../pins/spread.js';
 import { pick, pickPin, setHover } from '../scene/picking.js';
 import { drop, moveTo, moving, setMoving } from '../pins/place.js';
-import { browse } from '../scene/show.js';
+import { browse, dropOffer, markShown } from '../scene/show.js';
 import { findUI } from './find.js';
-import { askCount, closeEntry, commit, draft, entryUI, open, remove, setTrail, shut, toast } from './panel.js';
+import { askCount, closeEntry, commit, draft, entryUI, open, remove, setTrail, shut, toList, toast } from './panel.js';
 import { firstTap, saveToday } from './trend.js';
 import { injUI } from './injuries.js';
 import { addGen, addHist, flush, genUI, histUI } from './health.js';
@@ -45,6 +45,7 @@ function preset(k) {
 /** Everything as it looks when the app is opened for the first time. Marked spots, body and language stay. */
 function resetView() {
   shut();
+  dropOffer();
   cutOff();
   setHover(null);
   setDepth(0);
@@ -68,14 +69,29 @@ export function wire() {
       return b;
     }),
   );
-  $('presets').append(
-    ...Object.keys(PRESET).map((k) => {
-      const b = document.createElement('button');
-      b.dataset.p = b.dataset.t = k;
-      b.onclick = () => preset(k);
-      return b;
-    }),
-  );
+  for (const [h, L] of [
+    ['prw', ['pAll', 'pSkin', 'pMuscle', 'pBone', 'pXray']],
+    ['prs', ['pLig', 'pTend', 'pNerv', 'pVess', 'pFasc', 'pJoint', 'pLine']],
+  ]) {
+    const t = document.createElement('div'),
+      g = document.createElement('div');
+    t.className = 'f';
+    t.id = h;
+    t.dataset.t = h;
+    g.className = 'pre';
+    g.setAttribute('role', 'group');
+    g.setAttribute('aria-labelledby', h);
+    g.append(
+      ...L.map((k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.p = b.dataset.t = k;
+        b.onclick = () => preset(k);
+        return b;
+      }),
+    );
+    $('presets').append(t, g);
+  }
   $('cutax').append(
     ...['z', 'x', 'y'].map((k) => {
       const b = document.createElement('button');
@@ -200,11 +216,26 @@ export function wire() {
       setLang(b.dataset.l);
       persist();
     };
+  for (const b of $('namesin').children)
+    b.onclick = () => {
+      setLang(state.lang, b.dataset.n);
+      persist();
+    };
+  $('zin').onclick = () => zoom(0.6);
+  $('zout').onclick = () => zoom(1 / 0.6);
+  $('zup').onclick = () => climb(1);
+  $('zdown').onclick = () => climb(-1);
   const el = renderer.domElement;
   el.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'mouse' && !e.buttons) state.queued = e;
-    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.moved = true;
+    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) {
+      down.moved = true;
+      stay();
+    }
   });
+  el.addEventListener('wheel', stay, { passive: true });
+  // The form may take the place of the body under the finger: without this, the same tap would also press what appears there.
+  el.addEventListener('touchend', (e) => e.cancelable && e.preventDefault(), { passive: false });
   el.addEventListener('pointerleave', () => {
     state.queued = null;
     setHover(null);
@@ -325,14 +356,18 @@ export function wire() {
   };
   $('entry').onsubmit = (e) => {
     e.preventDefault();
+    const p = state.sel;
     shut();
+    toList(p);
     toast(ui('saved'));
   };
   $('close').onclick = closeEntry;
   $('move').onclick = () => setMoving(!moving);
   $('find').oninput = findUI;
   $('find').onkeydown = (e) => {
-    if (e.key === 'Enter') $('found').querySelector('button')?.click();
+    if (e.key !== 'Enter') return;
+    e.preventDefault(); // the focus moves to "Mark it", which this key press must not reach
+    $('found').querySelector('button')?.click();
   };
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && moving) setMoving(false);
@@ -346,7 +381,16 @@ export function wire() {
     applyOpacity();
   };
   $('all').onclick = () => browse($('list').hidden);
-  $('del').onclick = () => state.sel && remove(state.sel);
+  $('del').onclick = () => {
+    if (!state.sel) return;
+    remove(state.sel);
+    toList();
+  };
+  $('markit').onclick = markShown;
+  $('shownx').onclick = () => {
+    dropOffer();
+    document.querySelector('aside').focus({ preventScroll: true });
+  };
   const go = (e) => {
     const li = e.target.closest('li');
     if (!li || (e.type === 'keydown' && !['Enter', ' '].includes(e.key))) return;
@@ -401,6 +445,7 @@ export function wire() {
         refresh();
       };
     for (const k of HK) $('a_' + k).value = $('b_' + k).value = '';
+    dropOffer();
     put({ pins: [], gen: [], hist: cleanHist() });
     cutOff();
     setHover(null);
@@ -495,6 +540,7 @@ export function wire() {
     sheet();
   };
   $('layers').ontoggle = sheet;
+  $('fine').ontoggle = () => $('fine').open && $('fine').scrollIntoView({ block: 'nearest' });
   new ResizeObserver(sheet).observe(document.querySelector('aside'));
   addEventListener('resize', sheet);
   $('layers').onkeydown = (e) => {

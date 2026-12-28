@@ -95,7 +95,7 @@ const ok = (c, m, x = '') => {
   ok((await p.locator('#found button').count()) === 2, 'injury search gives left and right');
   await p.locator('#found button').nth(1).click();
   await w(1000);
-  await p.click('#toast button');
+  await p.click('#markit');
   await w(300);
   ok(await p.locator('#injury').evaluate((e) => e.open), 'injury section opens');
   ok(/Tennis elbow/.test(await p.textContent('#injname')), 'injury prefilled');
@@ -170,7 +170,7 @@ const ok = (c, m, x = '') => {
   await p.evaluate(() => {
     const s = __s();
     s.show(s.structs.find((m) => m.userData.id === 'faCrur' && m.userData.side !== 'r'));
-    document.querySelector('#toast').lastElementChild.onclick();
+    document.querySelector('#markit').onclick();
     document.querySelector('#injury').open = true;
   });
   const list = () =>

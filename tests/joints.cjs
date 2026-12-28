@@ -52,7 +52,7 @@ const sx = process.argv[2] || 'm',
     'all can be shown',
     seen.filter((e) => e[1] < 2).join(' '),
   );
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await p.locator('[data-p=pJoint]').scrollIntoViewIfNeeded();
   await p.tap('[data-p=pJoint]');
   const st = await p.evaluate(() => {
@@ -73,7 +73,7 @@ const sx = process.argv[2] || 'm',
     JSON.stringify(st),
   );
   if (sx === 'm') await p.screenshot({ path: 'r5a.png' });
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   const at = async (id, sel) => {
     await p.evaluate((id) => {
       const s = __s();
@@ -111,7 +111,7 @@ const sx = process.argv[2] || 'm',
     const s = __s();
     s.show(s.structs.find((m) => m.userData.id === 'jcKnee' && m.userData.side === 'l'));
   });
-  await p.evaluate(() => document.querySelector('#toast').lastElementChild.onclick());
+  await p.evaluate(() => document.querySelector('#markit').onclick());
   let e = await p.evaluate(() => {
     document.querySelector('#about').open = true;
     document.querySelector('#links').open = true;
@@ -127,7 +127,7 @@ const sx = process.argv[2] || 'm',
     p.evaluate((id) => {
       const s = __s();
       s.show(s.structs.find((m) => m.userData.id === id && m.userData.side === 'l'));
-      document.querySelector('#toast').lastElementChild.onclick();
+      document.querySelector('#markit').onclick();
       const q = s.pins.at(-1);
       return { id: q.id, c: s.common(q), t: document.querySelector('#entry').innerText };
     }, id);

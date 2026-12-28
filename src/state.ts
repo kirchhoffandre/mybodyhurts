@@ -2,7 +2,8 @@ import type { Group, Mesh, SphereGeometry, Texture } from 'three';
 
 /** Everything that more than one file changes while the app runs. The values are described next to where they start out below. */
 export interface State {
-  lang: 'all' | 'la' | 'en' | 'de';
+  lang: 'en' | 'de';
+  nameIn: 'own' | 'la' | 'all';
   sex: 'm' | 'f';
   dirty: boolean;
   boneWas: number | null;
@@ -38,6 +39,8 @@ export const state: State = {
   // data/texts.js
   /** German for browsers set to German, else English, until the person chooses */
   lang: navigator.language.startsWith('de') ? 'de' : 'en',
+  /** Names of body parts and conditions: in the language of the app, in Latin, or in all three */
+  nameIn: 'own',
 
   // geometry/figure.js
   /** The model is built once, in the male shape. The female shape is a smooth change of that space, so skin, muscles, bones and
@@ -109,3 +112,6 @@ export const state: State = {
   // ui/wire.js
   queued: null,
 };
+
+/** The language for names of body parts and conditions. */
+export const nameLang = () => (state.nameIn === 'own' ? state.lang : state.nameIn);

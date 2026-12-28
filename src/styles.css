@@ -29,14 +29,14 @@ body {
 body {
   margin: 0;
   font:
-    16px/1.45 'Atkinson Hyperlegible Next',
+    1rem/1.45 'Atkinson Hyperlegible Next',
     'Segoe UI',
     system-ui,
     sans-serif;
   color: var(--ink);
   background: var(--paper);
   display: grid;
-  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 372px;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(372px, 23.25rem, 45vw);
   grid-template-areas: 'head head' 'view side';
   overflow: hidden;
 }
@@ -105,13 +105,13 @@ header {
   border-bottom: 1px solid var(--line);
 }
 h1 {
-  font-size: 21px;
+  font-size: 1.3125rem;
   line-height: 1.1;
   margin: 0 auto 0 0;
   letter-spacing: -0.015em;
 }
 h2 {
-  font-size: 17px;
+  font-size: 1.0625rem;
   margin: 0;
   line-height: 1.2;
 }
@@ -134,6 +134,9 @@ h2 {
 .acts {
   display: flex;
   gap: 8px;
+}
+#who .short {
+  display: none;
 }
 .menu {
   position: relative;
@@ -201,7 +204,7 @@ h2 {
   padding-block: 30px 26px;
 }
 #hint h2 {
-  font-size: 50px;
+  font-size: 3.125rem;
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -238,7 +241,7 @@ h2 {
   padding: 12px 14px;
   touch-action: auto;
 }
-#layers summary {
+#layers > summary {
   font-weight: 650;
   cursor: pointer;
 }
@@ -250,7 +253,7 @@ h2 {
   display: grid;
   grid-template-columns: 1fr auto;
   margin-top: 9px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .op output {
   font-variant-numeric: tabular-nums;
@@ -273,7 +276,7 @@ input[type='range'] {
 .pre button {
   padding: 4px 9px;
   min-height: 32px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .pre button[aria-pressed='true'] {
   background: var(--act);
@@ -312,7 +315,7 @@ input[type='range'] {
   grid-area: 2/1;
   padding: 0 0 5px 16px;
   margin-top: -5px;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.3;
   color: var(--soft);
 }
@@ -320,7 +323,7 @@ input[type='range'] {
   grid-area: 1/2 / span 2;
   padding: 4px 11px;
   min-height: 36px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .sug {
   scroll-margin: 8px 0 76px;
@@ -330,7 +333,7 @@ input[type='range'] {
   padding: 0 0 9px 16px;
 }
 .info {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 .info p {
@@ -354,7 +357,7 @@ input[type='range'] {
   border-top: 1px solid var(--line);
 }
 .tip {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--soft);
   margin: 9px 0 0;
 }
@@ -367,7 +370,7 @@ input[type='range'] {
   border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
-  font-size: 16px;
+  font-size: 1rem;
   background: #fff;
 }
 #found button {
@@ -376,15 +379,24 @@ input[type='range'] {
   text-align: left;
   margin-top: 5px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
-#lbody > .f {
-  margin-top: 12px;
+#lbody .f {
+  margin: 12px 0 0;
 }
-#lbody > .f,
-#cutax,
-#cutrow {
-  grid-column: 1/-1;
+#lbody .pre {
+  margin-top: 6px;
+}
+#fine {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+#fine summary {
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  min-height: 26px;
 }
 #cutrow input {
   width: 100%;
@@ -396,7 +408,7 @@ input[type='range'] {
 }
 #trlist li {
   margin-top: 9px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 #trlist li::marker {
   font-weight: 650;
@@ -419,7 +431,7 @@ input[type='range'] {
 #movesb b {
   display: block;
   margin-top: 14px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 #movesb .f {
   margin-top: 8px;
@@ -427,7 +439,7 @@ input[type='range'] {
 #links summary,
 #moves summary {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   min-height: 26px;
 }
@@ -440,7 +452,7 @@ input[type='range'] {
 #about > summary,
 #injury summary {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   min-height: 26px;
 }
@@ -453,7 +465,7 @@ input[type='range'] {
   padding: 5px 11px;
   min-height: 36px;
   border-radius: 18px;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-align: left;
 }
 .chips button[aria-pressed='true'] {
@@ -468,14 +480,14 @@ input[type='range'] {
 #injx {
   padding: 4px 10px;
   min-height: 34px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 #injury input {
   width: 100%;
   border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
-  font-size: 16px;
+  font-size: 1rem;
   background: #fff;
 }
 #injfound button {
@@ -484,12 +496,20 @@ input[type='range'] {
   text-align: left;
   margin-top: 5px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .warn {
   border-left: 3px solid var(--red);
   padding-left: 9px;
   color: var(--ink);
+}
+.alarm {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-left: 4px solid var(--red);
+  border-radius: 4px 8px 8px 4px;
+  background: #fdeceb;
+  line-height: 1.4;
 }
 .more {
   border-style: dashed !important;
@@ -508,7 +528,7 @@ input[type='range'] {
   border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
-  font-size: 16px;
+  font-size: 1rem;
   background: #fff;
 }
 .ownrow {
@@ -529,7 +549,7 @@ input[type='range'] {
 }
 .gen .aid {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 .gen .aid b {
@@ -539,7 +559,7 @@ input[type='range'] {
   border-radius: 7px;
 }
 #history h3 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   margin: 18px 0 2px;
 }
 #history .row1 {
@@ -562,7 +582,7 @@ input[type='range'] {
 }
 #all {
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 #list details {
   margin-top: 8px;
@@ -578,7 +598,7 @@ input[type='range'] {
   gap: 5px;
   align-items: center;
   padding: 4px 0;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .it span {
   flex: 1;
@@ -587,7 +607,7 @@ input[type='range'] {
 .it button {
   padding: 3px 8px;
   min-height: 32px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 #move[aria-pressed='true'] {
   background: var(--ink);
@@ -612,6 +632,8 @@ input[type='range'] {
   position: relative;
   width: min(390px, 100%);
   padding: 0 14px;
+  border-radius: 10px;
+  background: #0c2727b3; /* readable when the body stands behind it */
 }
 #deep.off {
   opacity: 0.6;
@@ -657,7 +679,7 @@ input[type='range'] {
   background: none;
   padding: 2px 6px;
   min-height: 28px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #d5e4e2;
 }
 #stops button:hover {
@@ -705,7 +727,7 @@ input[type='range'] {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.25;
   touch-action: auto;
 }
@@ -726,6 +748,38 @@ input[type='range'] {
 #sprw {
   scroll-margin: 64px 0 84px;
 }
+#zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  background: #0c2727b3;
+  border-radius: 10px;
+  padding: 4px;
+  touch-action: auto;
+}
+#zoom button {
+  display: grid;
+  place-content: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+#zoom button:hover {
+  background: #ffffff24;
+}
+#zoom svg,
+#shownx svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 #solo {
   position: absolute;
   right: 14px;
@@ -743,7 +797,7 @@ input[type='range'] {
   padding: 7px 11px;
   box-shadow: 0 5px 18px #0006;
   max-width: 270px;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.35;
   z-index: 3;
 }
@@ -787,19 +841,52 @@ aside {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+aside:focus {
+  outline: 0;
+}
+aside > #shown {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 10px;
+  background: #fff;
+  box-shadow: 0 3px 10px #0c27271f;
+}
+#shownt {
+  flex: 1;
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#shown button {
+  flex: none;
+}
+#shownx {
+  min-width: 44px;
+  display: grid;
+  place-content: center;
+  padding: 0 9px;
+}
+aside:has(#shown:not([hidden])) {
+  scroll-padding-top: 76px;
+}
 aside > section,
 aside > form {
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
 }
 #etitle {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--soft);
 }
 #name {
   margin: 0;
-  font-size: 27px;
+  font-size: 1.6875rem;
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.015em;
@@ -808,7 +895,7 @@ aside > form {
 }
 .alt {
   color: var(--soft);
-  font-size: 14px;
+  font-size: 0.875rem;
   margin: 2px 0 0;
 }
 label.f,
@@ -816,11 +903,11 @@ label.f,
   display: block;
   font-weight: 600;
   margin: 14px 0 5px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .int {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* the number stands level with the bar, not with the words below it */
   gap: 12px;
 }
 #val {
@@ -830,7 +917,7 @@ label.f,
   border-radius: 50%;
   display: grid;
   place-content: center;
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-weight: 700;
   color: #14201f;
   font-variant-numeric: tabular-nums;
@@ -873,7 +960,7 @@ input.blank::-moz-range-thumb {
 .ends {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--soft);
   margin-top: 3px;
 }
@@ -886,7 +973,7 @@ input.blank::-moz-range-thumb {
   padding: 5px 11px;
   min-height: 36px;
   border-radius: 18px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 #types button[aria-pressed='true'] {
   background: var(--ink);
@@ -898,17 +985,18 @@ textarea {
   border: 1px solid var(--field);
   border-radius: 7px;
   padding: 9px 11px;
-  font-size: 16px;
+  font-size: 1rem;
   resize: vertical;
   background: #fff;
 }
 .row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 13px;
 }
 .row .main {
-  flex: 1;
+  flex: 1 0 auto;
 }
 .top {
   display: flex;
@@ -917,7 +1005,7 @@ textarea {
   gap: 10px;
 }
 .top button {
-  font-size: 14px;
+  font-size: 0.875rem;
   padding: 5px 10px;
   min-height: 34px;
 }
@@ -955,7 +1043,7 @@ textarea {
 }
 #log small {
   display: block;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--soft);
   overflow-wrap: anywhere;
 }
@@ -974,12 +1062,12 @@ textarea {
 #hvals summary,
 #today summary {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   min-height: 26px;
 }
 #today summary {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 650;
 }
 #since {
@@ -987,7 +1075,7 @@ textarea {
   border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
-  font-size: 16px;
+  font-size: 1rem;
   background: #fff;
 }
 #trend {
@@ -1003,7 +1091,7 @@ textarea {
 }
 #trend .say {
   margin: 0 0 4px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 #tipv {
   position: absolute;
@@ -1013,7 +1101,7 @@ textarea {
   color: #fff;
   border-radius: 6px;
   padding: 3px 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -1025,12 +1113,12 @@ textarea {
   justify-content: space-between;
   border-top: 1px solid var(--line);
   padding: 6px 0;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 #hvals button {
   padding: 4px 10px;
   min-height: 34px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .day {
   display: grid;
@@ -1106,18 +1194,19 @@ dialog textarea {
   margin-top: 12px;
   height: 46dvh;
   font:
-    14px/1.5 ui-monospace,
+    0.875rem/1.5 ui-monospace,
     Menlo,
     Consolas,
     monospace;
 }
 #toast {
   position: fixed;
-  left: 50%;
-  bottom: 72px;
+  left: var(--tx, 50%);
+  bottom: var(--ty, 72px);
   transform: translateX(-50%);
-  background: var(--ink);
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 18px #0c272780;
   border-radius: 9px;
   padding: 10px 16px;
   z-index: 9;
@@ -1125,14 +1214,16 @@ dialog textarea {
   gap: 14px;
   align-items: center;
   width: max-content;
-  max-width: calc(100vw - 28px);
+  max-width: min(var(--tw, 100vw), 460px);
+  pointer-events: none; /* the body behind it can still be tapped */
 }
 #toast button {
+  pointer-events: auto;
   flex: none;
   white-space: nowrap;
   background: none;
   border: 0;
-  color: #9be3dc;
+  color: var(--act);
   padding: 0;
   min-height: 0;
 }
@@ -1150,24 +1241,24 @@ dialog textarea {
     gap: 7px;
   }
   h1 {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .acts {
     gap: 5px;
   }
   .menu > summary {
     padding: 6px 9px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .seg button {
     padding: 5px 8px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   #hint {
     padding-block: 18px;
   }
   #hint h2 {
-    font-size: 36px;
+    font-size: 2.25rem;
   }
   #hint .empty {
     margin-top: 9px;
@@ -1179,24 +1270,26 @@ dialog textarea {
   }
   #cams button {
     padding: 6px 9px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   /* the view buttons stand beside the body, which leaves it more height */
+  #zoom {
+    right: auto;
+    left: 8px;
+    bottom: 84px;
+  }
   #cams {
     position: absolute;
     right: 8px;
-    bottom: 66px;
+    bottom: 78px;
     flex-direction: column;
-  }
-  #cams button {
-    min-height: 34px;
   }
   #solo {
     right: 8px;
     top: 8px;
     max-width: 112px;
     white-space: normal;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.25;
     padding: 6px 8px;
   }
@@ -1204,28 +1297,43 @@ dialog textarea {
 /* Phones: title and buttons share one line, also with a wide font. */
 @media (max-width: 430px) {
   h1 {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .acts {
     gap: 4px;
   }
   .menu > summary {
     padding: 6px 7px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .menu > summary::after {
     margin-left: 5px;
   }
-  #who span {
+  #who .long {
     display: none;
+  }
+  #who .short {
+    display: inline;
+  }
+  #who .short::before {
+    content: '·';
+    margin: 0 3px;
   }
   .menu {
     position: static;
   }
   .drop {
     right: 10px;
-    top: 50px;
+    top: calc(100% + 1px);
     min-width: 0;
+    max-width: 268px; /* leaves some of the body free to tap, which closes the menu */
+  }
+}
+@media (max-width: 374px) {
+  /* no room for both: the language is what a new visitor looks for */
+  #who .sx,
+  #who .short::before {
+    display: none;
   }
 }
 @media (max-width: 360px) {
@@ -1237,8 +1345,10 @@ dialog textarea {
   }
   #cams button {
     padding: 3px 7px;
-    min-height: 28px;
-    font-size: 13px;
+    font-size: 0.8125rem;
+  }
+  #entry > .row button {
+    padding-inline: 9px;
   }
 }
 @media (max-height: 560px) and (min-width: 600px) {
@@ -1250,7 +1360,7 @@ dialog textarea {
     padding: 5px 12px;
   }
   h1 {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   aside {
     border-top: 0;
@@ -1268,13 +1378,142 @@ dialog textarea {
   #cams {
     position: absolute;
     right: 8px;
-    bottom: 62px;
+    bottom: 76px;
     flex-direction: column;
+  }
+  #zoom {
+    right: auto;
+    left: 8px;
+    bottom: 76px;
   }
   #cams button {
     padding: 4px 8px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     min-height: 32px;
+  }
+}
+/* Fingers need more room than a mouse. */
+@media (pointer: coarse) {
+  button,
+  .seg button,
+  .chips button,
+  .pre button,
+  .top button,
+  .it button,
+  .sug > .add,
+  #types button,
+  #stops button,
+  #cams button,
+  #tracebar button,
+  #zoom button,
+  #injx,
+  #hvals button,
+  .sugbtn,
+  #layers .pre button,
+  input[type='text'],
+  input[type='search'] {
+    min-height: 44px;
+  }
+  .seg button,
+  .it button,
+  #stops button,
+  #zoom button {
+    min-width: 44px;
+  }
+  #toast button {
+    padding: 0 8px;
+    margin: -8px -8px -8px 0;
+  }
+  input[type='range'] {
+    height: 44px;
+  }
+  .menu > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  header {
+    padding-block: 3px;
+  }
+  #layers:not([open]) {
+    padding: 0;
+  }
+  #layers:not([open]) > summary {
+    padding: 11px 13px;
+  }
+  aside summary,
+  #fine summary {
+    padding-block: 12px;
+  }
+  #general summary,
+  #history summary,
+  #data summary,
+  #today summary {
+    margin-block: -12px;
+  }
+  #depth {
+    height: 30px;
+  }
+  #stops,
+  #stops button {
+    height: 44px;
+  }
+}
+/* Low phones: the body keeps its height, so the buttons beside and below it are lower. */
+@media (pointer: coarse) and (max-height: 700px) {
+  #stops,
+  #stops button,
+  #zoom button {
+    height: 36px;
+    min-height: 36px;
+  }
+  #cams {
+    padding: 2px;
+    bottom: 74px;
+  }
+  #zoom {
+    grid-template-columns: auto auto;
+    padding: 2px;
+    bottom: 76px;
+  }
+  #cams button {
+    min-height: 30px;
+    padding-block: 2px;
+  }
+}
+/* Phones: while a spot is filled in, the form gets most of the screen. The camera has moved closer to the spot. */
+@media (max-width: 820px) and (min-height: 561px), (max-width: 599px) {
+  body.form {
+    grid-template-rows: auto minmax(0, 36fr) minmax(0, 64fr);
+  }
+  body.form #cams {
+    display: none;
+  }
+  body.form #zoom {
+    grid-template-columns: auto auto;
+  }
+}
+@media (max-width: 820px) and (min-height: 561px) and (max-height: 700px), (max-width: 599px) and (max-height: 700px) {
+  body.form {
+    grid-template-rows: auto minmax(0, 30fr) minmax(0, 70fr);
+  }
+  body.form #dock {
+    display: none;
+  }
+  body.form #zoom {
+    bottom: 8px;
+  }
+  #entry {
+    padding-top: 10px;
+  }
+  #entry > .row {
+    padding: 6px 0;
+  }
+}
+/* Tablets and small windows: the bar and the view buttons fill the lower edge. */
+@media (min-width: 821px) and (max-width: 1199px) and (min-height: 561px) {
+  #zoom {
+    bottom: 146px;
   }
 }
 /* Without room next to the body, the open layer panel lies over the side column, never over the model. */
@@ -1287,7 +1526,7 @@ dialog textarea {
     gap: 4px;
     bottom: 6px;
   }
-  #layers summary {
+  #layers > summary {
     min-height: 26px;
   }
   #tracebar {
@@ -1319,12 +1558,12 @@ dialog textarea {
     overscroll-behavior: contain;
     z-index: 4;
   }
-  #lbody {
+  #fine .fbody {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 0 18px;
   }
-  #layers[open] summary {
+  #layers[open] > summary {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -1335,15 +1574,17 @@ dialog textarea {
     justify-content: space-between;
     align-items: center;
   }
-  #layers[open] summary::-webkit-details-marker {
+  #layers[open] > summary::-webkit-details-marker {
     display: none;
   }
-  #layers[open] summary::after {
+  #layers[open] > summary::after {
     content: '✕';
-    font-size: 17px;
+    font-size: 1.0625rem;
     padding: 2px 6px;
   }
   #peelbox,
+  #presets,
+  #fine,
   #lbody > .pre,
   #lbody > .tip {
     grid-column: 1/-1;
@@ -1370,7 +1611,7 @@ dialog textarea {
   margin-top: 6px;
   padding: 4px 10px;
   min-height: 34px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .opts {
   display: grid;
@@ -1378,4 +1619,9 @@ dialog textarea {
 }
 .opts .tip {
   margin: 6px 0 16px;
+}
+@media (pointer: coarse) {
+  #layers .pre button {
+    min-height: 44px;
+  }
 }

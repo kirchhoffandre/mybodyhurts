@@ -32,7 +32,7 @@ const [w, h] = process.argv.slice(2).map(Number),
   const shot = async (n) => p.screenshot({ path: `${process.cwd()}/m3_${w}_${n}.png` });
   ok(!(await p.evaluate(() => document.querySelector('#layers').open)), 'closed at start');
   await shot(0);
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await W(300);
   ok((await over()) === 0, 'open panel does not touch the model', await over());
   ok(String(await R('#layers')) === String(await R('aside')), 'exactly over the side column');
@@ -51,6 +51,8 @@ const [w, h] = process.argv.slice(2).map(Number),
   ok((await p.textContent('#v-lig')) === '20%', 'slider works');
   await p.locator('[data-p=pBone]').tap();
   await W(300);
+  await p.locator('#fine summary').tap();
+  await W(200);
   const peelSet = async (v) => {
     await p.locator('#o-muscle').evaluate((e, v) => {
       e.value = v;
@@ -67,13 +69,13 @@ const [w, h] = process.argv.slice(2).map(Number),
   }
   await p.locator('[data-p=pAll]').tap();
   await W(300);
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await W(200);
   ok(
     !(await p.evaluate(() => document.querySelector('#layers').open || document.querySelector('aside').inert)),
     'closes again',
   );
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await W(200);
   const v = await R('#view');
   let hit = false;
@@ -92,7 +94,7 @@ const [w, h] = process.argv.slice(2).map(Number),
   await W(500);
   await shot(2);
   await p.click('#save');
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await p.setViewportSize({ width: h, height: w });
   await W(500);
   ok(

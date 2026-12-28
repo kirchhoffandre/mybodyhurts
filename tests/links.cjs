@@ -34,7 +34,7 @@ const sx = process.argv[2] || 'm';
         const s = __s(),
           n = s.show(s.structs.find((m) => m.userData.id === id && (!m.userData.side || m.userData.side === sd)));
         const so = s.solo?.userData.id;
-        document.querySelector('#toast').lastElementChild.onclick();
+        document.querySelector('#markit').onclick();
         const q = s.pins.at(-1),
           c = s.common(q);
         return { id: q.id, side: q.side, c: [...c.i, ...c.c], t: document.querySelector('#entry').innerText, n, so };
@@ -90,9 +90,9 @@ const sx = process.argv[2] || 'm';
   await p.locator('#linksb button', { hasText: 'Semitendinosus' }).first().tap();
   await p.waitForTimeout(500);
   ok(
-    /Semitendinosus.*right/i.test(await p.textContent('#toast')),
+    /Semitendinosus.*right/i.test(await p.textContent('#shownt')),
     'button shows the muscle on the same side',
-    await p.textContent('#toast'),
+    await p.textContent('#shownt'),
   );
   const q = await mark('lgACL');
   ok(/Connects: .*Thigh|Connects: .*Femur/i.test(q.t), 'ligament has a Connects line', q.t.match(/Connects.*/)?.[0]);

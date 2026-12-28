@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { DICT } from './terms.js';
 import { SIDE } from './texts.js';
 
@@ -113,5 +113,5 @@ export const LI = { la: 0, en: 1, de: 2 },
   has = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
 export const label = (id, side) => {
   const n = names(id, side);
-  return state.lang === 'all' ? [...new Set(n)].join(' / ') : n[LI[state.lang]];
+  return nameLang() === 'all' ? [...new Set(n)].join(' / ') : n[LI[nameLang()]];
 };

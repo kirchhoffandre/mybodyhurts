@@ -17,7 +17,7 @@ const sx = process.argv[2] || 'm',
   await p.tap('[data-l=en]');
   await p.tap(`[data-s=${sx}]`);
   await p.waitForTimeout(400);
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await p.locator('[data-p=pLine]').scrollIntoViewIfNeeded();
   await p.tap('[data-p=pLine]');
   await p.waitForTimeout(1200);
@@ -99,7 +99,7 @@ const sx = process.argv[2] || 'm',
   await p.locator('#trlist button', { hasText: 'Plantar' }).first().tap();
   await p.waitForTimeout(300);
   q = await st();
-  ok(!q.t && /Plantar/.test(await p.textContent('#toast')), 'station opens the structure');
+  ok(!q.t && /Plantar/.test(await p.textContent('#shownt')), 'station opens the structure');
   await p.fill('#find', 'anatomy train');
   ok((await p.locator('#found button').count()) === 6, 'search');
   await p.locator('#found button').nth(3).tap();

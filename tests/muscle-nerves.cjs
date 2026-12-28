@@ -63,7 +63,7 @@ const sx = process.argv[2] || 'm';
       ([id, sd]) => {
         const s = __s();
         s.show(s.structs.find((m) => m.userData.id === id && (!m.userData.side || m.userData.side === sd)));
-        document.querySelector('#toast').lastElementChild.onclick();
+        document.querySelector('#markit').onclick();
         for (const d of ['about', 'links', 'moves']) document.querySelector('#' + d).open = true;
         return {
           id: s.pins.at(-1).id,
@@ -97,7 +97,7 @@ const sx = process.argv[2] || 'm';
   if (sx === 'm') await p.screenshot({ path: 'n1b.png' });
   await p.locator('#movesb button', { hasText: 'Triceps' }).first().tap();
   await p.waitForTimeout(400);
-  ok(/Triceps.*right/.test(await p.textContent('#toast')), 'partner opens on the same side');
+  ok(/Triceps.*right/.test(await p.textContent('#shownt')), 'partner opens on the same side');
   r = await mark('nvRad');
   ok(
     /Muscles this nerve moves[\s\S]*Triceps/.test(r.l) && /Comes from[\s\S]*Brachial plexus/i.test(r.l) && !r.mv && r.h,
@@ -117,7 +117,7 @@ const sx = process.argv[2] || 'm';
     'German',
     await p.textContent('#nby'),
   );
-  await p.tap('[data-l=all]');
+  await p.tap('[data-n=all]');
   ok(
     !/undefined/.test(await p.innerText('#entry')) &&
       (await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)),

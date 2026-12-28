@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { state } from '../state.ts';
 import { isCaps, isFasc, isNerve, isVeil, isVess } from '../data/kinds.js';
 import { ui } from '../data/texts.js';
@@ -7,8 +8,10 @@ import { cleanAsk, cleanInj, newKey } from './clean.js';
 import { objs, persist } from './store.js';
 import { setTracing, tracing, unmount } from './spread.js';
 import { beneath, identify } from '../scene/picking.js';
-import { commit, open, toast } from '../ui/panel.js';
+import { commit, open, roomUI, toast } from '../ui/panel.js';
 import { refresh } from '../ui/log.js';
+import { PHONE } from '../ui/sheet.js';
+import { closer } from '../scene/camera.js';
 
 /** Position and direction of a hit, in the space the model was built in. */
 const place = (h) => {
@@ -41,6 +44,7 @@ export function setMoving(v) {
   if (v && tracing) setTracing(false);
   moving = v;
   $('move').setAttribute('aria-pressed', v);
+  roomUI();
   if (v) toast(ui('movehint'));
 }
 export let moving = false;
@@ -64,4 +68,6 @@ export function drop(h, injId, named = false) {
   state.pins.push(p);
   open(p, true, named);
   persist();
+  if (named) $('int').focus({ preventScroll: true });
+  else if (PHONE.matches) closer(new THREE.Vector3(...toBody(p.p, p.layer)));
 }

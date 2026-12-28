@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { bare } from './kinds.js';
 import { DICT } from './terms.js';
 import { ui } from './texts.js';
@@ -133,7 +133,7 @@ nvPud|S2–S4|analSph bulbospong ischiocav transPerSup transPerProf urethSph`.sp
 }
 const nerveName = (id) => {
   const n = NX[id] || DICT[id];
-  return state.lang === 'all' ? [...new Set(n)].join(' / ') : n[LI[state.lang]];
+  return nameLang() === 'all' ? [...new Set(n)].join(' / ') : n[LI[nameLang()]];
 };
 /** "Axillary nerve (usually C5–C6)" for a muscle or its tendon. */
 export const nerveLine = (id) => {

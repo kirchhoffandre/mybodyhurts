@@ -33,6 +33,7 @@ export function persist() {
         gen: state.gen,
         hist: state.hist,
         lang: state.lang,
+        names: state.nameIn,
         op,
         peel,
         sex: state.sex,
@@ -56,7 +57,9 @@ export function persist() {
 export function restore() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (['all', 'la', 'en', 'de'].includes(d.lang)) state.lang = d.lang;
+    if (['en', 'de'].includes(d.lang)) state.lang = d.lang;
+    if (['own', 'la', 'all'].includes(d.names)) state.nameIn = d.names;
+    else if (['la', 'all'].includes(d.lang)) state.nameIn = d.lang; // before, this was one setting with the language
     if (d.sex === 'f') state.sex = 'f';
     state.tendV = d.tv === true;
     state.nervV = !state.tendV && d.nv === true;
