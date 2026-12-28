@@ -16,9 +16,10 @@ Open **https://mybodyhurts.vercel.app**. To keep it like an app:
 
 - **iPhone or iPad:** in Safari, tap the share button, then "Add to Home Screen".
 - **Android:** in Chrome, tap "Install" in the side panel or in the browser menu.
-- **Computer:** in Chrome or Edge, use the install button in the address bar.
 
-It then works without internet and updates itself. The installed app may start empty: use "Save my data" in the browser first, then "Load my data" in the app.
+On a computer, use it in the browser; installing is only offered on phones and tablets.
+
+It works without internet after the first visit and updates itself. The installed app may start empty: use "Save my data" in the browser first, then "Load my data" in the app.
 
 ## Put it on the web
 
