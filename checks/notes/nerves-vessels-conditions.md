@@ -2,11 +2,11 @@
 
 ## For the owner to decide
 
-- `phlebitis` (inflamed surface vein): the app says to see a doctor in the next days. The [NHS](https://www.nhs.uk/conditions/phlebitis/) advises an urgent appointment for the usual signs (warm, red or darkened skin, hard sore veins), because it could be a deep clot. The app also advises cooling, like [aponet.de](https://www.aponet.de/artikel/oberflaechliche-venenentzuendung-19031) (search text), while the NHS advises a warm, moist cloth. Should the app say "today", and should it say "cool or warm, whichever feels better"?
+- `phlebitis` (inflamed surface vein): the app advises cooling, like [aponet.de](https://www.aponet.de/artikel/oberflaechliche-venenentzuendung-19031) (search text), while the [NHS](https://www.nhs.uk/conditions/phlebitis/) advises a warm, moist cloth. Should the app say "cool or warm, whichever feels better"?
 
 ## Could not be checked yet
 
-- `phlebitis`: signs, ICD-10 code and the other help are correct, but the sources disagree on urgency and on cooling, see above. Sources: [NHS: phlebitis](https://www.nhs.uk/conditions/phlebitis/)
+- `phlebitis`: signs, ICD-10 code and the other help are correct. The owner decided to change "see a doctor in the next days" to "today", as the NHS advises. Only the question about cooling or warmth is open, see above. Sources: [NHS: phlebitis](https://www.nhs.uk/conditions/phlebitis/)
 
 ## Checked
 
