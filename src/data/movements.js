@@ -47,23 +47,23 @@ fiB|Bend the base joints of the fingers|Fingergrundgelenke beugen|fiE|lumbricals
 fiA|Spread the fingers|Finger spreizen|fiD|interossei adminH edm
 fiD|Close the fingers together|Finger zusammenführen|fiA|interossPalm
 thF|Bend the thumb|Daumen beugen|thE|fpl fpb addPoll
-thE|Straighten the thumb|Daumen strecken|thF|epl epb apl apl
+thE|Straighten the thumb|Daumen strecken|thF|epl epb apl
 thA|Move the thumb away from the hand|Daumen abspreizen|thD|apl apb
 thD|Pull the thumb to the hand|Daumen heranziehen|thA|addPoll epl
 thO|Bring thumb and little finger together|Daumen und Kleinfinger zusammenführen||oppPoll oppDm fpb addPoll
 hpF|Bend the hip|Hüfte beugen|hpE|iliopsoas psoas iliacus rectusFem sartorius tfl pectineus addLong addBrev gracilis
 hpE|Straighten the hip|Hüfte strecken|hpF|gluteMax bicepsFem semitend semimemb addMag
 hpA|Move the leg out to the side|Bein abspreizen|hpD|gluteMed gluteMin tfl sartorius piriformis
-hpD|Pull the leg in|Bein heranziehen|hpA|addLong addBrev addMag gracilis pectineus
+hpD|Pull the leg in|Bein heranziehen|hpA|addLong addBrev addMag gracilis pectineus quadFem
 hpI|Turn the thigh inwards|Oberschenkel nach innen drehen|hpX|gluteMed gluteMin tfl
-hpX|Turn the thigh outwards|Oberschenkel nach außen drehen|hpI|gluteMax piriformis obtInt obtExt gemSup gemInf quadFem sartorius bicepsFem addLong
+hpX|Turn the thigh outwards|Oberschenkel nach außen drehen|hpI|gluteMax piriformis obtInt obtExt gemSup gemInf quadFem sartorius bicepsFem addLong pectineus addBrev
 knF|Bend the knee|Knie beugen|knE|bicepsFem bicepsFemS semitend semimemb gracilis sartorius gastrocL gastrocM popliteus
 knE|Straighten the knee|Knie strecken|knF|rectusFem vastusLat vastusMed vastInt
 anF|Pull the foot up|Fuß hochziehen|anP|tibAnt edl ehl fibTert
 anP|Push the foot down (tiptoe)|Fuß nach unten drücken (Zehenstand)|anF|gastrocL gastrocM soleus plantaris tibPost fdl fhl fibularis fibBrev
-ftI|Tilt the sole inwards|Fußsohle nach innen kippen|ftE|tibPost tibAnt
+ftI|Tilt the sole inwards|Fußsohle nach innen kippen|ftE|tibPost tibAnt fdl fhl
 ftE|Tilt the sole outwards|Fußsohle nach außen kippen|ftI|fibularis fibBrev fibTert edl
-toF|Bend the toes|Zehen beugen|toE|fdl fhl fdbP fhb quadPlant fdmbP lumbricalsF interossDorsF interossPlant
+toF|Bend the toes|Zehen beugen|toE|fdl fhl fdbP fhb quadPlant fdmbP lumbricalsF interossDorsF interossPlant abdHall admP addHall
 toE|Straighten the toes|Zehen strecken|toF|edl ehl edb ehb
 toA|Spread the toes|Zehen spreizen|toD|abdHall admP interossDorsF
 toD|Close the toes together|Zehen zusammenführen|toA|addHall interossPlant
