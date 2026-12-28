@@ -29,6 +29,30 @@ import { SHEET, sheet } from './sheet.js';
 
 let down = null,
   touches = 0;
+function preset(k) {
+  if (k === 'pLine') return setTrail(state.lastTrail);
+  state.solo = null;
+  state.tendV = k === 'pTend';
+  state.nervV = k === 'pNerv';
+  state.fascV = k === 'pFasc';
+  state.jointV = k === 'pJoint';
+  state.vessV = k === 'pVess';
+  setHover(null);
+  setOps(PRESET[k]);
+  applyOpacity();
+  persist();
+}
+/** Everything as it looks when the app is opened for the first time. Marked spots, body and language stay. */
+function resetView() {
+  shut();
+  cutOff();
+  preset('pAll');
+  $('find').value = '';
+  findUI();
+  if (!$('list').hidden) browse(false);
+  cam('reset');
+  toast(ui('rstok'));
+}
 export function wire() {
   $('types').append(
     ...Object.keys(TYPES).map((k) => {
@@ -46,19 +70,7 @@ export function wire() {
     ...Object.keys(PRESET).map((k) => {
       const b = document.createElement('button');
       b.dataset.p = b.dataset.t = k;
-      b.onclick = () => {
-        if (k === 'pLine') return setTrail(state.lastTrail);
-        state.solo = null;
-        state.tendV = k === 'pTend';
-        state.nervV = k === 'pNerv';
-        state.fascV = k === 'pFasc';
-        state.jointV = k === 'pJoint';
-        state.vessV = k === 'pVess';
-        setHover(null);
-        setOps(PRESET[k]);
-        applyOpacity();
-        persist();
-      };
+      b.onclick = () => preset(k);
       return b;
     }),
   );
@@ -307,6 +319,16 @@ export function wire() {
   };
   $('log').onclick = go;
   $('log').onkeydown = go;
+  $('rst').onclick = () => $('drst').showModal();
+  $('rstno').onclick = () => $('drst').close();
+  $('rstview').onclick = () => {
+    $('drst').close();
+    resetView();
+  };
+  $('rstall').onclick = () => {
+    $('drst').close();
+    $('dwipe').showModal();
+  };
   $('wipe').onclick = () => $('dwipe').showModal();
   $('wipeno').onclick = () => $('dwipe').close();
   $('wipeyes').onclick = () => {
