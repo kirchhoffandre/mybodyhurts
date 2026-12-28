@@ -333,11 +333,13 @@ input[type='range'] {
   cursor: pointer;
   min-height: 26px;
 }
+#about,
 #injury {
   margin-top: 14px;
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+#about > summary,
 #injury summary {
   font-weight: 600;
   font-size: 14px;
@@ -671,6 +673,18 @@ label.f,
   background: var(--c);
   border: 3px solid #fff;
   box-shadow: 0 0 0 1.5px var(--ink);
+}
+/* No strength given yet: no handle, no number, no colour. */
+input.blank::-webkit-slider-thumb {
+  opacity: 0;
+}
+input.blank::-moz-range-thumb {
+  opacity: 0;
+}
+#val.blank,
+.day output.blank {
+  border: 2px dashed #7d9291;
+  color: var(--soft);
 }
 .ends {
   display: flex;

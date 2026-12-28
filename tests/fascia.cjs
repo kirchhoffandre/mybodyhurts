@@ -107,6 +107,7 @@ const sx = process.argv[2] || 'm';
   await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height * 0.45);
   await p.waitForTimeout(400);
   let r = await p.evaluate(() => {
+    document.querySelector('#about').open = true;
     document.querySelector('#links').open = true;
     const s = __s(),
       q = s.pins.at(-1);
@@ -127,6 +128,7 @@ const sx = process.argv[2] || 'm';
       const s = __s();
       s.show(s.structs.find((m) => m.userData.id === id && m.userData.side !== 'r'));
       document.querySelector('#toast').lastElementChild.onclick();
+      document.querySelector('#about').open = true;
       document.querySelector('#links').open = true;
       document.querySelector('#injlist .more')?.click();
       return { id: s.pins.at(-1).id, t: document.querySelector('#entry').innerText, c: s.common(s.pins.at(-1)) };

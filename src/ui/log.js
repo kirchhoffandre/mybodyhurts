@@ -1,5 +1,5 @@
 import { state } from '../state.ts';
-import { ui } from '../data/texts.js';
+import { ui, score } from '../data/texts.js';
 import { label } from '../data/names.js';
 import { injName } from '../data/conditions.js';
 import { $ } from '../scene/view.js';
@@ -36,7 +36,7 @@ export function logUI() {
       m.textContent = [
         p.ser.length > 1 && p !== state.sel
           ? `${p.ser[p.ser.length - 2].v} → ${v}/10 (${dayOf(p.ser[p.ser.length - 1].t)})`
-          : `${v}/10`,
+          : score(v),
         typeList(p),
       ]
         .filter(Boolean)

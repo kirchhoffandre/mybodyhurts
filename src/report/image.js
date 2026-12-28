@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { state } from '../state.ts';
-import { ui } from '../data/texts.js';
+import { ui, score } from '../data/texts.js';
 import { label } from '../data/names.js';
 import { clamp } from '../geometry/math.js';
 import { rad } from '../geometry/muscles.js';
@@ -152,7 +152,7 @@ export function compose() {
     const xx = x + 50,
       ww = w - 50;
     y = text(label(p.id, p.side), 21, 650, '#12292a', xx, y, ww, paint);
-    y = text([`${p.v}/10`, typeList(p)].filter(Boolean).join(' · '), 19, 500, '#12292a', xx, y, ww, paint);
+    y = text([score(p.v), typeList(p)].filter(Boolean).join(' · '), 19, 500, '#12292a', xx, y, ww, paint);
     if (below(p).length)
       y = text(
         `${ui('beneath')}: ${below(p)

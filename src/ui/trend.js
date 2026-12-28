@@ -34,10 +34,10 @@ export function trendUI() {
     now = Date.now(),
     box = $('trend');
   if (draft.v !== state.sel.v) {
-    if (sameDay(S[S.length - 1].t, now)) S.pop();
+    if (S.length && sameDay(S[S.length - 1].t, now)) S.pop();
     S.push({ t: now, v: draft.v });
   }
-  $('keep').hidden = state.isNew;
+  $('keep').hidden = state.isNew || !state.sel.ser.length;
   box.hidden = S.length < 2;
   $('hvals').hidden = state.sel.ser.length < 2;
   box.replaceChildren();
@@ -166,12 +166,20 @@ export const serLine = (p) => {
     f = (e) => `${dayOf(e.t)}: ${e.v}`;
   return S.length <= 14 ? S.map(f).join(', ') : [f(S[0]), '…', ...S.slice(-12).map(f)].join(', ');
 };
+/** A blank slider rests at 5 without a handle. Tapping exactly there changes nothing, so the browser reports no input: do it here.
+ `undo` runs when a tap turns out to be scrolling. */
+export function firstTap(r, undo) {
+  r.addEventListener('pointerup', () => {
+    if (r.classList.contains('blank')) r.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  r.addEventListener('blank', undo);
+}
 export function todayUI() {
   const on = !state.sel && state.pins.length > 0,
     t = Date.now();
   $('todays').hidden = !on;
   if (!on) return;
-  const done = state.pins.every((p) => sameDay(p.ser[p.ser.length - 1].t, t));
+  const done = state.pins.every((p) => p.ser.length && sameDay(p.ser[p.ser.length - 1].t, t));
   $('todaytip').textContent = ui(done ? 'todayok' : 'todayno');
   $('days').replaceChildren(
     ...state.pins.map((p, i) => {
@@ -181,16 +189,17 @@ export function todayUI() {
         o = document.createElement('output'),
         put = () => {
           const v = state.tod[p.key] ?? p.v;
-          o.textContent = v;
+          o.textContent = v ?? '–';
+          for (const e of [r, o]) e.classList.toggle('blank', v == null);
           o.style.background = css(v);
-          r.setAttribute('aria-valuetext', v ? `${v}/10` : ui('nopain'));
+          r.setAttribute('aria-valuetext', v == null ? ui('pno') : v ? `${v}/10` : ui('nopain'));
         };
       d.className = 'day';
       r.type = 'range';
       r.min = 0;
       r.max = 10;
       r.step = 1;
-      r.value = state.tod[p.key] ?? p.v;
+      r.value = state.tod[p.key] ?? p.v ?? 5;
       r.id = 'day_' + i;
       l.htmlFor = r.id;
       l.textContent = `${i + 1}. ${state.lang === 'all' ? names(p.id, p.side)[1] : label(p.id, p.side)}`;
@@ -198,6 +207,10 @@ export function todayUI() {
         state.tod[p.key] = +r.value;
         put();
       };
+      firstTap(r, () => {
+        delete state.tod[p.key];
+        put();
+      });
       put();
       d.append(l, r, o);
       return d;
@@ -205,7 +218,9 @@ export function todayUI() {
   );
 }
 export function saveToday() {
-  for (const p of state.pins) {
+  const set = state.pins.filter((p) => (state.tod[p.key] ?? p.v) != null);
+  if (!set.length) return toast(ui('todayno'));
+  for (const p of set) {
     record(p, state.tod[p.key] ?? p.v);
     p.ed = Date.now();
   }

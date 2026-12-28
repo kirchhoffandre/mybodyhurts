@@ -141,6 +141,10 @@ const UI = {
     psince: 'Since when does it hurt?',
     psinceph: 'e.g. 3 weeks, March 2024',
     ask: 'Questions your doctor may ask (optional)',
+    unset: 'Tap the bar to set it.',
+    vnone: 'strength not stated',
+    about: 'About this body part',
+    dropped: 'Nothing was entered, so the spot was removed',
     keep: 'If you change this, it counts as today’s value. Values from earlier days are kept.',
     hvals: 'All values',
     today: 'How is it today?',
@@ -462,6 +466,10 @@ const UI = {
     psince: 'Seit wann tut es weh?',
     psinceph: 'z. B. 3 Wochen, März 2024',
     ask: 'Fragen, die in der Praxis oft kommen (optional)',
+    unset: 'Zum Einstellen auf den Balken tippen.',
+    vnone: 'Stärke nicht angegeben',
+    about: 'Über diesen Körperteil',
+    dropped: 'Nichts eingetragen, deshalb wurde die Stelle entfernt',
     keep: 'Eine Änderung zählt als Wert für heute. Werte von früheren Tagen bleiben erhalten.',
     hvals: 'Alle Werte',
     today: 'Wie ist es heute?',
@@ -717,4 +725,6 @@ export const ASK = {
     },
   },
 };
+/** A pain value in words; null means the person has not given one. */
+export const score = (v) => (v == null ? ui('vnone') : `${v}/10`);
 export const typeName = (k) => TYPES[k][state.lang === 'de' ? 1 : 0];

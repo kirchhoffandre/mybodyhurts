@@ -16,8 +16,8 @@ import { pick, pickPin, setHover } from '../scene/picking.js';
 import { drop, moveTo, moving, setMoving } from '../pins/place.js';
 import { browse } from '../scene/show.js';
 import { findUI } from './find.js';
-import { askCount, commit, draft, entryUI, open, remove, setTrail, shut, toast } from './panel.js';
-import { saveToday } from './trend.js';
+import { askCount, closeEntry, commit, draft, entryUI, open, remove, setTrail, shut, toast } from './panel.js';
+import { firstTap, saveToday } from './trend.js';
 import { injUI } from './injuries.js';
 import { addGen, addHist, flush, genUI, histUI } from './health.js';
 import { logUI, refresh, setLang } from './log.js';
@@ -220,6 +220,10 @@ export function wire() {
     draft.v = +e.target.value;
     refresh();
   };
+  firstTap($('int'), () => {
+    draft.v = null;
+    refresh();
+  });
   $('since').oninput = (e) => {
     draft.ask.since = e.target.value;
     const n = askCount(draft.ask);
@@ -287,7 +291,7 @@ export function wire() {
     shut();
     toast(ui('saved'));
   };
-  $('close').onclick = () => shut();
+  $('close').onclick = closeEntry;
   $('move').onclick = () => setMoving(!moving);
   $('find').oninput = findUI;
   $('find').onkeydown = (e) => {
@@ -411,7 +415,7 @@ export function wire() {
     'pointerdown',
     (e) => {
       const t = range(e);
-      held = t && e.pointerType !== 'mouse' ? { t, v: t.value } : null;
+      held = t && e.pointerType !== 'mouse' ? { t, v: t.value, blank: t.classList.contains('blank') } : null;
     },
     true,
   );
@@ -419,9 +423,13 @@ export function wire() {
     'pointercancel',
     () => {
       if (!held) return;
-      const { t, v } = held;
+      const { t, v, blank } = held;
       held = null;
       const back = () => {
+        if (blank) {
+          t.value = v;
+          return t.dispatchEvent(new Event('blank'));
+        }
         if (t.value === v) return;
         t.value = v;
         t.dispatchEvent(new Event('input', { bubbles: true }));

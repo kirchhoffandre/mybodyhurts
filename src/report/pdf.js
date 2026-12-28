@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { state } from '../state.ts';
-import { ui } from '../data/texts.js';
+import { ui, score } from '../data/texts.js';
 import { label } from '../data/names.js';
 import { V, clamp } from '../geometry/math.js';
 import { body } from '../geometry/body.js';
@@ -233,7 +233,7 @@ function pdfPage(pics, who, S) {
       put(String(i + 1), x + R, top + R + 0.6 + z * 0.33, z * 0.94, 'center');
     }
     line(label(p.id, p.side), 700, ink, 99, z * 1.06);
-    line([`${p.v}/10`, typeList(p)].filter(Boolean).join(' · '), 600, ink);
+    line([score(p.v), typeList(p)].filter(Boolean).join(' · '), 600, ink);
     if (C.under && below(p).length)
       line(
         `${ui('beneath')}: ${below(p)

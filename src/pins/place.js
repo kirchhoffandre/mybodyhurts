@@ -49,8 +49,8 @@ export function drop(h, injId) {
   const t = Date.now(),
     p = {
       key: newKey(),
-      v: 5,
-      ser: [{ t, v: 5 }],
+      v: null, // not stated until the person sets it
+      ser: [],
       ask: cleanAsk(),
       spread: [],
       types: [],
