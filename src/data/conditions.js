@@ -274,6 +274,15 @@ for (const l of IROWS.trim().split('\n')) {
     icd: icd.split(' '),
   };
 }
+/** Pain that is often felt away from its cause: offered on the skin and the muscles of these areas too. */
+export const FELT = {
+  rThF: ['dvt'],
+  rThB: ['dvt', 'sciatica'],
+  rKneeB: ['sciatica'],
+  rCalf: ['sciatica'],
+  rFing: ['carpaltunnel'],
+  rThumb: ['carpaltunnel'],
+};
 /** Basics offered for every structure of a kind, so that no spot is left without a choice. */
 export const BASIC = {
   bone: ['b_fx', 'b_stress', 'b_bruise'],
