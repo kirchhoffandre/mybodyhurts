@@ -38,10 +38,13 @@ exports.open = async ({ first = false, ...options } = {}, inside = '') => {
     const act = p[how].bind(p);
     p[how] = async (q, o) => {
       const menu = await p.evaluate((q) => {
+        // the tests mean the names as well when they choose a language
+        if (/^\[data-l=(en|de)\]$/.test(q)) document.querySelector('[data-n=own]').click();
         let e = document.querySelector(q);
         if (e?.tagName === 'SUMMARY') return false;
         const d = e?.closest('.menu, #layers, #data details');
         if (d) d.open = true;
+        if (e?.closest('#fine')) document.querySelector('#fine').open = true;
         return !!d?.matches('.menu');
       }, q);
       await act(q, o);
@@ -52,7 +55,7 @@ exports.open = async ({ first = false, ...options } = {}, inside = '') => {
   if (!first)
     await p.evaluate(() => {
       document.querySelector('[data-p=pAll]').click();
-      document.querySelector('[data-l=all]').click();
+      document.querySelector('[data-n=all]').click();
     });
   return { b, c, p };
 };

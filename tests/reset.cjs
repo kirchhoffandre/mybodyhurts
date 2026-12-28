@@ -51,6 +51,12 @@ const ok = (c, t, x = '') => {
     ok((await view()) === first, 'reset: ' + name, (await view()) + '\n' + first);
   }
   ok((await p.evaluate(() => app.pins.length)) === 1, 'the spot is kept');
+  // with the typeface that comes with the app
+  const oneLine = await p.evaluate(() => {
+    const [h, a] = ['h1', '.acts'].map((q) => document.querySelector(q).getBoundingClientRect());
+    return h.right <= a.left && h.top < a.bottom && a.top < h.bottom;
+  });
+  ok(W < 390 || oneLine, 'title and buttons in one line on a normal phone');
   // a wide font, so that the result does not depend on the fonts of the machine
   await p.addStyleTag({ content: "* { font-family: 'DejaVu Sans', Verdana, sans-serif !important }" });
   const fits = await p.evaluate(() => {
@@ -61,11 +67,6 @@ const ok = (c, t, x = '') => {
     );
   });
   ok(fits, 'the top bar fits');
-  const oneLine = await p.evaluate(() => {
-    const [h, a] = ['h1', '.acts'].map((q) => document.querySelector(q).getBoundingClientRect());
-    return h.right <= a.left && h.top < a.bottom && a.top < h.bottom;
-  });
-  ok(W < 390 || oneLine, 'title and buttons in one line on a normal phone');
   const cams = await p
     .locator('#cams')
     .evaluate((e) => [e.getBoundingClientRect().left, e.getBoundingClientRect().right, e.scrollWidth - e.clientWidth]);

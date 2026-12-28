@@ -29,7 +29,7 @@ import { persist } from '../pins/store.js';
 import { onTen, pale, setHover } from './picking.js';
 import { drop } from '../pins/place.js';
 import { injMeshes, injSide } from '../ui/find.js';
-import { shut, toast } from '../ui/panel.js';
+import { shut } from '../ui/panel.js';
 
 /** Show a structure by name: reveal its layer, turn to the side it is best seen from, offer to mark it. */
 export function reveal(m) {
@@ -100,6 +100,22 @@ function tenEnd(m) {
     q = new THREE.Box3();
   for (const i of A) q.expandByPoint(v.fromBufferAttribute(P, i));
   return { I: A, c: q.getCenter(new THREE.Vector3()), r: q.getSize(v).length() / 2 };
+}
+/** The part that was looked up, with a button to mark it. It stays until it is marked, replaced or closed. */
+let offer = null;
+export function shownUI() {
+  const on = !!offer && !state.sel;
+  $('shown').hidden = !on;
+  $('hint').hidden = on || !!state.sel || state.pins.length > 0;
+  const t = on ? offer.name() : '';
+  if ($('shownt').textContent !== t) $('shownt').textContent = t;
+}
+export function markShown() {
+  offer?.mark();
+}
+export function dropOffer() {
+  offer = null;
+  shownUI();
 }
 export const tenName = (id) => (TEND.includes(id) ? id : id + '~');
 export function show(m, inj, ten = false) {
@@ -230,12 +246,15 @@ export function show(m, inj, ten = false) {
         : m.geometry.boundingSphere.radius;
   glide(c, best.d, clamp(size * 6, 0.24, HOME[2]));
   setHover(state.solo ? null : m);
-  if (best.h)
-    toast(
-      inj ? injName(inj, injSide(inj, m)) : label(E ? tenName(u.id) : u.id, u.side),
-      () => drop(best.h, inj, true),
-      ui('mark'),
-    );
+  offer = best.h && {
+    name: () => (inj ? injName(inj, injSide(inj, m)) : label(E ? tenName(u.id) : u.id, u.side)),
+    mark: () => drop(best.h, inj, true),
+  };
+  shownUI();
+  // the button that was pressed may be gone, as in the search; one in the full list keeps its place
+  const at = document.activeElement;
+  if (offer && (!at || at === document.body || at === $('find') || !at.getClientRects().length))
+    $('markit').focus({ preventScroll: true });
   return best.n;
 }
 /** Every structure in the model, grouped, with counts. */

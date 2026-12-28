@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { SIDE } from './texts.js';
 import { LI } from './names.js';
 import { armD, torsoD } from '../geometry/body.js';
@@ -321,7 +321,7 @@ for (const [id, k, g, ...n] of [
   INJ[id] = { k, n, g: !!g, basic: true };
 export const injName = (id, side) => {
   const n = INJ[id].n.map((t, i) => (side ? `${t} (${SIDE[side][i]})` : t));
-  return state.lang === 'all' ? [...new Set([n[1], n[0], n[2]])].join(' / ') : n[LI[state.lang]];
+  return nameLang() === 'all' ? [...new Set([n[1], n[0], n[2]])].join(' / ') : n[LI[nameLang()]];
 };
 /** Below zero in the arm, above zero in the trunk: the arm hangs beside the ribs, but its injuries do not belong there. */
 export const inArm = (p) => armD(...p) - torsoD(...p);

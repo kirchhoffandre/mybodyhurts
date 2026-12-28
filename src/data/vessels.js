@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { DICT } from './terms.js';
 import { CONN } from './connections.js';
 
@@ -80,7 +80,7 @@ for (const [id, la, en, de, a, b, c, d, e, f] of VESS) {
 }
 export const supplies = (id) => {
   const c = SUPPLIES[id];
-  return !c ? '' : state.lang === 'all' ? `${c.en} / ${c.de}` : c[state.lang === 'de' ? 'de' : 'en'];
+  return !c ? '' : nameLang() === 'all' ? `${c.en} / ${c.de}` : c[state.lang === 'de' ? 'de' : 'en'];
 };
 /* Which nerve gives off which others. */
 export const BRANCH = {},

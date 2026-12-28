@@ -51,10 +51,9 @@ const REF = {
   await p.locator('#list summary').nth(6).click();
   await p.locator('#list details').nth(6).locator('.it', { hasText: 'ACL' }).locator('button').first().click();
   await p.waitForTimeout(900);
-  ok(/ACL/.test(await p.textContent('#toast')), 'ACL opened from list');
-  await p.locator('#toast button').first().click();
+  ok(/ACL/.test(await p.textContent('#shownt')), 'ACL opened from list');
+  await p.locator('#markit').click();
   await p.waitForTimeout(500);
-  await p.locator('#toast button').count();
   const pins = () => p.evaluate(() => JSON.parse(localStorage['bodyPainMap.v1'] || '{}').pins || []);
   await p.waitForTimeout(500);
   let q = await pins();

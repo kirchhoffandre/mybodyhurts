@@ -135,7 +135,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 
   await p.fill('#find', 'tennis elbow');
   await p.locator('#found button').first().tap();
   await p.waitForTimeout(1200);
-  await p.locator('#toast button').tap();
+  await p.locator('#markit').tap();
   await p.locator('#injinfo .sugbtn').tap();
   ok(/Tennis elbow/.test(await p.innerText('#sugabout')), 'the topic is filled in');
   await p.fill('#sugtext', 'Please add the source.');

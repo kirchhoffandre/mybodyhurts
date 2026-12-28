@@ -27,7 +27,7 @@ const ok = (c, m, x = '') => {
   await p.keyboard.press('Enter');
   await w(1000);
   ok((await p.inputValue('#o-muscle')) === '100', 'find switches to deep muscles');
-  await p.locator('#toast button').click();
+  await p.locator('#markit').click();
   await p.screenshot({ path: process.cwd() + '/n1.png' });
   await w(200);
   let s = await S();

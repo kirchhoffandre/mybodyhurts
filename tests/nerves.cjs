@@ -78,7 +78,7 @@ const sx = process.argv[2] || 'm';
       if (!s.isNerve(u.id) || u.side === 'r') continue;
       if (s.show(m) < 1) o.push(u.id + ' not seen');
       const k = s.pins.length;
-      document.querySelector('#toast').lastElementChild.onclick();
+      document.querySelector('#markit').onclick();
       const p = s.pins[k];
       if (p?.id !== u.id) {
         o.push(u.id + ' marked as ' + p?.id);

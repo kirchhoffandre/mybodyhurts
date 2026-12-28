@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { bare, isMark } from './kinds.js';
 import { DICT } from './terms.js';
 import { MARK } from './marks.js';
@@ -54,7 +54,7 @@ export const connWord = (id) => ui(CONN[bare(id)] || joins(bare(id)) ? 'conn' : 
 export const connects = (id) => {
   id = bare(id);
   const c = CONN[id];
-  if (c) return state.lang === 'all' ? `${c.en} / ${c.de}` : c[state.lang === 'de' ? 'de' : 'en'];
+  if (c) return nameLang() === 'all' ? `${c.en} / ${c.de}` : c[state.lang === 'de' ? 'de' : 'en'];
   const L = LINKS[id];
   if (!L || L.m || !L.raw[0].length) return '';
   const one = (i) =>
@@ -66,5 +66,5 @@ export const connects = (id) => {
           .join(i === 2 ? ' bis ' : ' to '),
       )
       .join(joins(id) ? ' ↔ ' : ', ');
-  return state.lang === 'all' ? `${one(1)} / ${one(2)}` : one(state.lang === 'de' ? 2 : 1);
+  return nameLang() === 'all' ? `${one(1)} / ${one(2)}` : one(state.lang === 'de' ? 2 : 1);
 };

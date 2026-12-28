@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { ui } from '../data/texts.js';
-import { label, names } from '../data/names.js';
+import { LI, label, names } from '../data/names.js';
 import { V, clamp } from '../geometry/math.js';
 import { grad } from '../geometry/shape.js';
 import { S, armD, body, legD, torsoD } from '../geometry/body.js';
@@ -14,7 +14,8 @@ import { SPRMAX } from './clean.js';
 import { persist } from './store.js';
 import { pick } from '../scene/picking.js';
 import { moving, setMoving } from './place.js';
-import { toast } from '../ui/panel.js';
+import { toast, roomUI } from '../ui/panel.js';
+import { alarm } from '../ui/injuries.js';
 import { refresh } from '../ui/log.js';
 import { closeSheet, sheet } from '../ui/sheet.js';
 
@@ -106,7 +107,9 @@ export function lineOf(p) {
 }
 export const lineText = (p) => {
   const L = lineOf(p);
-  return L ? L.R.map((e) => (state.lang === 'all' ? names(e.id, e.side)[1] : label(e.id, e.side))).join(' → ') : '';
+  return L
+    ? L.R.map((e) => (nameLang() === 'all' ? names(e.id, e.side)[LI[state.lang]] : label(e.id, e.side))).join(' → ')
+    : '';
 };
 const HEART0 = ['rChest', 'rBreast', 'rStern'],
   HEART1 = /^r(Should|Arm|Elb|For|Wrist|Palm|HandB|Fing|Thumb|Neck|Jaw|Epi|Umb|Scap|Vert|Lumb)/,
@@ -193,6 +196,7 @@ export function setTracing(v) {
   tracing = v && !!state.sel;
   if (tracing && moving) setMoving(false);
   $('tracebar').hidden = !tracing;
+  roomUI();
   if (tracing) {
     closeSheet();
     sheet();
@@ -225,7 +229,7 @@ export function spreadUI() {
   $('sprgo').setAttribute('aria-pressed', tracing);
   $('sprx').hidden = !n;
   $('sprw').hidden = !w;
-  $('sprw').textContent = w;
+  alarm('sprw', w);
   $('tracet').textContent = ui(n ? 'sprt2' : 'sprt1');
   $('traceu').hidden = !n;
 }

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { score } from '../data/texts.js';
 import { isCaps, isFasc, isInner, isJoint, isMark, isNerve, isVeil, isVess } from '../data/kinds.js';
 import { DICT } from '../data/terms.js';
@@ -224,7 +224,7 @@ export function setHover(m) {
 function nameLines(el, id, side) {
   const n = names(id, side);
   el.replaceChildren();
-  const L = state.lang === 'all' ? [...new Set(n)] : [n[LI[state.lang]]];
+  const L = nameLang() === 'all' ? [...new Set(n)] : [n[LI[nameLang()]]];
   L.forEach((t, i) => {
     const x = document.createElement(i ? 'span' : 'b');
     x.textContent = t;

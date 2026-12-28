@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { bare, isNerve, isVess } from '../data/kinds.js';
 import { ASK, SIDE, typeName, ui } from '../data/texts.js';
 import { LI, label, names } from '../data/names.js';
@@ -11,13 +11,13 @@ import { op, structs } from '../scene/structs.js';
 import { $, reduced } from '../scene/view.js';
 import { PRESET, absent, applyOpacity, below, setOps, shown, solid } from '../scene/layers.js';
 import { cutOff } from '../scene/cut.js';
-import { cam } from '../scene/camera.js';
+import { cam, goBack, refit } from '../scene/camera.js';
 import { cleanAsk, cleanInj, record } from '../pins/clean.js';
 import { css, persist } from '../pins/store.js';
 import { setTracing, spreadUI, tracing } from '../pins/spread.js';
 import { setHover } from '../scene/picking.js';
 import { moving, setMoving } from '../pins/place.js';
-import { reveal, show } from '../scene/show.js';
+import { dropOffer, reveal, show, shownUI } from '../scene/show.js';
 import { trendUI } from './trend.js';
 import { chip, injUI, warnUI } from './injuries.js';
 import { refresh } from './log.js';
@@ -26,11 +26,11 @@ import { closeSheet } from './sheet.js';
 export let draft = { v: null, types: [], notes: '', inj: null, ask: cleanAsk() },
   wide = {},
   toastT;
-export function toast(t, undo, act = ui('undo')) {
+export function toast(t, undo) {
   const el = $('toast');
   el.firstElementChild.textContent = t;
   el.lastElementChild.hidden = !undo;
-  el.lastElementChild.textContent = act;
+  el.lastElementChild.textContent = ui('undo');
   el.lastElementChild.onclick = () => {
     undo();
     el.hidden = true;
@@ -54,6 +54,24 @@ export function commit() {
   if (face() !== was) state.sel.ed = Date.now();
   persist();
 }
+/** On a phone the form gets most of the screen while it is filled in; drawing and moving need the body. */
+export function roomUI() {
+  const c = document.body.classList,
+    on = !!state.sel && !tracing && !moving;
+  if (c.contains('form') !== on) {
+    c.toggle('form', on);
+    refit(); // at once: the next tap may come before the browser reports the new size
+  }
+  if (!state.sel || tracing) goBack();
+}
+/** After the form is closed by hand: show the list, with the focus on its spot. */
+export function toList(p) {
+  const a = document.querySelector('aside'),
+    li = p && $('log').querySelector(`[data-key="${p.key}"]`);
+  a.scrollTop = 0;
+  (li || a).focus({ preventScroll: true });
+  li?.scrollIntoView({ block: 'nearest' });
+}
 let named = false;
 export function open(p, fresh = false, byName = false) {
   named = byName;
@@ -64,6 +82,7 @@ export function open(p, fresh = false, byName = false) {
     !fresh && p.layer !== 'skin' && structs.find((q) => q.userData.id === bare(p.id) && q.userData.side === p.side);
   if (m && (!shown(m) || solid(m) < 40 || (op.skin > 60 && !state.solo))) reveal(m);
   if (state.sel && state.sel !== p) commit();
+  dropOffer();
   state.sel = p;
   state.isNew = fresh;
   draft = { v: p.v, types: [...p.types], notes: p.notes, inj: p.inj ? { ...p.inj } : null, ask: cleanAsk(p.ask) };
@@ -99,9 +118,13 @@ export function closeEntry() {
       !draft.inj &&
       !askCount(draft.ask) &&
       !p.spread.length;
-  if (!empty) return shut();
+  if (!empty) {
+    shut();
+    return toList(p);
+  }
   if (moving) setMoving(false);
   remove(p, 'dropped');
+  toList();
 }
 export function remove(p, said = 'deleted') {
   if (tracing) setTracing(false);
@@ -240,14 +263,14 @@ export function setTrail(id, side) {
 let trailWas = '';
 export function trailUI() {
   const box = $('trail'),
-    now = [state.trail, state.trailS, state.lang, state.sex].join();
+    now = [state.trail, state.trailS, state.lang, state.nameIn, state.sex].join();
   box.hidden = !state.trail;
   if (now === trailWas) return;
   trailWas = now;
   if (!state.trail) return;
   const t = TRAILS[state.trail],
     de = state.lang === 'de',
-    tx = (o) => (state.lang === 'all' ? `${o.en} / ${o.de}` : o[de ? 'de' : 'en']);
+    tx = (o) => (nameLang() === 'all' ? `${o.en} / ${o.de}` : o[de ? 'de' : 'en']);
   $('trpick').replaceChildren(
     ...Object.keys(TRAILS).map((k) => chip(trailName(k), k === state.trail, () => setTrail(k))),
   );
@@ -280,7 +303,7 @@ export function trailUI() {
   );
 }
 const moveName = (k) =>
-  state.lang === 'all' ? `${MOVES[k].en} / ${MOVES[k].de}` : MOVES[k][state.lang === 'de' ? 'de' : 'en'];
+  nameLang() === 'all' ? `${MOVES[k].en} / ${MOVES[k].de}` : MOVES[k][state.lang === 'de' ? 'de' : 'en'];
 /** For each movement of a muscle, its main one first: who helps and who does the opposite. */
 function moveUI() {
   const id = bare(state.sel.id),
@@ -304,11 +327,12 @@ function moveUI() {
 export function entryUI() {
   const f = $('entry');
   f.hidden = !state.sel;
-  $('hint').hidden = !!state.sel || state.pins.length > 0;
+  shownUI();
+  roomUI();
   if (!state.sel) return;
   $('etitle').textContent = state.isNew ? ui('newp') : `${ui('editp')} ${state.pins.indexOf(state.sel) + 1}`;
   const n = names(state.sel.id, state.sel.side),
-    L = state.lang === 'all' ? [...new Set(n)] : [n[LI[state.lang]]];
+    L = nameLang() === 'all' ? [...new Set(n)] : [n[LI[nameLang()]]];
   $('name').textContent = L[0];
   $('alt').textContent = L.slice(1).join(' / ');
   $('alt').hidden = L.length < 2;

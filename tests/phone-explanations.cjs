@@ -32,7 +32,7 @@ const [w, h] = process.argv.slice(2).map(Number),
     }
     await r.tap();
     await W(1100);
-    const t = p.locator('#toast button');
+    const t = p.locator('#markit');
     if (!(await p.locator('#entry').isVisible()) && (await t.isVisible())) await t.tap();
     await W(250);
     ok(await p.locator('#entry').isVisible(), 'marked ' + n);
@@ -60,7 +60,7 @@ const [w, h] = process.argv.slice(2).map(Number),
   await p.reload();
   await p.waitForFunction(() => document.querySelector('#load').hidden, null, { timeout: 40000 });
   ok((await p.evaluate(() => __s().sex === 'f' && __s().pins.length)) === n, 'female and pins kept after reopening');
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await p.locator('[data-p=pSkin]').tap();
   await W(300);
   await p.screenshot({ path: `${process.cwd()}/m4f_${w}_skin.png` });

@@ -33,8 +33,11 @@ const [w, h] = process.argv.slice(2, 4).map(Number),
   await p.tap(`[data-s=${sx}]`);
   await p.locator('#cams [data-t=back]').tap();
   await W(1300);
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await W(300);
+  await p.locator('#fine summary').tap();
+  await W(300);
+  const s0 = await st(); // unfolding brings the sliders into view
   let r = await box();
   const X = (v) => r.x + 8 + ((r.width - 16) * v) / 3,
     Y = r.y + r.height / 2;
@@ -54,7 +57,7 @@ const [w, h] = process.argv.slice(2, 4).map(Number),
     console.log('   label', await p.textContent('#v-muscle'));
     await shot(name);
   }
-  ok((await st()) === 0, 'dragging sideways does not scroll the panel');
+  ok((await st()) === s0, 'dragging sideways does not scroll the panel');
   await drag(X(3), Y, X(0), Y);
   ok((await peel()) === 0, 'drag back puts all in place', await peel());
   await p.touchscreen.tap(X(1), Y);
@@ -70,7 +73,7 @@ const [w, h] = process.argv.slice(2, 4).map(Number),
     await drag(X(0.4), Y + 4, X(0.4) + 2, Y - 70);
     console.log('   vertical swipe over slider: scroll', Math.round(await st()), 'peel', s, '->', await peel());
     ok((await peel()) === s, 'swiping up over the slider does not change it', await peel());
-    await p.evaluate(() => (document.querySelector('#layers').scrollTop = 0));
+    await p.evaluate((s0) => (document.querySelector('#layers').scrollTop = s0), s0);
   } else console.log('   panel needs no scrolling');
   await drag(X(await peel()), Y, X(1), Y);
   // quick redraw while dragging

@@ -10,7 +10,7 @@ import { objs, persist } from '../pins/store.js';
 import { setTracing, unmount } from '../pins/spread.js';
 import { setHover } from './picking.js';
 import { moving, setMoving } from '../pins/place.js';
-import { browse } from './show.js';
+import { browse, dropOffer } from './show.js';
 import { findUI } from '../ui/find.js';
 import { commit } from '../ui/panel.js';
 import { genUI } from '../ui/health.js';
@@ -64,6 +64,7 @@ export function setSex(v) {
   objs.forEach(unmount);
   objs.clear();
   for (const p of state.pins) if (p.id === 'rChest' || p.id === 'rBreast') [p.id, p.side] = region(...p.p);
+  dropOffer(); // its place was on the other body
   sexUI();
   applyOpacity();
   persist();
@@ -74,8 +75,15 @@ export function setSex(v) {
 }
 export const sexUI = () => {
   for (const b of $('sex').children) b.setAttribute('aria-pressed', b.dataset.s === state.sex);
-  const l = document.createElement('span'); // left out on phones, where the bar is narrow
+  const n = document.createElement('span'),
+    l = document.createElement('span'),
+    c = document.createElement('span'); // the short form on phones, where the bar is narrow
+  n.className = 'sx';
+  n.textContent = ui(state.sex);
+  l.className = 'long';
   l.textContent = `, ${ui('l_' + state.lang)}`;
-  $('who').replaceChildren(ui(state.sex), l);
+  c.className = 'short';
+  c.textContent = state.lang.toUpperCase();
+  $('who').replaceChildren(n, l, c);
   $('who').setAttribute('aria-label', ui(state.sex) + l.textContent);
 };

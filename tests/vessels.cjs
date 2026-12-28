@@ -49,7 +49,7 @@ const sx = process.argv[2] || 'm',
     'all can be shown',
     seen.filter((e) => e[1] < 3).join(' '),
   );
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   await p.locator('[data-p=pVess]').scrollIntoViewIfNeeded();
   await p.tap('[data-p=pVess]');
   const st = await p.evaluate(() => {
@@ -73,7 +73,7 @@ const sx = process.argv[2] || 'm',
     JSON.stringify(st),
   );
   await p.screenshot({ path: `r7_${sx}.png` });
-  await p.locator('#layers summary').tap();
+  await p.locator('#layers > summary').tap();
   // tap on the thigh artery
   await p.evaluate(() => {
     const s = __s();
@@ -101,7 +101,7 @@ const sx = process.argv[2] || 'm',
     p.evaluate((id) => {
       const s = __s();
       s.show(s.structs.find((m) => m.userData.id === id && m.userData.side !== 'r'));
-      document.querySelector('#toast').lastElementChild.onclick();
+      document.querySelector('#markit').onclick();
       const q = s.pins.at(-1);
       document.querySelector('#about').open = true;
       document.querySelector('#links').open = true;

@@ -1,3 +1,4 @@
+import { state } from '../state.ts';
 import { bare, isBursa, isCa, isCaps, isFasc, isMark, isNerve, isTen, isVess } from './kinds.js';
 import { MARK } from './marks.js';
 import { V } from '../geometry/math.js';
@@ -49,7 +50,10 @@ export function common(p) {
       s2 = inArm(e.at);
     if (!own && s1 * s2 < 0 && Math.min(Math.abs(s1), Math.abs(s2)) > 0.012) continue;
     if (d <= (own ? (id === 'itbs' ? 5 : 1.6) : by || p.layer === 'skin' ? 1 : 0.75))
-      near.push([id, d * (own ? 0.5 : by ? 0.75 : 1) * (e.rare ? 1.6 : 1)]);
+      near.push([
+        id,
+        d * (own ? 0.5 : by ? 0.75 : 1) * (e.rare ? 1.6 : 1) + (id === 'breastlump' && state.sex === 'm' ? 2 : 0),
+      ]); // rare in men: last
   }
   near.sort((a, b) => a[1] - b[1]);
   const ids = [...near.map((a) => a[0]), ...BASIC[tissue(p.id, p.layer)]];

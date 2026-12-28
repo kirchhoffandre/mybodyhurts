@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { LI } from './names.js';
 
 /* General conditions: they concern the whole body, so they belong to the person and not to a pin.
@@ -45,5 +45,5 @@ for (const l of GROWS.split('\n')) {
 export const genName = (j) => {
   if (!j.id) return j.own;
   const n = GEN[j.id].n;
-  return state.lang === 'all' ? [...new Set([n[1], n[0], n[2]])].join(' / ') : n[LI[state.lang]];
+  return nameLang() === 'all' ? [...new Set([n[1], n[0], n[2]])].join(' / ') : n[LI[nameLang()]];
 };

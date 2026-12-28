@@ -47,7 +47,7 @@ export function initScene() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   view.prepend(renderer.domElement);
-  renderer.domElement.setAttribute('aria-label', '3D body model');
+  renderer.domElement.dataset.a = 'model';
   renderer.domElement.setAttribute('role', 'img');
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(30, 1, 0.05, 30);

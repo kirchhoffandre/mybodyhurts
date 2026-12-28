@@ -8,7 +8,7 @@ import { sexUI } from '../scene/figure.js';
 import { css } from '../pins/store.js';
 import { lineText } from '../pins/spread.js';
 import { syncPins } from '../pins/markers.js';
-import { browse } from '../scene/show.js';
+import { browse, shownUI } from '../scene/show.js';
 import { findUI } from './find.js';
 import { draft, entryUI, trailUI, typeList } from './panel.js';
 import { dayOf, todayUI } from './trend.js';
@@ -70,13 +70,17 @@ export function refresh() {
   $('bakon').textContent = state.bak ? `${ui('bakat')} ${when(state.bak)}` : ui('bakno');
   if (state.pinGroup) syncPins();
 }
-export function setLang(l) {
+/** Language of the app and which names are shown. */
+export function setLang(l, n = state.nameIn) {
   state.lang = l;
-  document.documentElement.lang = l === 'de' ? 'de' : 'en';
+  state.nameIn = n;
+  document.documentElement.lang = l;
   document.title = ui('title');
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = ui(e.dataset.t);
   for (const e of document.querySelectorAll('[data-a]')) e.setAttribute('aria-label', ui(e.dataset.a));
   for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.l === l);
+  for (const b of $('namesin').children) b.setAttribute('aria-pressed', b.dataset.n === n);
+  shownUI();
   $('hover').hidden = true;
   $('sex').setAttribute('aria-label', ui('body'));
   sexUI();

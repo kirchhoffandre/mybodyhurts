@@ -24,7 +24,8 @@ addEventListener('error',e=>{if(e.target.tagName!=='SCRIPT')return;document.getE
  <div class="acts">
   <details class="menu"><summary id="who"></summary><div class="drop">
    <div class="f" data-t="body">Body shown</div><div class="seg" id="sex" role="group" aria-label="Body shown"><button type="button" data-s="m" data-t="m">Male</button><button type="button" data-s="f" data-t="f">Female</button></div>
-   <div class="f" data-t="names">Language</div><div class="seg" id="lang" role="group" data-a="names"><button type="button" data-l="en" data-t="l_en">English</button><button type="button" data-l="de" data-t="l_de">Deutsch</button><button type="button" data-l="la" data-t="l_la">Latin</button><button type="button" data-l="all" data-t="l_all">All three</button></div>
+   <div class="f" data-t="names">Language</div><div class="seg" id="lang" role="group" data-a="names"><button type="button" data-l="en" data-t="l_en">English</button><button type="button" data-l="de" data-t="l_de">Deutsch</button></div>
+   <div class="f" data-t="namesin">Names of body parts and conditions</div><div class="seg" id="namesin" role="group" data-a="namesin"><button type="button" data-n="own" data-t="n_own">Same language</button><button type="button" data-n="la" data-t="l_la">Latin</button><button type="button" data-n="all" data-t="l_all">All three</button></div>
    <button type="button" id="rst" data-t="rstm">Reset or delete …</button></div></details>
   <details class="menu"><summary class="main" data-t="fordoc">For your doctor</summary><div class="drop">
    <button type="button" id="pdf" class="main" data-t="bpdf">One page as PDF</button><button type="button" id="png" data-t="bimg">Picture</button><button type="button" id="txt" data-t="btxt">Text report</button></div></details>
@@ -32,33 +33,37 @@ addEventListener('error',e=>{if(e.target.tagName!=='SCRIPT')return;document.getE
 </header>
 <main id="view">
  <details id="layers"><summary data-t="layers">Layers</summary><div id="lbody">
+  <div id="presets"></div>
+  <p class="tip" id="vstip" data-t="vstip" hidden></p>
+  <div class="f" data-t="cuth">Cut the body open</div><div class="pre" id="cutax" role="group"></div><div id="cutrow" hidden><input type="range" id="cutpos" data-a="cutm"><div class="pre"><button type="button" id="cutflip" data-t="cutx">Other half</button></div><p class="tip" data-t="cutt"></p></div>
+  <details id="fine"><summary data-t="fine">Adjust each layer</summary><div class="fbody">
   <div class="op" id="peelbox"><label for="o-muscle" data-t="muscle">Muscles</label><output id="v-muscle"></output><input type="range" id="o-muscle" min="0" max="300" step="5"><div class="ends"><span data-t="outer">Outside</span><span data-t="inner">Inside</span></div></div>
   <div class="op"><label for="o-skin" data-t="skin">Skin</label><output id="v-skin"></output><input type="range" id="o-skin" min="0" max="100"></div>
   <div class="op"><label for="o-bone" data-t="bone">Skeleton</label><output id="v-bone"></output><input type="range" id="o-bone" min="0" max="100"></div>
   <div class="op"><label for="o-lig" data-t="lig">Ligaments</label><output id="v-lig"></output><input type="range" id="o-lig" min="0" max="100"></div>
-  <div class="pre" id="presets"></div>
-  <p class="tip" id="vstip" data-t="vstip" hidden></p>
-  <div class="f" data-t="cuth">Cut the body open</div><div class="pre" id="cutax" role="group"></div><div id="cutrow" hidden><input type="range" id="cutpos" data-a="cutm"><div class="pre"><button type="button" id="cutflip" data-t="cutx">Other half</button></div><p class="tip" data-t="cutt"></p></div>
+  </div></details>
   <p class="tip" data-t="through">Clicks pass through faint layers and half-peeled muscles to what lies beneath.</p>
  </div></details>
- <div id="dock"><div id="deep"><input type="range" id="depth" min="0" max="400" step="5" value="0" data-a="depth"><div id="stops"></div></div><div id="cams" role="group" aria-label="Camera"></div></div>
+ <div id="dock"><div id="deep"><input type="range" id="depth" min="0" max="400" step="5" value="0" data-a="depth"><div id="stops"></div></div><div id="cams" role="group" data-a="camh"></div></div>
+ <div id="zoom" role="group" data-a="zoomh"><button type="button" id="zup" data-a="zup" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12.5l6-6 6 6"/></svg></button><button type="button" id="zdown" data-a="zdown" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5l6 6 6-6"/></svg></button><button type="button" id="zin" data-a="zin"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v13M3.5 10h13"/></svg></button><button type="button" id="zout" data-a="zout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13"/></svg></button></div>
  <div id="hover" hidden></div>
  <div id="tracebar" role="group" hidden><span id="tracet"></span><button type="button" id="traceu" data-t="sprback">Undo last</button><button type="button" class="main" id="traced" data-t="sprdone">Done</button></div>
  <button id="solo" hidden data-t="unsolo">Show the whole body again</button>
  <div id="load" role="status"><span id="loadt">Building the model…</span><i><b id="loadb"></b></i></div>
 </main>
-<aside>
+<aside tabindex="-1">
+ <section id="shown" hidden><p id="shownt" role="status"></p><button type="button" class="main" id="markit" data-t="mark">Mark it</button><button type="button" id="shownx" data-a="close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></section>
  <form id="entry" hidden>
   <div class="top"><h2 id="etitle"></h2><button type="button" id="close" data-t="close">Close</button></div>
   <p id="name"></p><p class="alt" id="alt"></p>
-  <p class="tip warn" id="chest" hidden></p>
+  <p class="alarm" id="chest" role="alert" hidden></p>
   <label class="f" for="int" data-t="intensity">Pain intensity</label>
   <div class="int"><span id="val"></span><div style="flex:1"><input type="range" id="int" min="1" max="10" step="1"><div class="ends"><span data-t="mild">Mild</span><span data-t="worst">Worst imaginable</span></div></div></div>
   <p class="tip" id="unset" data-t="unset">Tap the bar to set it.</p><p class="tip" id="keep" data-t="keep"></p><div id="trend" hidden></div><details id="hvals" hidden><summary data-t="hvals">All values</summary><div id="hlist" style="display:block;border:0;padding:0"></div></details>
   <div class="f" id="tl" data-t="type">Type of pain</div>
   <div id="types" role="group" aria-labelledby="tl"></div>
   <div class="f" data-t="spr">Does the pain spread?</div><p id="sprl" class="alt" hidden></p>
-  <div class="chips"><button type="button" id="sprgo"></button><button type="button" id="sprx" data-t="sprx" hidden>Remove the line</button></div><p class="tip warn" id="sprw" hidden></p>
+  <div class="chips"><button type="button" id="sprgo"></button><button type="button" id="sprx" data-t="sprx" hidden>Remove the line</button></div><p class="alarm" id="sprw" role="alert" hidden></p>
   <details id="ask"><summary id="askh"></summary>
    <label class="f" for="since" data-t="psince">Since when does it hurt?</label><input type="text" id="since" maxlength="80" autocomplete="off">
    <div id="askq"></div></details>
@@ -84,7 +89,7 @@ addEventListener('error',e=>{if(e.target.tagName!=='SCRIPT')return;document.getE
  <section id="trail" hidden><h2 data-t="trh">Muscle chain (a model)</h2><div class="chips" id="trpick" role="group"></div><div class="f" data-t="trside">Side</div><div class="chips" id="trsides" role="group"></div><p class="tip warn" data-t="trwarn"></p><p class="tip" id="trev"></p><ol id="trlist"></ol></section>
  <section id="hint"><h2 data-t="hint1">Where does it hurt?</h2><p class="empty" data-t="hint2">Pick the exact spot on the body. Drag to turn it.</p></section>
  <section id="todays" hidden><details id="today"><summary data-t="today">How is it today?</summary><p class="tip" id="todaytip"></p><div id="days"></div><div class="row"><button type="button" class="main" id="daysave" data-t="daysave">Save for today</button></div></details></section>
- <section id="spots"><div class="top"><h2 id="logt"></h2><button id="clear" class="danger" data-t="clear">Clear all pins</button></div>
+ <section id="spots"><div class="top"><h2 id="logt"></h2><button id="clear" class="danger" data-t="clear">Clear all spots</button></div>
   <ol id="log"></ol></section>
  <section id="finder"><label class="f" for="find" data-t="find" style="margin-top:0">Find a body part or an injury</label><input type="search" id="find" autocomplete="off"><div id="found"></div><button type="button" id="all" data-t="all" aria-expanded="false">Browse the full list</button><div id="list" hidden></div></section>
  <section><details id="general"><summary id="genh"></summary><p class="tip" data-t="gentip">These affect the whole body, so they are not tied to a spot. Choose only what you already know about. They appear at the top of the report.</p>
@@ -98,7 +103,7 @@ addEventListener('error',e=>{if(e.target.tagName!=='SCRIPT')return;document.getE
  <section id="instsec" hidden><h2 data-t="inst">Put it on your home screen</h2><p class="tip" data-t="insttip"></p><p class="tip" id="instios" data-t="instios" hidden></p><div class="row"><button type="button" class="main" id="instgo" data-t="instgo" hidden>Install</button></div></section>
  <section style="border:0" id="data"><details><summary data-t="data">Your data</summary><p class="tip" data-t="datatip"></p><p class="tip" id="bakon"></p><div class="row"><button type="button" id="bsave" data-t="bsave">Save my data</button><button type="button" id="bload" data-t="bload">Load my data</button></div><div class="row"><button type="button" id="wipe" class="danger" data-t="wipe">Delete everything</button></div><input type="file" id="bfile" accept=".json,application/json" hidden></details></section>
 </aside>
-<dialog id="dclear" aria-labelledby="dc1"><h2 id="dc1" data-t="clearq">Clear all pins?</h2><p data-t="clearw">This removes every marked spot and its notes from this browser. General conditions, medicines, allergies and operations stay.</p><div class="row"><button id="clearno" data-t="cancel">Keep pins</button><button id="clearyes" class="danger" data-t="clear">Clear all pins</button></div></dialog>
+<dialog id="dclear" aria-labelledby="dc1"><h2 id="dc1" data-t="clearq">Clear all spots?</h2><p data-t="clearw">This removes every marked spot and its notes from this browser. General conditions, medicines, allergies and operations stay.</p><div class="row"><button id="clearno" data-t="cancel">Keep spots</button><button id="clearyes" class="danger" data-t="clear">Clear all spots</button></div></dialog>
 <dialog id="drst" aria-labelledby="dr1"><h2 id="dr1" data-t="rsth">What should be reset?</h2><div class="opts"><button type="button" class="main" id="rstview" data-t="rstview">Only the view</button><p class="tip" data-t="rstviewt"></p><button type="button" class="danger" id="rstall" data-t="rstall">Delete everything …</button><p class="tip" data-t="rstallt"></p><button type="button" id="rstno" data-t="lno">Cancel</button></div></dialog>
 <dialog id="dwipe" aria-labelledby="dw1"><h2 id="dw1" data-t="wipeq">Delete everything and start again?</h2><p data-t="wipew"></p><div class="row"><button id="wipeno" data-t="lno">Cancel</button><button id="wipeyes" class="danger" data-t="wipe">Delete everything</button></div></dialog>
 <dialog id="dload" aria-labelledby="dl1"><h2 id="dl1" data-t="loadq">Load this file?</h2><p id="loadw"></p><p class="tip" data-t="loadtip"></p><div class="row" style="flex-direction:column"><button class="main" id="ladd" data-t="ladd">Add to what is here</button><button id="lrep" class="danger" data-t="lrep">Replace what is here</button><button id="lno" data-t="lno">Cancel</button></div></dialog>
