@@ -13,7 +13,7 @@ hyU|Raise the hyoid bone (swallowing)|Zungenbein heben (Schlucken)|hyD|digastric
 hyD|Lower the hyoid bone|Zungenbein senken|hyU|sternohyoid sternothyroid omohyoid thyrohyoid
 nkF|Bend the head and neck forward|Kopf und Hals nach vorne beugen|nkE|scm longusColli longusCap rectCapAnt scalAnt
 nkE|Bend the head and neck back|Kopf und Hals nach hinten strecken|nkF|splenius spleniusCerv semispCap semispCerv trapezius longissimus rectCapPMaj rectCapPMin oblCapSup
-nkL|Tilt the neck to its own side|Hals zur eigenen Seite neigen|=|scm scalAnt scalMed scalPost splenius spleniusCerv levatorScap rectCapLat oblCapSup
+nkL|Tilt the neck to its own side|Hals zur eigenen Seite neigen|=|scm trapezius scalAnt scalMed scalPost splenius spleniusCerv levatorScap rectCapLat oblCapSup
 nkR|Turn the head to its own side|Kopf zur eigenen Seite drehen|nkO|splenius spleniusCerv oblCapInf rectCapPMaj
 nkO|Turn the head to the other side|Kopf zur Gegenseite drehen|nkR|scm trapezius
 trF|Bend the trunk forward|Rumpf nach vorne beugen|trE|rectusAbd obliquusExt obliquusInt psoas psoasMin
