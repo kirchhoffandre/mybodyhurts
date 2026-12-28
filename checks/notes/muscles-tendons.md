@@ -9,6 +9,8 @@
 
 - `orbOculi`: start, end, nerve and movement agree with [Kenhub](https://www.kenhub.com/en/library/anatomy/orbicularis-oculi) and [OpenStax 11.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back). Still open: no source for the German name could be opened.
 - `erector`: start, end, nerve and movements agree with [Kenhub](https://www.kenhub.com/en/library/anatomy/erector-spinae-muscles). Still open: no source for the German name could be opened.
+- `iliopsoas`: start, end, nerve and movements correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-iliopsoas)
+- `rectusFem` `vastusLat` `vastusMed`: start, end, nerve and movements correct. Still open: no source for the German names found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-quadriceps-femoris-muscle)
 - NCBI (StatPearls) blocks automatic readers and the Terminologia Anatomica site did not answer, so Latin names were compared with Kenhub.
 
 ## Checked
@@ -33,3 +35,21 @@ Place and course were compared as measurements of the model against its bones, n
 - `infraspinatus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/infraspinatus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-infraspinatus)
 - `teresMajor`: added to the bone point "Groove for the long biceps tendon", where it ends on the inner lip. Kenhub gives the nerve segments as C5 to C7, the app C5 to C6; the app already says that books differ. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/teres-major-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-teres-major)
 - `rhomboid`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/rhomboid-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-rhomboidei)
+- `gluteMax`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/gluteus-maximus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-gluteus-maximus)
+- `gluteMed`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/gluteus-medius-and-minimus-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-gluteus-medius-musculus-gluteus-minimus)
+- `tfl`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tensor-fasciae-latae-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-tensor-fasciae-latae)
+- `biceps`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/biceps-brachii-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-biceps-brachii)
+- `brachialis`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/brachialis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-brachialis)
+- `coraco`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/coracobrachialis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-coracobrachialis)
+- `triceps`: changed: added to "Pull the arm to the body", which its long head does. Everything else correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/triceps-brachii-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-triceps-brachii)
+- `brachiorad`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/brachioradialis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-brachioradialis)
+- `pronator`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/pronator-teres-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-pronator-teres)
+- `fcr`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/flexor-carpi-radialis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-flexor-carpi-radialis)
+- `palmaris`: correct. Kenhub gives the nerve segments as C7 to C8, the app C7 to T1; books differ. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/palmaris-longus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-palmaris-longus)
+- `fcu`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/flexor-carpi-ulnaris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-flexor-carpi-ulnaris)
+- `ecr`: correct. Kenhub gives the nerve segments as C5 to C8, the app C6 to C7; books differ. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-carpi-radialis-longus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-carpi-radialis-longus)
+- `extDig`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-digitorum-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-digitorum)
+- `ecu`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-carpi-ulnaris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-carpi-ulnaris)
+- `interossei`: changed: added to "Straighten the fingers", which it does at the middle and end joints. Everything else correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/dorsal-interossei-muscles-of-the-hand), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/mm-interossei-dorsales-manus)
+- `sartorius`: changed: added to "Move the leg out to the side". Everything else correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-sartorius-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/der-musculus-sartorius)
+- `gracilis`: changed: added to "Bend the hip". Everything else correct. Kenhub's German name is "Schlankmuskel", which means the same as the app's "Schlanker Muskel". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/gracilis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-gracilis)

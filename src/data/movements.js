@@ -30,7 +30,7 @@ sbB|Pull the shoulder blade back|Schulterblatt nach hinten ziehen|sbF|trapezius 
 shF|Lift the arm forward|Arm nach vorne heben|shE|deltoid pecMajor coraco biceps
 shE|Pull the arm back|Arm nach hinten ziehen|shF|latissimus teresMajor deltoid triceps
 shA|Lift the arm sideways|Arm seitlich heben|shD|deltoid supraspinatus
-shD|Pull the arm to the body|Arm an den Körper ziehen|shA|pecMajor latissimus teresMajor coraco
+shD|Pull the arm to the body|Arm an den Körper ziehen|shA|pecMajor latissimus teresMajor coraco triceps
 shI|Turn the arm inwards|Arm nach innen drehen|shX|subscapularis pecMajor latissimus teresMajor
 shX|Turn the arm outwards|Arm nach außen drehen|shI|infraspinatus teresMinor
 elF|Bend the elbow|Ellenbogen beugen|elE|biceps brachialis brachiorad pronator
@@ -42,7 +42,7 @@ wrE|Bend the wrist back|Handgelenk strecken|wrF|ecr ecrb ecu extDig
 wrR|Tilt the hand to the thumb side|Hand zur Daumenseite neigen|wrU|fcr ecr ecrb
 wrU|Tilt the hand to the little finger side|Hand zur Kleinfingerseite neigen|wrR|fcu ecu
 fiF|Bend the fingers|Finger beugen|fiE|fds fdp
-fiE|Straighten the fingers|Finger strecken|fiF|extDig extIndicis edm lumbricalsH
+fiE|Straighten the fingers|Finger strecken|fiF|extDig extIndicis edm lumbricalsH interossei
 fiB|Bend the base joints of the fingers|Fingergrundgelenke beugen|fiE|lumbricalsH interossei interossPalm fdmbH
 fiA|Spread the fingers|Finger spreizen|fiD|interossei adminH
 fiD|Close the fingers together|Finger zusammenführen|fiA|interossPalm
@@ -51,9 +51,9 @@ thE|Straighten the thumb|Daumen strecken|thF|epl epb apl
 thA|Move the thumb away from the hand|Daumen abspreizen|thD|apl apb
 thD|Pull the thumb to the hand|Daumen heranziehen|thA|addPoll
 thO|Bring thumb and little finger together|Daumen und Kleinfinger zusammenführen||oppPoll oppDm
-hpF|Bend the hip|Hüfte beugen|hpE|iliopsoas psoas iliacus rectusFem sartorius tfl pectineus addLong addBrev
+hpF|Bend the hip|Hüfte beugen|hpE|iliopsoas psoas iliacus rectusFem sartorius tfl pectineus addLong addBrev gracilis
 hpE|Straighten the hip|Hüfte strecken|hpF|gluteMax bicepsFem semitend semimemb addMag
-hpA|Move the leg out to the side|Bein abspreizen|hpD|gluteMed gluteMin tfl
+hpA|Move the leg out to the side|Bein abspreizen|hpD|gluteMed gluteMin tfl sartorius
 hpD|Pull the leg in|Bein heranziehen|hpA|addLong addBrev addMag gracilis pectineus
 hpI|Turn the thigh inwards|Oberschenkel nach innen drehen|hpX|gluteMed gluteMin tfl
 hpX|Turn the thigh outwards|Oberschenkel nach außen drehen|hpI|gluteMax piriformis obtInt obtExt gemSup gemInf quadFem sartorius
