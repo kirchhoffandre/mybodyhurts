@@ -2,8 +2,6 @@
 
 ## For the owner to decide
 
-- Warning signs after a blow to the head (`head`, shown for `concussion`, `skullfx`, `nosefx`, `cheekfx`): the app names not waking up. [gesundheitsinformation.de](https://www.gesundheitsinformation.de/gehirnerschuetterung.html) says to call 112 after passing out even briefly; the [NHS](https://www.nhs.uk/conditions/head-injury-and-concussion/) names only not waking up. The NHS also names a black eye without a blow to the eye, bruising behind the ears, a dent or something inside the wound, and an accident at high speed. Should these be added?
-
 ## Could not be checked yet
 
 - `scapfx`: cause, treatment and the other signs are correct. No source was found that breathing in makes the pain worse. Sources: [StatPearls NBK537312](https://www.ncbi.nlm.nih.gov/books/NBK537312/) (search text), [orthoinfo.aaos.org](https://orthoinfo.aaos.org/en/diseases--conditions/scapula-shoulder-blade-fractures/) (search text)
@@ -138,6 +136,7 @@ All codes of the 252 injuries and conditions and of the 34 general conditions we
 
 "Search text" means that only the text shown in search results could be read, not the whole page.
 
+- Warning signs after a blow to the head (`head`): added, as decided by the owner: passing out even briefly ([gesundheitsinformation.de](https://www.gesundheitsinformation.de/gehirnerschuetterung.html)), and a black eye without a blow to the eye, bruising behind the ear, a dent or something in the wound, and an accident at high speed ([NHS](https://www.nhs.uk/conditions/head-injury-and-concussion/)).
 - `concussion`: correct. Sources: [NHS: head injury and concussion](https://www.nhs.uk/conditions/head-injury-and-concussion/), [gesundheitsinformation.de: gehirnerschuetterung](https://www.gesundheitsinformation.de/gehirnerschuetterung.html), [gesundheitsinformation.de: behandlung einer gehirnerschuetterung](https://www.gesundheitsinformation.de/behandlung-einer-gehirnerschuetterung.html)
 - `skullfx`: correct. Sources: [NHS: head injury and concussion](https://www.nhs.uk/conditions/head-injury-and-concussion/), [StatPearls NBK470175](https://www.ncbi.nlm.nih.gov/books/NBK470175/) (search text)
 - `nosefx`: correct. Sources: [NHS: broken nose](https://www.nhs.uk/conditions/broken-nose/), [Wikipedia: Nasal fracture](https://en.wikipedia.org/wiki/Nasal_fracture)
