@@ -4,7 +4,7 @@ import { ui, score } from '../data/texts.js';
 import { label } from '../data/names.js';
 import { clamp } from '../geometry/math.js';
 import { rad } from '../geometry/muscles.js';
-import { camera, controls, renderer } from '../scene/view.js';
+import { camera, controls, renderer, FONT } from '../scene/view.js';
 import { below } from '../scene/layers.js';
 import { fit } from '../scene/build.js';
 import { render } from '../scene/cut.js';
@@ -58,7 +58,7 @@ export function compose() {
     c = document.createElement('canvas'),
     g = c.getContext('2d'),
     P = 36,
-    fnt = (z, w = 400) => (g.font = `${w} ${z}px "Avenir Next","Segoe UI",system-ui,sans-serif`);
+    fnt = (z, w = 400) => (g.font = `${w} ${z}px ${FONT}`);
   const shots = [
     ['vNow', Math.round(H0 * aNow), now, tgt],
     ...['front', 'back'].map((k) => {

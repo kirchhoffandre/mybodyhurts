@@ -198,11 +198,13 @@ export function initScene() {
     stage.push(s);
   }
 }
+/** The typeface of the page, for everything that is drawn: numbers, picture and PDF. */
+export const FONT = '"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif';
 export function textSprite(t, color, size = 84) {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d');
-  g.font = `700 ${size}px system-ui,sans-serif`;
+  g.font = `700 ${size}px ${FONT}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillStyle = color;

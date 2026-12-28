@@ -25,6 +25,7 @@ export interface State {
   gen: object[];
   bak: number;
   haloTex: Texture | undefined;
+  rimTex: Texture | undefined;
   lastTrail: string;
   tod: Record<string, number>;
   reading: string;
@@ -86,6 +87,7 @@ export const state: State = {
 
   // pins/markers.js
   haloTex: undefined,
+  rimTex: undefined,
 
   // ui/panel.js
   lastTrail: 'back',

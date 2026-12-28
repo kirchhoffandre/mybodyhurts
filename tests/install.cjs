@@ -14,6 +14,7 @@ const TYPES = {
   css: 'text/css',
   svg: 'image/svg+xml',
   png: 'image/png',
+  woff2: 'font/woff2',
   webmanifest: 'application/manifest+json',
 };
 
@@ -92,6 +93,10 @@ const TYPES = {
   await ready();
   ok(asked === before, 'opens without internet');
   ok((await p.locator('#log li').count()) === 1, 'the spot is still there without internet');
+  ok(
+    await p.evaluate(() => [...document.fonts].some((f) => /Atkinson/.test(f.family) && f.status === 'loaded')),
+    'its typeface as well',
+  );
   await c.setOffline(false);
 
   // a new version on the server

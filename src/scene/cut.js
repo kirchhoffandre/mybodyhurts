@@ -367,7 +367,7 @@ function cutPaint(rough) {
       let q = 0;
       for (const ch of id) q = (q * 31 + ch.charCodeAt(0)) % 997;
       const f = 0.88 + (q % 7) * 0.035;
-      return [176 * f, (66 + (q % 5) * 6) * f, (56 + (q % 3) * 7) * f].map(Math.round);
+      return [160 * f, (72 + (q % 5) * 6) * f, (65 + (q % 3) * 7) * f].map(Math.round);
     },
     rgb = (a) => `rgb(${a})`,
     num = (m) => ids.push(m) - 1;

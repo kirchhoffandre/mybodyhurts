@@ -1,3 +1,10 @@
+/* Atkinson Hyperlegible Next, made for people with low vision. Licence: src/fonts/LICENSE.txt */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --drape: #16403f;
@@ -7,6 +14,7 @@
   --line: #d3dcdb;
   --paper: #fff;
   --wash: #eef3f2;
+  --field: #6f8584;
   --act: #0f5e5b;
   --red: #b3261e;
 }
@@ -21,12 +29,9 @@ body {
 body {
   margin: 0;
   font:
-    15px/1.45 'Avenir Next',
-    'Segoe UI Variable Text',
+    16px/1.45 'Atkinson Hyperlegible Next',
     'Segoe UI',
     system-ui,
-    -apple-system,
-    'Helvetica Neue',
     sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -70,8 +75,16 @@ button.main {
 button.main:hover {
   background: #0a4745;
 }
-button.danger {
+/* red is kept for pain, emergencies and the last question before something is deleted */
+dialog button.danger {
   color: var(--red);
+}
+input[type='text'],
+input[type='search'] {
+  border: 1px solid var(--field);
+  border-radius: 7px;
+  padding: 8px 11px;
+  background: #fff;
 }
 button[disabled] {
   opacity: 0.45;
@@ -188,9 +201,9 @@ h2 {
   padding-block: 30px 26px;
 }
 #hint h2 {
-  font-size: 44px;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: 50px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 #hint .empty {
@@ -351,7 +364,7 @@ input[type='range'] {
 }
 #find {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -459,7 +472,7 @@ input[type='range'] {
 }
 #injury input {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -492,7 +505,7 @@ input[type='range'] {
 #history input {
   flex: 1;
   min-width: 0;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -610,7 +623,7 @@ input[type='range'] {
   height: 30px;
   touch-action: none;
   /* what lies at each depth: skin, muscle, deep muscle, bone */
-  background: linear-gradient(90deg, #e6b999 9%, #c9564c 25%, #a03a34 52%, #7d2b28 76%, #f1e8d4 96%) center/100% 10px
+  background: linear-gradient(90deg, #e6b999 9%, #b0645b 25%, #8d4a44 52%, #6d3834 76%, #f1e8d4 96%) center/100% 10px
     no-repeat;
 }
 #depth::-webkit-slider-thumb {
@@ -779,11 +792,19 @@ aside > form {
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
 }
+#etitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--soft);
+}
 #name {
-  margin: 2px 0 0;
-  font-size: 19px;
-  font-weight: 650;
-  line-height: 1.25;
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .alt {
   color: var(--soft);
@@ -874,7 +895,7 @@ input.blank::-moz-range-thumb {
 }
 textarea {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 9px 11px;
   font-size: 16px;
@@ -963,7 +984,7 @@ textarea {
 }
 #since {
   width: 100%;
-  border: 1px solid #9fb0af;
+  border: 1px solid var(--field);
   border-radius: 7px;
   padding: 8px 11px;
   font-size: 16px;
@@ -1146,7 +1167,7 @@ dialog textarea {
     padding-block: 18px;
   }
   #hint h2 {
-    font-size: 32px;
+    font-size: 36px;
   }
   #hint .empty {
     margin-top: 9px;
