@@ -9,12 +9,7 @@
 
 ## Could not be checked yet
 
-- `lgExtRet`: looks right in pictures. The pages describe its place on the back of the wrist, but not the bones it is fixed to on the little finger side. Sources, Kenhub: [carpal tendinous sheaths](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
-- `lgRetMed`: looks right in pictures. The page describes it as an extension of the thigh muscle beside the kneecap; its lower end at the shin bone is not described. Sources, Kenhub: [the knee joint](https://www.kenhub.com/en/library/anatomy/the-knee-joint)
-- `lgRetLat`: looks right in pictures. Open for the same reason as the inner one. Sources, Kenhub: [the knee joint](https://www.kenhub.com/en/library/anatomy/the-knee-joint)
-- `lgLisfranc`: looks right in pictures. The page names the interosseous ligaments between cuneiform and metatarsal bones, but not this one by itself. Sources, Kenhub: [tarsometatarsal joint](https://www.kenhub.com/en/library/anatomy/tarsometatarsal-joint)
-- `lgRetFlexF`: looks right in pictures. The page only says that it covers the tarsal tunnel, not where it is fixed. Sources, Kenhub: [flexor hallucis longus muscle](https://www.kenhub.com/en/library/anatomy/flexor-hallucis-longus-muscle)
-- `lgRetFib`: looks right in pictures. The page confirms the end at the fibula, not the one at the heel bone. Sources, Kenhub: [peroneus longus muscle](https://www.kenhub.com/en/library/anatomy/peroneus-longus-muscle)
+Nothing. Two bone points stay unticked because they are questions above: `lmPubTub` and `lmChin`.
 
 ## Checked
 
@@ -122,6 +117,12 @@ Ligaments: all were compared with the bones in pictures from the front or back a
 - `lgTMT`: correct. Sources, Kenhub: [tarsometatarsal joint](https://www.kenhub.com/en/library/anatomy/tarsometatarsal-joint)
 - `lgRetExtF`: correct. Sources, Kenhub: [extensor hallucis longus muscle](https://www.kenhub.com/en/library/anatomy/extensor-hallucis-longus-muscle), [tendon sheaths in the foot](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
 - `lgPopObl`: correct. Sources, Kenhub: [the knee joint](https://www.kenhub.com/en/library/anatomy/the-knee-joint)
+- `lgExtRet`: correct. Studies differ on whether it is also fixed to the ulna; the app does not say so. Sources, only the text shown in search results: [attachments of the extensor retinaculum](https://pubmed.ncbi.nlm.nih.gov/4013652/), [extensor retinaculum study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13193738/)
+- `lgRetMed`: correct. Only one source names the lower end at the shin bone. Sources, only the text shown in search results: [Anterior Thigh Muscles](https://www.ncbi.nlm.nih.gov/books/NBK538425/), [Quadriceps](https://www.ncbi.nlm.nih.gov/books/NBK513334/), [Vastus Lateralis](https://www.ncbi.nlm.nih.gov/books/NBK532309/)
+- `lgRetLat`: correct. Only one source names the lower end at the shin bone. Sources, only the text shown in search results: [Anterior Thigh Muscles](https://www.ncbi.nlm.nih.gov/books/NBK538425/), [Quadriceps](https://www.ncbi.nlm.nih.gov/books/NBK513334/), [Vastus Lateralis](https://www.ncbi.nlm.nih.gov/books/NBK532309/)
+- `lgLisfranc`: correct. Sources, only the text shown in search results: [Lisfranc Dislocation](https://www.ncbi.nlm.nih.gov/books/NBK448147/), [Lisfranc ligament study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7364469/)
+- `lgRetFlexF`: correct. Sources, only the text shown in search results: [tarsal tunnel roof study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13461760/), [ankle retinacula review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11359401/)
+- `lgRetFib`: correct. Sources, only the text shown in search results: [Peroneus Brevis Muscle](https://www.ncbi.nlm.nih.gov/books/NBK535427/), [ankle retinacula review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11359401/)
 
 ### Joint capsules, cartilage and discs
 
