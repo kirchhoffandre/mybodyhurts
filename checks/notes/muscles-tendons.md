@@ -8,15 +8,19 @@
 
 ## Could not be checked yet
 
-- `orbOculi`: start, end, nerve and movement agree with [Kenhub](https://www.kenhub.com/en/library/anatomy/orbicularis-oculi) and [OpenStax 11.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back). Still open: no source for the German name could be opened.
 - `erector`: start, end, nerve and movements agree with [Kenhub](https://www.kenhub.com/en/library/anatomy/erector-spinae-muscles). Still open: no source for the German name could be opened.
 - `iliopsoas`: start, end, nerve and movements correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-iliopsoas)
 - `rectusFem` `vastusLat` `vastusMed`: start, end, nerve and movements correct. Still open: no source for the German names found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-quadriceps-femoris-muscle)
-- `piriformis`: start, end and nerve correct; added to "Move the leg out to the side". Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/piriformis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-piriformis)
 - `popliteus`: start, end, nerve and place correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/popliteus-muscle)
 - `semimemb`: start, end, nerve and movements correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/semimembranosus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-semimembranosus)
-- `multifidus`: start, end, nerve and movements correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/multifidus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-multifidus)
 - `sternohyoid`: start, end, nerve and movement correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/sternohyoid-muscle)
+- `auricAnt`: start, end and nerve correct. Still open: no source for the German name found. Kenhub only names the upper one ("Oberer Ohrmuskel"). Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-facial-muscles)
+- `auricPost`: start, end and nerve correct. Still open: no source for the German name found. Kenhub only names the upper one ("Oberer Ohrmuskel"). Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-facial-muscles)
+- `anconeus`: start, end, nerve and movement correct. Still open: Kenhub's German names are "Knorrenmuskel" and "Ellenbogenmuskel", not the app's "Ellenbogenhöckermuskel". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/anconeus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-anconeus)
+- `platysma`: start, end and nerve correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-platysma), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/das-platysma)
+- `latPterygoid`: start, end, nerve and movement correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/lateral-pterygoid-muscle)
+- `medPterygoid`: start, end, nerve and movement correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/medial-pterygoid-muscle)
+- `depSepti`: still open: no page about it found in the sources that can be opened. Sources: 
 - NCBI (StatPearls) blocks automatic readers and the Terminologia Anatomica site did not answer, so Latin names were compared with Kenhub.
 
 ## Checked
@@ -101,3 +105,21 @@ Place and course were compared as measurements of the model against its bones, n
 - `lumbricalsF`: correct. Sources: [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-lumbricales-pedis)
 - `interossDorsF`: changed: added to "Bend the toes", which it does at the base joints. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/dorsal-interossei-muscles-of-the-foot), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-interossei-dorsales-pedis)
 - `interossPlant`: changed: added to "Bend the toes", which it does at the base joints. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/plantar-interossei-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-interossei-plantares)
+- `orbOculi`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/orbicularis-oculi), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-mimische-muskulatur)
+- `piriformis`: changed: added to "Move the leg out to the side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/piriformis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-piriformis)
+- `multifidus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/multifidus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-multifidus)
+- `procerus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/procerus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-procerus)
+- `nasalis`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/nasalis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-nasalis)
+- `levLabiiNasi`: correct. Sources: [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-levator-labii-superioris-alaeque-nasi)
+- `levLabii`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/levator-labii-superioris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-levator-labii-superioris)
+- `zygoMinor`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/zygomaticus-minor-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-zygomaticus-minor)
+- `risorius`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/risorius-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-risorius)
+- `depAngOris`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/depressor-anguli-oris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-depressor-anguli-oris)
+- `depLabii`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/depressor-labii-inferioris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-depressor-labii-inferioris)
+- `mentalis`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/mentalis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-mentalis)
+- `auricSup`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-facial-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-auricularis-superior)
+- `temporopar`: correct. Sources: [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-temporoparietalis)
+- `corrugator`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/corrugator-supercilii-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-corrugator-supercilii)
+- `depSupercilii`: correct. Sources: [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-depressor-supercilii)
+- `levAngOris`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/levator-anguli-oris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-levator-anguli-oris)
+- `buccinator`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/buccinator-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-buccinator)
