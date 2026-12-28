@@ -371,7 +371,7 @@ How to work through this list: [README.md](README.md). What was found: [notes/ne
 - [x] Inflamed epididymis (at the testicle) · Nebenhodenentzündung (`epididym`)
 - [x] Blood clot in a deep leg vein (DVT) · Tiefe Beinvenenthrombose (`dvt`)
 - [x] Blood clot in a deep arm vein · Tiefe Armvenenthrombose (`armdvt`)
-- [ ] Inflamed surface vein (phlebitis) · Oberflächliche Venenentzündung (`phlebitis`)
+- [x] Inflamed surface vein (phlebitis) · Oberflächliche Venenentzündung (`phlebitis`)
 - [x] Varicose veins · Krampfadern (`varices`)
 - [x] Narrowed leg arteries (PAD) · Durchblutungsstörung der Beine (PAVK, Schaufensterkrankheit) (`pad`)
 - [x] Suddenly blocked leg or arm artery · Plötzlicher Arterienverschluss an Bein oder Arm (`artocc`)

@@ -2,11 +2,7 @@
 
 ## For the owner to decide
 
-- `phlebitis` (inflamed surface vein): the app advises cooling, like [aponet.de](https://www.aponet.de/artikel/oberflaechliche-venenentzuendung-19031) (search text), while the [NHS](https://www.nhs.uk/conditions/phlebitis/) advises a warm, moist cloth. Should the app say "cool or warm, whichever feels better"?
-
 ## Could not be checked yet
-
-- `phlebitis`: signs, ICD-10 code and the other help are correct. The owner decided to change "see a doctor in the next days" to "today", as the NHS advises. Only the question about cooling or warmth is open, see above. Sources: [NHS: phlebitis](https://www.nhs.uk/conditions/phlebitis/)
 
 ## Checked
 
@@ -393,3 +389,4 @@ All codes of the 252 injuries and conditions and of the 34 general conditions we
 - `cervdiss`: correct. Sources: [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8366117/) (search text), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC9447449/) (search text), [my.clevelandclinic.org](https://my.clevelandclinic.org/health/diseases/16857-cervical-carotid-or-vertebral-artery-dissection) (search text)
 - `gcart`: correct. Sources: [NHS: temporal arteritis](https://www.nhs.uk/conditions/temporal-arteritis/), [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8027007/) (search text), [patient.info](https://patient.info/health/giant-cell-arteritis-leaflet) (search text)
 - `prostatitis`: correct. No source was found for the cushion and for avoiding constipation; both are general comfort advice. Sources: [NHS: prostatitis](https://www.nhs.uk/conditions/prostatitis/), [prostatecanceruk.org](https://prostatecanceruk.org/prostate-information/further-help/prostatitis/prostatitis-treatments/) (search text), [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/40788632/) (search text), [msdmanuals.com](https://www.msdmanuals.com/professional/genitourinary-disorders/benign-prostate-disease/prostatitis) (search text)
+- `phlebitis`: correct after two changes decided by the owner: see a doctor "today" instead of "in the next days", and "cool or warm it, whichever feels better" instead of only cooling. The NHS advises warmth, aponet.de cooling. Sources: [NHS: phlebitis](https://www.nhs.uk/conditions/phlebitis/), [aponet.de](https://www.aponet.de/artikel/oberflaechliche-venenentzuendung-19031) (search text), [msdmanuals.com](https://www.msdmanuals.com/de/heim/herz-und-gef%C3%A4%C3%9Fkrankheiten/erkrankungen-der-venen/oberfl%C3%A4chliche-venenthrombose) (search text)
