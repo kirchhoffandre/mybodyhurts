@@ -9,9 +9,9 @@ A 3D model of the body that you can turn, mark where it hurts, and summarise for
 - Picture, text report and one-page PDF for the doctor
 - Names in English, German and Latin
 
-## Install it
+## Use it
 
-The app has no public address yet. Once it runs on a web server, it can be kept like an app:
+Open **https://mybodyhurts.vercel.app**. To keep it like an app:
 
 - **iPhone or iPad:** in Safari, tap the share button, then "Add to Home Screen".
 - **Android:** in Chrome, tap "Install" in the side panel or in the browser menu.
