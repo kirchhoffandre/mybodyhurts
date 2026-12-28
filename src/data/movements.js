@@ -31,8 +31,8 @@ shF|Lift the arm forward|Arm nach vorne heben|shE|deltoid pecMajor coraco biceps
 shE|Pull the arm back|Arm nach hinten ziehen|shF|latissimus teresMajor deltoid triceps
 shA|Lift the arm sideways|Arm seitlich heben|shD|deltoid supraspinatus
 shD|Pull the arm to the body|Arm an den Körper ziehen|shA|pecMajor latissimus teresMajor coraco triceps teresMinor
-shI|Turn the arm inwards|Arm nach innen drehen|shX|subscapularis pecMajor latissimus teresMajor
-shX|Turn the arm outwards|Arm nach außen drehen|shI|infraspinatus teresMinor
+shI|Turn the arm inwards|Arm nach innen drehen|shX|subscapularis pecMajor latissimus teresMajor deltoid
+shX|Turn the arm outwards|Arm nach außen drehen|shI|infraspinatus teresMinor deltoid
 elF|Bend the elbow|Ellenbogen beugen|elE|biceps brachialis brachiorad pronator
 elE|Straighten the elbow|Ellenbogen strecken|elF|triceps anconeus
 foP|Turn the palm down|Handfläche nach unten drehen|foS|pronator pronQuad
@@ -43,7 +43,7 @@ wrR|Tilt the hand to the thumb side|Hand zur Daumenseite neigen|wrU|fcr ecr ecrb
 wrU|Tilt the hand to the little finger side|Hand zur Kleinfingerseite neigen|wrR|fcu ecu edm
 fiF|Bend the fingers|Finger beugen|fiE|fds fdp
 fiE|Straighten the fingers|Finger strecken|fiF|extDig extIndicis edm lumbricalsH interossei interossPalm
-fiB|Bend the base joints of the fingers|Fingergrundgelenke beugen|fiE|lumbricalsH interossei interossPalm fdmbH adminH
+fiB|Bend the base joints of the fingers|Fingergrundgelenke beugen|fiE|lumbricalsH interossei interossPalm fdmbH adminH fds fdp
 fiA|Spread the fingers|Finger spreizen|fiD|interossei adminH edm
 fiD|Close the fingers together|Finger zusammenführen|fiA|interossPalm
 thF|Bend the thumb|Daumen beugen|thE|fpl fpb addPoll

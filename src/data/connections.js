@@ -684,7 +684,7 @@ shTibPost:tibPost
 shFDL:fdl
 shFHL:fhl
 shFib:fibularis fibBrev
-shDigF:fdl fdbP
+shDigF:fdl fhl fdbP
 caHum:humerus jcShould
 caGlen:scapula lbGlen jcShould
 caElbH:humerus jcElb

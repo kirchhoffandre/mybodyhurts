@@ -45,6 +45,12 @@
 - `vastInt`: start, end and nerve correct. Still open: no source for the German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-quadriceps-femoris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/der-musculus-quadriceps)
 - `bicepsFemS`: start, end, nerve and movement correct. Still open: no source for the short head's full German name found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/biceps-femoris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-biceps-femoris)
 - `plantaris`: start, end, nerve and movements correct. Still open: Kenhub's German name is "Fußsohlenmuskel", not the app's "Sohlenspanner". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/plantaris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-plantaris)
+- `plantar`: start, end and position correct. Still open: Kenhub's German name is "Plantaraponeurose"; no source for "Plantarfaszie" found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/fascias-of-the-leg-and-foot), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/mittlere-loge-der-fusssohle)
+- `tsHood`: start, end and position correct. Still open: Kenhub's German name is "Dorsalaponeurose", not the app's "Streckaponeurose". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-digitorum-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-abductor-digiti-minimi)
+- `tsPoA1` `tsPoOb` `tsPoA2`: look right against the thumb bones in pictures. Still open: Kenhub describes the pulleys of the fingers but not those of the thumb. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fingergelenke)
+- `shBiceps`: looks right in pictures. Still open: the page about this muscle does not describe the sheath, and no source for its Latin name was found. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/biceps-brachii-muscle)
+- `shDigF`: changed: the sheaths sat about 4 mm below the tendons and now hold them; the long big toe flexor was missing from their tendons. Still open: no source that describes the sheaths in the toes themselves. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-flexor-hallucis-longus)
+- Muscle chains `back` `bfun` `ffun` `spir` `side` `fron`: the review the app cites (Wilke and others, 2016) could not be opened from here. A search result showed the same numbers of links and studies for all six, but that is not the source itself, and which parts belong to each chain was not checked.
 - NCBI (StatPearls) blocks automatic readers and the Terminologia Anatomica site did not answer, so Latin names were compared with Kenhub.
 
 ## Checked
@@ -85,7 +91,7 @@ Place and course were compared as measurements of the model against its bones, n
 - `fcu`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/flexor-carpi-ulnaris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-flexor-carpi-ulnaris)
 - `ecr`: correct. Kenhub gives the nerve segments as C5 to C8, the app C6 to C7; books differ. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-carpi-radialis-longus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-carpi-radialis-longus)
 - `extDig`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-digitorum-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-digitorum)
-- `ecu`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-carpi-ulnaris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-carpi-ulnaris)
+- `ecu`: changed: in the model it ended over the radius and then jumped to the ulna; it now runs down the ulna to the 5th hand bone. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-carpi-ulnaris-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-extensor-carpi-ulnaris)
 - `interossei`: changed: added to "Straighten the fingers", which it does at the middle and end joints. Everything else correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/dorsal-interossei-muscles-of-the-hand), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/mm-interossei-dorsales-manus)
 - `sartorius`: changed: added to "Move the leg out to the side". Everything else correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-sartorius-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/der-musculus-sartorius)
 - `gracilis`: changed: added to "Bend the hip". Everything else correct. Kenhub's German name is "Schlankmuskel", which means the same as the app's "Schlanker Muskel". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/gracilis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-gracilis)
@@ -239,3 +245,111 @@ Place and course were compared as measurements of the model against its bones, n
 - `addHall`: changed: added to "Bend the toes". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/adductor-hallucis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-adductor-hallucis)
 - `fdmbP`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/flexor-digiti-minimi-brevis-of-the-foot), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-flexor-digiti-minimi-brevis-pedis)
 - `ehb`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/extensor-hallucis-brevis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-hallucis-brevis)
+- `infrahyoid`: names correct (they are only used in lists). Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/infrahyoid-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-infrahyale-muskulatur)
+- `scaleni`: names correct (they are only used in lists). Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/scalene-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-scaleni)
+- `thenar`: names correct (they are only used in lists). Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-thenar-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-thenarmuskulatur)
+- `hypothenar`: names correct (they are only used in lists). Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-hypothenar-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-hypothenarmuskulatur)
+- `adductors`: names correct (they are only used in lists). Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-hip-adductors), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/adduktoren-des-hueftgelenks)
+- `itb`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/iliotibial-band), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/tractus-iliotibialis)
+- `patLig`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/patellar-tendon), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/das-kniegelenk)
+- `achilles`: correct. Kenhub also counts the thin plantaris muscle. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/achilles-tendon), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/achillessehne)
+- `tsA1`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fingergelenke)
+- `tsA2`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fingergelenke)
+- `tsA3`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fingergelenke)
+- `tsA4`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fingergelenke)
+- `tsA5`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fingergelenke)
+- `tsCru`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fingergelenke)
+- `tsGalea`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/occipitofrontalis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-occipitofrontalis)
+- `tsAlba`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/linea-alba), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-pyramidalis)
+- `tsLumb`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/thoracolumbar-fascia), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/fascia-thoracolumbalis)
+- `tsPalm`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/palmar-aponeurosis), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-palmaris-longus)
+- `tsBiceps`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/bicipital-aponeurosis), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-biceps-brachii)
+- `apRect`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/rectus-sheath), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-seitlichen-bauchmuskeln)
+- `apRectP`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/rectus-sheath), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-seitlichen-bauchmuskeln)
+- `apObE`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-lateral-abdominal-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-seitlichen-bauchmuskeln)
+- `apObI`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/the-lateral-abdominal-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-seitlichen-bauchmuskeln)
+- `apTrA`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/rectus-sheath), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-seitlichen-bauchmuskeln)
+- `shWristA`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shWristB`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shWristC`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shWristD`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shWristE`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shFlexH`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shDigH`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shWristF`: changed: it follows its muscle (`ecu`), which now runs along the ulna instead of ending on the radius. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shFPL`: changed: the sheath now covers the whole tendon without a gap at the thumb. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/carpal-tendinous-sheaths)
+- `shTibAnt`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
+- `shEHL`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
+- `shEDL`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
+- `shTibPost`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
+- `shFDL`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
+- `shFHL`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
+- `shFib`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/tendon-sheaths-in-the-foot)
+- **Movements:** every muscle in a row was compared with its own sources, listed at that muscle above. Where a page about the joint or region could be read as well, it is named here.
+- `jawC`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `jawO`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `lidO`: correct. Sources: the lines of its muscles
+- `lidC`: correct. Sources: the lines of its muscles
+- `evU`: correct. Sources: the lines of its muscles
+- `evD`: correct. Sources: the lines of its muscles
+- `evM`: correct. Sources: the lines of its muscles
+- `evL`: correct. Sources: the lines of its muscles
+- `hyU`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `hyD`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `nkF`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `nkE`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `nkL`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `nkR`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `nkO`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `trF`: correct. Sources: [OpenStax, trunk](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax), and the lines of its muscles
+- `trE`: correct. Sources: [OpenStax, head, neck and back](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back), and the lines of its muscles
+- `trL`: correct. Sources: [OpenStax, trunk](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax), and the lines of its muscles
+- `trR`: correct. Sources: [OpenStax, trunk](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax), and the lines of its muscles
+- `trO`: correct. Sources: [OpenStax, trunk](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax), and the lines of its muscles
+- `brI`: correct. Sources: [OpenStax, breathing](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing), and the lines of its muscles
+- `brO`: correct. Sources: [OpenStax, breathing](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing), and the lines of its muscles
+- `sbU`: correct. Sources: [Kenhub, shoulder blade](https://www.kenhub.com/en/library/anatomy/scapulothoracic-joint), and the lines of its muscles
+- `sbD`: correct. The page also names the lowest part of the serratus anterior; not added because it mainly pulls forward. Sources: [Kenhub, shoulder blade](https://www.kenhub.com/en/library/anatomy/scapulothoracic-joint), and the lines of its muscles
+- `sbF`: correct. Sources: [Kenhub, shoulder blade](https://www.kenhub.com/en/library/anatomy/scapulothoracic-joint), and the lines of its muscles
+- `sbB`: correct. Sources: [Kenhub, shoulder blade](https://www.kenhub.com/en/library/anatomy/scapulothoracic-joint), and the lines of its muscles
+- `shF`: correct. Sources: [Kenhub, shoulder joint](https://www.kenhub.com/en/library/anatomy/the-shoulder-joint), and the lines of its muscles
+- `shE`: correct. Sources: [Kenhub, shoulder joint](https://www.kenhub.com/en/library/anatomy/the-shoulder-joint), and the lines of its muscles
+- `shA`: correct. Sources: [Kenhub, shoulder joint](https://www.kenhub.com/en/library/anatomy/the-shoulder-joint), and the lines of its muscles
+- `shD`: correct. Sources: [Kenhub, shoulder joint](https://www.kenhub.com/en/library/anatomy/the-shoulder-joint), and the lines of its muscles
+- `shI`: changed: deltoid (front part) added. Sources: [Kenhub, shoulder joint](https://www.kenhub.com/en/library/anatomy/the-shoulder-joint), and the lines of its muscles
+- `shX`: changed: deltoid (back part) added. Sources: [Kenhub, shoulder joint](https://www.kenhub.com/en/library/anatomy/the-shoulder-joint), and the lines of its muscles
+- `elF`: correct. Sources: [Kenhub, elbow joint](https://www.kenhub.com/en/library/anatomy/elbow-joint), and the lines of its muscles
+- `elE`: correct. Sources: [Kenhub, elbow joint](https://www.kenhub.com/en/library/anatomy/elbow-joint), and the lines of its muscles
+- `foP`: correct. Sources: the lines of its muscles
+- `foS`: correct. Sources: the lines of its muscles
+- `wrF`: correct. Sources: the lines of its muscles
+- `wrE`: correct. Sources: the lines of its muscles
+- `wrR`: correct. Sources: the lines of its muscles
+- `wrU`: correct. Sources: the lines of its muscles
+- `fiF`: correct. Sources: the lines of its muscles
+- `fiE`: correct. Sources: the lines of its muscles
+- `fiB`: changed: the two long finger flexors added. Sources: [Kenhub, finger base joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints), and the lines of its muscles
+- `fiA`: correct. Sources: [Kenhub, finger base joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints), and the lines of its muscles
+- `fiD`: correct. Sources: [Kenhub, finger base joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints), and the lines of its muscles
+- `thF`: correct. Sources: [Kenhub, finger base joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints), and the lines of its muscles
+- `thE`: correct. Sources: [Kenhub, finger base joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints), and the lines of its muscles
+- `thA`: correct. Sources: [Kenhub, finger base joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints), and the lines of its muscles
+- `thD`: correct. Sources: [Kenhub, finger base joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints), and the lines of its muscles
+- `thO`: correct. Sources: the lines of its muscles
+- `hpF`: correct. Sources: [Kenhub, hip joint](https://www.kenhub.com/en/library/anatomy/hip-joint), and the lines of its muscles
+- `hpE`: correct. Sources: [Kenhub, hip joint](https://www.kenhub.com/en/library/anatomy/hip-joint), and the lines of its muscles
+- `hpA`: correct. Sources: [Kenhub, hip joint](https://www.kenhub.com/en/library/anatomy/hip-joint), and the lines of its muscles
+- `hpD`: correct. The page also names the lowest part of the gluteus maximus as a helper; not added. Sources: [Kenhub, hip joint](https://www.kenhub.com/en/library/anatomy/hip-joint), and the lines of its muscles
+- `hpI`: correct. The page also says that most adductors help; not added. Sources: [Kenhub, hip joint](https://www.kenhub.com/en/library/anatomy/hip-joint), and the lines of its muscles
+- `hpX`: correct. Sources: [Kenhub, hip joint](https://www.kenhub.com/en/library/anatomy/hip-joint), and the lines of its muscles
+- `knF`: correct. Sources: [Kenhub, knee joint](https://www.kenhub.com/en/library/anatomy/the-knee-joint), and the lines of its muscles
+- `knE`: correct. Sources: [Kenhub, knee joint](https://www.kenhub.com/en/library/anatomy/the-knee-joint), and the lines of its muscles
+- `anF`: correct. Sources: the lines of its muscles
+- `anP`: correct. Sources: the lines of its muscles
+- `ftI`: correct. The page counts the long big toe extensor both here and for the opposite movement, so it is in neither. Sources: [Kenhub, lower ankle joint](https://www.kenhub.com/en/library/anatomy/subtalar-joint), and the lines of its muscles
+- `ftE`: correct. Sources: [Kenhub, lower ankle joint](https://www.kenhub.com/en/library/anatomy/subtalar-joint), and the lines of its muscles
+- `toF`: correct. Sources: the lines of its muscles
+- `toE`: correct. Sources: the lines of its muscles
+- `toA`: correct. Sources: the lines of its muscles
+- `toD`: correct. Sources: the lines of its muscles
+- `pfC`: correct. Sources: the lines of its muscles
