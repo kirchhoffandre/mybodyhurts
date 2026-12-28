@@ -13,12 +13,12 @@ hyU|Raise the hyoid bone (swallowing)|Zungenbein heben (Schlucken)|hyD|digastric
 hyD|Lower the hyoid bone|Zungenbein senken|hyU|sternohyoid sternothyroid omohyoid thyrohyoid
 nkF|Bend the head and neck forward|Kopf und Hals nach vorne beugen|nkE|scm longusColli longusCap rectCapAnt scalAnt
 nkE|Bend the head and neck back|Kopf und Hals nach hinten strecken|nkF|splenius spleniusCerv semispCap semispCerv trapezius longissimus rectCapPMaj rectCapPMin oblCapSup
-nkL|Tilt the neck to its own side|Hals zur eigenen Seite neigen|=|scm trapezius scalAnt scalMed scalPost splenius spleniusCerv levatorScap rectCapLat oblCapSup
-nkR|Turn the head to its own side|Kopf zur eigenen Seite drehen|nkO|splenius spleniusCerv oblCapInf rectCapPMaj
-nkO|Turn the head to the other side|Kopf zur Gegenseite drehen|nkR|scm trapezius
+nkL|Tilt the neck to its own side|Hals zur eigenen Seite neigen|=|scm trapezius scalAnt scalMed scalPost splenius spleniusCerv levatorScap rectCapLat oblCapSup longusColli semispCap semispCerv rectCapPMin
+nkR|Turn the head to its own side|Kopf zur eigenen Seite drehen|nkO|splenius spleniusCerv oblCapInf rectCapPMaj longusCap
+nkO|Turn the head to the other side|Kopf zur Gegenseite drehen|nkR|scm trapezius longusColli scalAnt semispCap semispCerv
 trF|Bend the trunk forward|Rumpf nach vorne beugen|trE|rectusAbd obliquusExt obliquusInt psoas psoasMin
 trE|Straighten the back|Rücken strecken|trF|erector iliocostalis longissimus spinalis semispThor multifidus interspinales quadLumb rotatores
-trL|Tilt the trunk to its own side|Rumpf zur eigenen Seite neigen|=|quadLumb obliquusExt obliquusInt iliocostalis longissimus erector intertrans
+trL|Tilt the trunk to its own side|Rumpf zur eigenen Seite neigen|=|quadLumb obliquusExt obliquusInt iliocostalis longissimus erector intertrans spinalis multifidus semispThor
 trR|Turn the trunk to its own side|Rumpf zur eigenen Seite drehen|trO|obliquusInt transvAbd
 trO|Turn the trunk to the other side|Rumpf zur Gegenseite drehen|trR|obliquusExt multifidus rotatores semispThor
 brI|Breathe in|Einatmen|brO|diaphragma intercostExt levCostarum scalAnt scalMed scalPost scm pecMinor

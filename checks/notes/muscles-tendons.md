@@ -5,6 +5,7 @@
 - `occipitalis`: the app says it is also fixed to the temporal bone. [Kenhub](https://www.kenhub.com/en/library/anatomy/occipitofrontalis-muscle) names only the occipital bone; [Wikipedia](https://en.wikipedia.org/wiki/Occipitofrontalis_muscle) also names the mastoid process of the temporal bone. Left as it is.
 - `orbOris`: the app lets it start at the upper and lower jaw and nearby face muscles. [Kenhub](https://www.kenhub.com/en/library/anatomy/orbicularis-oris-muscle) lets it start at the knot of muscles at the corner of the mouth (modiolus), mostly from the buccinator; [Wikipedia](https://en.wikipedia.org/wiki/Orbicularis_oris_muscle) names both jaws. Left as it is.
 - `addMag`: the model shows a narrow band and a thin tendon to the inner knee. [Kenhub](https://www.kenhub.com/en/library/anatomy/adductor-magnus) describes a broad muscle fixed along almost the whole back of the thigh bone. Left as a simplification; should it be redrawn? The same goes for `addLong`, whose belly stays away from the thigh bone, and `splenius`, which is drawn in two pieces with a step between them.
+- `serrPostSup` `serrPostInf`: should they be listed under "Breathe in" and "Breathe out with force"? [Kenhub](https://www.kenhub.com/en/library/anatomy/serratus-posterior-muscles) says they probably help with breathing, but also that this is still debated. Not added.
 
 ## Could not be checked yet
 
@@ -28,6 +29,14 @@
 - `stylohyoid`: start, end and nerve correct. Still open: no source for the German name found. Movement correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/stylohyoid-muscle)
 - `sternothyroid`: start, end and nerve correct. Still open: no source for the German name found. Movement correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/sternothyroid-muscle)
 - `thyrohyoid`: start, end and nerve correct. Still open: no source for the German name found. Movement correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/thyrohyoid-muscle)
+- `longusColli`: start, end and nerve correct. Still open: no source for the German name found. Changed: added to "Tilt the neck to its own side" and "Turn the head to the other side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/longus-colli-muscle)
+- `longusCap`: start, end and nerve correct. Still open: no source for the German name found. Changed: added to "Turn the head to its own side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/longus-capitis-muscle)
+- `rectCapAnt`: start, end and nerve correct. Still open: no source for the German name found. Movement correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/rectus-capitis-anterior-muscle)
+- `rectCapLat`: start, end and nerve correct. Still open: no source for the German name found. Movement correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/rectus-capitis-lateralis-muscle)
+- `scalAnt`: start, end and nerve correct. Still open: no source for the German name found. Changed: added to "Turn the head to the other side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/scalene-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-scaleni)
+- `scalPost`: start, end and nerve correct. Still open: no source for the German name found. Movements correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/scalene-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-scaleni)
+- `serrPostSup`: start, end and nerve correct. Still open: no source for the German name found. Its movement is a question above. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/serratus-posterior-muscles)
+- `serrPostInf`: start, end and nerve correct. Still open: no source for the German name found. Its movement is a question above. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/serratus-posterior-muscles)
 - NCBI (StatPearls) blocks automatic readers and the Terminologia Anatomica site did not answer, so Latin names were compared with Kenhub.
 
 ## Checked
@@ -114,7 +123,7 @@ Place and course were compared as measurements of the model against its bones, n
 - `interossPlant`: changed: added to "Bend the toes", which it does at the base joints. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/plantar-interossei-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-interossei-plantares)
 - `orbOculi`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/orbicularis-oculi), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/die-mimische-muskulatur)
 - `piriformis`: changed: added to "Move the leg out to the side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/piriformis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-piriformis)
-- `multifidus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/multifidus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-multifidus)
+- `multifidus`: changed: added to "Tilt the trunk to its own side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/multifidus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-multifidus)
 - `procerus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/procerus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-procerus)
 - `nasalis`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/nasalis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-nasalis)
 - `levLabiiNasi`: correct. Sources: [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-levator-labii-superioris-alaeque-nasi)
@@ -159,3 +168,19 @@ Place and course were compared as measurements of the model against its bones, n
 - `mylohyoid`: correct. In the model its back edge ends 8 mm above the hyoid bone; left as a simplification. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/mylohyoid-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/nervus-mylohyoideus)
 - `geniohyoid`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/geniohyoid-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/kehlkopfmuskulatur)
 - `omohyoid`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/omohyoid-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-omohyoideus)
+- `rectCapPMaj`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/suboccipital-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-rectus-capitis-posterior-major)
+- `rectCapPMin`: changed: added to "Tilt the neck to its own side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/suboccipital-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-rectus-capitis-posterior-minor)
+- `oblCapSup`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/suboccipital-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-obliquus-capitis-superior)
+- `oblCapInf`: correct. The German page also names bending the head back; it is not fixed to the skull, so this was left out. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/suboccipital-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-obliquus-capitis-inferior)
+- `spleniusCerv`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/splenius-cervicis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-splenius)
+- `semispCap`: changed: added to "Tilt the neck to its own side" and "Turn the head to the other side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/semispinalis-capitis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-semispinalis)
+- `semispCerv`: changed: added to "Tilt the neck to its own side" and "Turn the head to the other side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/semispinalis-cervicis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-semispinalis)
+- `semispThor`: changed: added to "Tilt the trunk to its own side". Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/semispinalis-thoracis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-semispinalis)
+- `rhomboidMin`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/rhomboid-muscles), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculi-rhomboidei)
+- `iliocostalis`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/iliocostalis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-iliocostalis)
+- `longissimus`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/longissimus-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-longissimus)
+- `spinalis`: changed: added to "Tilt the trunk to its own side". Kenhub also describes a part in the neck; the app names only the chest part, as a simplification. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/spinalis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-spinalis)
+- `subclavius`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/subclavius-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-subclavius)
+- `transThor`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/transversus-thoracis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-transversus-thoracis)
+- `pyramidalis`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/pyramidalis-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-pyramidalis)
+- `cremaster`: correct. Sources: [Kenhub](https://www.kenhub.com/en/library/anatomy/cremaster-muscle), [Kenhub, German](https://www.kenhub.com/de/library/anatomie/musculus-cremaster)
