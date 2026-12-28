@@ -31,7 +31,7 @@ FosInf|Fossa infraspinata|Hollow below the ridge of the shoulder blade|Untergrä
 FosSub|Fossa subscapularis|Front hollow of the shoulder blade|Unterschulterblattgrube|scapula|16|104 1385 -70|subscapularis||
 TubMaj|Tuberculum majus humeri|Outer bump of the upper arm bone (greater tubercle)|Großer Höcker des Oberarmkopfs|humerus|9|197 1428 -18||supraspinatus infraspinatus teresMinor|lgTransHum lgCoracohum
 TubMin|Tuberculum minus humeri|Front bump of the upper arm bone (lesser tubercle)|Kleiner Höcker des Oberarmkopfs|humerus|7|174 1416 10||subscapularis|lgTransHum lgCoracohum
-Sulc|Sulcus intertubercularis|Groove for the long biceps tendon|Rinne der langen Bizepssehne|humerus|7|189 1408 6||pecMajor latissimus|shBiceps lgTransHum
+Sulc|Sulcus intertubercularis|Groove for the long biceps tendon|Rinne der langen Bizepssehne|humerus|7|189 1408 6||pecMajor latissimus teresMajor|shBiceps lgTransHum
 DeltT|Tuberositas deltoidea|Deltoid bump on the outer upper arm|Deltamuskel-Rauigkeit am Oberarm|humerus|12|243 1275 -14||deltoid|
 EpiLat|Epicondylus lateralis humeri|Outer elbow bump (lateral epicondyle)|Äußerer Ellenbogenhöcker (Epicondylus lateralis)|humerus|9|307 1138 -26|ecrb extDig edm ecu supinator anconeus||lgRCLelb
 EpiMed|Epicondylus medialis humeri|Inner elbow bump (medial epicondyle)|Innerer Ellenbogenhöcker (Epicondylus medialis)|humerus|9|243 1137 -26|pronator fcr palmaris fcu fds||lgUCLelb

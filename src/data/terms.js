@@ -18,7 +18,7 @@ export const DICT = {
   serratus: ['Musculus serratus anterior', 'Serratus anterior', 'Vorderer Sägemuskel'],
   rectusAbd: ['Musculus rectus abdominis', 'Rectus abdominis', 'Gerader Bauchmuskel'],
   obliquusExt: ['Musculus obliquus externus abdominis', 'External oblique', 'Äußerer schräger Bauchmuskel'],
-  latissimus: ['Musculus latissimus dorsi', 'Latissimus dorsi', 'Großer Rückenmuskel'],
+  latissimus: ['Musculus latissimus dorsi', 'Latissimus dorsi', 'Breiter Rückenmuskel'],
   infraspinatus: ['Musculus infraspinatus', 'Infraspinatus (rotator cuff)', 'Untergrätenmuskel (Rotatorenmanschette)'],
   teresMajor: ['Musculus teres major', 'Teres major', 'Großer Rundmuskel'],
   rhomboid: ['Musculus rhomboideus major', 'Rhomboid major', 'Großer Rautenmuskel'],
