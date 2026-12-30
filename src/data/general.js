@@ -34,7 +34,7 @@ fatigue|o|Syndroma fatigationis|Chronic fatigue syndrome (ME/CFS)|Chronisches Fa
 preg|o|Graviditas|Pregnancy|Schwangerschaft|Z33|f
 lact|o|Lactatio|Breastfeeding|Stillzeit|Z39.1|f
 gendo|o|Endometriosis|Endometriosis|Endometriose|N80.9|f
-pcos|o|Syndroma ovariorum polycysticorum|Polycystic ovary syndrome (PCOS)|Polyzystisches Ovarialsyndrom (PCOS)|E28.2|f
+pcos|o|Syndroma ovariorum polycysticorum|Polyendocrine metabolic ovarian syndrome (PMOS, formerly PCOS)|Polyendokrines metabolisches Ovarialsyndrom (PMOS, früher PCOS)|E28.2|f
 meno|o|Climacterium|Menopause or perimenopause|Wechseljahre|N95.1|f
 bph|o|Hyperplasia prostatae|Enlarged prostate|Vergrößerte Prostata|N40|m`;
 export const GEN = {};

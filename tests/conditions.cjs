@@ -83,9 +83,25 @@ const ok = (c, m, x = '') => {
       top(160, 1420, 5, 'lgGlenohum', 'lig'),
       top(340, 870, 10, 'capitatum', 'bone'),
     ];
+    // pain felt away from its cause
+    o.felt = [
+      ['dvt', 100, 700, 40, 'rThF'],
+      ['dvt', 100, 700, -90, 'rThB'],
+      ['sciatica', 100, 700, -90, 'rThB'],
+      ['sciatica', 90, 350, -80, 'rCalf'],
+      ['carpaltunnel', 370, 745, 33, 'rFing'],
+      ['sciatica', -100, 700, -90, 'bicepsFem', 'muscle'],
+    ]
+      .filter(
+        ([want, x, y, z, id, layer = 'skin']) =>
+          !common({ p: [x, y, z].map((v) => v / 1000), id, layer, under: [] }).c.includes(want),
+      )
+      .map(String);
+    o.stray = common({ p: [0.1, 0.7, 0], id: 'femur', layer: 'bone', under: [] }).c.filter((x) => x === 'sciatica');
     return o;
   });
-  for (const k of ['badId', 'names', 'out', 'far', 'dup', 'none']) ok(!r[k].length, k, r[k].join(', '));
+  for (const k of ['felt', 'stray', 'badId', 'names', 'out', 'far', 'dup', 'none'])
+    ok(!r[k].length, k, r[k].join(', '));
   console.log('injuries, conditions', r.n, 'max offered', r.max, '\nonly basics:', r.plain.join(' '));
   console.log(r.top.join('\n'));
   const S = () => p.evaluate(() => JSON.parse(localStorage['bodyPainMap.v1'] || '{}').pins || []),

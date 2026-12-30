@@ -104,7 +104,7 @@ const ok = (c, m, x = '') => {
     'belly entries',
     A.join(),
   );
-  ok(/pregnant/.test(await p.textContent('#chest')), 'belly warning');
+  ok(/pregnant.*appendix/.test(await p.textContent('#chest')), 'belly warning');
   ok(!A.some((t) => /testic|prostate/.test(t)), 'no male entries');
   ok(
     await p.evaluate(() => {
@@ -146,6 +146,17 @@ const ok = (c, m, x = '') => {
   );
   ok(/testicle/.test(await p.textContent('#chest')), 'male low note');
   await p.click('#save');
+  for (const [q, want, not, t] of [
+    [[0.04, 1.06, 0.1], /emergency.*appendix/, /kidney|testicle|heart/, 'navel note'],
+    [[0.1, 1.08, 0.07], /emergency.*appendix.*kidney stone/, /testicle|heart/, 'flank note'],
+    [[0.03, 0.96, 0.1], /emergency.*appendix.*testicle/, /pregnant|kidney/, 'male lower belly note'],
+  ]) {
+    await click(q);
+    const n = await p.textContent('#chest');
+    ok(want.test(n) && !not.test(n), t, (await p.textContent('#name')) + ': ' + n);
+    await p.click('#del');
+    await w(300);
+  }
   await p.fill('#find', 'endometriosis');
   ok(!(await p.locator('#found button').count()), 'search hides other sex');
   await p.fill('#find', '');

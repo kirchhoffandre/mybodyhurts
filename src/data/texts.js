@@ -345,6 +345,10 @@ const UI = {
       'Chest pain can also come from the heart or lungs. If it is new, severe or comes with breathlessness, call emergency services.',
     chestf:
       'Women in particular can have a heart attack with little chest pain and instead feel breathless, weak or very tired.',
+    belly: 'Sudden or severe belly pain is an emergency.',
+    bellyU:
+      'Belly pain that keeps getting worse, moves to the lower right or comes with a fever needs a doctor today: it can come from the appendix.',
+    flank: 'Severe pain in the side needs a doctor today: it can come from a kidney stone.',
     lowf: 'Severe or sudden pain low in the belly, or pain with fainting, pain in the tip of the shoulder or heavy bleeding from the vagina, is an emergency. If you are or could be pregnant, get any pain here checked today.',
     lowm: 'Sudden, severe pain in a testicle, or testicle pain that lasts over an hour or comes with sickness or belly pain, is an emergency.',
     body: 'Body shown',
@@ -700,6 +704,10 @@ const UI = {
       'Brustschmerz kann auch von Herz oder Lunge kommen. Ist er neu, stark oder mit Atemnot verbunden, den Notruf wählen.',
     chestf:
       'Besonders bei Frauen kann ein Herzinfarkt mit wenig Brustschmerz verlaufen und sich eher durch Atemnot, Schwäche oder starke Müdigkeit zeigen.',
+    belly: 'Plötzlicher oder starker Bauchschmerz ist ein Notfall.',
+    bellyU:
+      'Bauchschmerz, der immer stärker wird, in den rechten Unterbauch wandert oder mit Fieber auftritt, muss noch heute untersucht werden: Er kann vom Blinddarm kommen.',
+    flank: 'Starker Schmerz in der Seite muss noch heute untersucht werden: Er kann von einem Nierenstein kommen.',
     lowf: 'Starker oder plötzlicher Unterbauchschmerz oder Schmerz mit Ohnmacht, Schmerz an der Schulterspitze oder starker Blutung aus der Scheide ist ein Notfall. Bei bestehender oder möglicher Schwangerschaft jeden Schmerz hier noch heute untersuchen lassen.',
     lowm: 'Plötzlicher, starker Hodenschmerz oder Hodenschmerz, der über eine Stunde anhält oder mit Übelkeit oder Bauchschmerz auftritt, ist ein Notfall.',
     body: 'Gezeigter Körper',

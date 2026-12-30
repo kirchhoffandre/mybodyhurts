@@ -3,8 +3,9 @@ import { bare, isBursa, isCa, isCaps, isFasc, isMark, isNerve, isTen, isVess } f
 import { MARK } from './marks.js';
 import { V } from '../geometry/math.js';
 import { fits } from '../geometry/figure.js';
+import { region } from '../geometry/regions.js';
 import { CARTL, TEND } from './tendons.js';
-import { BASIC, INJ, inArm } from './conditions.js';
+import { BASIC, FELT, INJ, inArm } from './conditions.js';
 
 export const tissue = (id, layer) =>
   isNerve(id)
@@ -55,6 +56,12 @@ export function common(p) {
         d * (own ? 0.5 : by ? 0.75 : 1) * (e.rare ? 1.6 : 1) + (id === 'breastlump' && state.sex === 'm' ? 2 : 0),
       ]); // rare in men: last
   }
+  if (p.layer === 'skin' || p.layer === 'muscle')
+    for (const id of FELT[region(...q)[0]] ?? []) {
+      const n = near.find((a) => a[0] === id);
+      if (n) n[1] = Math.min(n[1], 0.7);
+      else near.push([id, 0.7]);
+    }
   near.sort((a, b) => a[1] - b[1]);
   const ids = [...near.map((a) => a[0]), ...BASIC[tissue(p.id, p.layer)]];
   return { all: ids, i: ids.filter((id) => INJ[id].k === 'i'), c: ids.filter((id) => INJ[id].k === 'c') };
