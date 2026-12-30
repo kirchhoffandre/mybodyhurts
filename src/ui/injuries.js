@@ -95,16 +95,20 @@ export function alarm(id, text) {
   b.textContent = text.slice(0, i);
   $(id).replaceChildren(b, text.slice(i));
 }
-/** Pain in the chest or low in the belly can be an emergency: said at the top, whatever else is filled in. */
+/** Emergency notes by area. Pain in the chest or the belly can be an emergency: said at the top, whatever else is filled in. */
+const notes = (R, sex) => {
+  const f = sex === 'f';
+  if (['rChest', 'rBreast', 'rStern', 'rSideT'].includes(R)) return f ? ['chest', 'chestf'] : ['chest'];
+  if (R === 'rEpi') return f ? ['chest', 'chestf', 'belly'] : ['chest', 'belly'];
+  if (R === 'rUmb') return ['belly', 'bellyU'];
+  if (R === 'rFlank') return ['belly', 'bellyU', 'flank'];
+  if (R === 'rHypo') return f ? ['lowf', 'bellyU'] : ['belly', 'bellyU', 'lowm'];
+  return ['rGroin', 'rUro'].includes(R) ? ['low' + sex] : [];
+};
 export function warnUI() {
-  const R = region(...state.sel.p)[0],
-    k = ['rChest', 'rBreast', 'rStern', 'rEpi', 'rSideT'].includes(R)
-      ? 'chest'
-      : ['rHypo', 'rGroin', 'rUro'].includes(R)
-        ? 'low' + state.sex
-        : '';
-  $('chest').hidden = !k;
-  if (k) alarm('chest', ui(k) + (k === 'chest' && state.sex === 'f' ? ' ' + ui('chestf') : ''));
+  const L = notes(region(...state.sel.p)[0], state.sex);
+  $('chest').hidden = !L.length;
+  if (L.length) alarm('chest', L.map((k) => ui(k)).join(' '));
 }
 export function injUI() {
   if (!state.sel) return;
