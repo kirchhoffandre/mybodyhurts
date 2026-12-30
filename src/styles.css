@@ -135,8 +135,8 @@ h2 {
   display: flex;
   gap: 8px;
 }
-#who .short {
-  display: none;
+#who > span > span:first-child::after {
+  content: ', ';
 }
 .menu {
   position: relative;
@@ -514,12 +514,21 @@ input[type='range'] {
 .more {
   border-style: dashed !important;
 }
-#general summary,
-#history summary,
+#extra summary,
 #data summary {
   font-weight: 600;
   cursor: pointer;
   min-height: 26px;
+}
+#general,
+#history {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+#general > summary,
+#history > summary {
+  font-size: 0.875rem;
 }
 #general input,
 #history input {
@@ -1294,10 +1303,29 @@ dialog textarea {
     padding: 6px 8px;
   }
 }
-/* Phones: title and buttons share one line, also with a wide font. */
+/* Narrow: title and buttons stay side by side; their words take two lines instead. */
+@media (max-width: 600px) {
+  .menu > summary {
+    display: flex;
+    align-items: center;
+    line-height: 1.2;
+  }
+  #who > span > span {
+    display: block;
+  }
+  #who > span > span:first-child::after {
+    content: none;
+  }
+}
 @media (max-width: 430px) {
   h1 {
+    width: min-content;
     font-size: 1rem;
+  }
+  .menu > summary.main {
+    width: min-content;
+    height: 100%;
+    white-space: normal;
   }
   .acts {
     gap: 4px;
@@ -1309,16 +1337,6 @@ dialog textarea {
   .menu > summary::after {
     margin-left: 5px;
   }
-  #who .long {
-    display: none;
-  }
-  #who .short {
-    display: inline;
-  }
-  #who .short::before {
-    content: '·';
-    margin: 0 3px;
-  }
   .menu {
     position: static;
   }
@@ -1329,16 +1347,10 @@ dialog textarea {
     max-width: 268px; /* leaves some of the body free to tap, which closes the menu */
   }
 }
-@media (max-width: 374px) {
-  /* no room for both: the language is what a new visitor looks for */
-  #who .sx,
-  #who .short::before {
-    display: none;
-  }
-}
 @media (max-width: 360px) {
   .menu > summary {
     padding: 6px 5px;
+    font-size: 0.75rem;
   }
   .menu > summary::after {
     margin-left: 3px;
@@ -1445,8 +1457,7 @@ dialog textarea {
   #fine summary {
     padding-block: 12px;
   }
-  #general summary,
-  #history summary,
+  #extra summary,
   #data summary,
   #today summary {
     margin-block: -12px;

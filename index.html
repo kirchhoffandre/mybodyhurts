@@ -20,7 +20,7 @@ addEventListener('error',e=>{if(e.target.tagName!=='SCRIPT')return;document.getE
 </head>
 <body>
 <header>
- <h1 data-t="title">Body pain map</h1>
+ <h1 data-t="titleh">Body pain map</h1>
  <div class="acts">
   <details class="menu"><summary id="who"></summary><div class="drop">
    <div class="f" data-t="body">Body shown</div><div class="seg" id="sex" role="group" aria-label="Body shown"><button type="button" data-s="m" data-t="m">Male</button><button type="button" data-s="f" data-t="f">Female</button></div>
@@ -92,15 +92,16 @@ addEventListener('error',e=>{if(e.target.tagName!=='SCRIPT')return;document.getE
  <section id="spots"><div class="top"><h2 id="logt"></h2><button id="clear" class="danger" data-t="clear">Clear all spots</button></div>
   <ol id="log"></ol></section>
  <section id="finder"><label class="f" for="find" data-t="find" style="margin-top:0">Find a body part or an injury</label><input type="search" id="find" autocomplete="off"><div id="found"></div><button type="button" id="all" data-t="all" aria-expanded="false">Browse the full list</button><div id="list" hidden></div></section>
- <section><details id="general"><summary id="genh"></summary><p class="tip" data-t="gentip">These affect the whole body, so they are not tied to a spot. Choose only what you already know about. They appear at the top of the report.</p>
-  <div id="genset"></div><div id="genlist"></div><label class="f" for="genown" data-t="genown">Something else</label><div class="ownrow"><input type="text" id="genown" maxlength="120" autocomplete="off"><button type="button" id="genadd" data-t="add">Add</button></div></details></section>
- <section><details id="history"><summary id="histh"></summary><p class="tip" data-t="histtip">Add what you know. It is saved in this browser only and appears at the top of the report.</p>
+ <section id="sugsec" hidden><h2 data-t="sugh">Something missing or wrong?</h2><p class="tip" data-t="sugtip"></p><div class="row"><button type="button" id="suggo" data-t="suggo">Make a suggestion</button></div></section>
+ <section id="instsec" hidden><h2 data-t="inst">Put it on your home screen</h2><p class="tip" data-t="insttip"></p><p class="tip" id="instios" data-t="instios" hidden></p><div class="row"><button type="button" class="main" id="instgo" data-t="instgo" hidden>Install</button></div></section>
+ <section><details id="extra"><summary id="extrah"></summary><p class="tip" data-t="extratip"></p>
+ <details id="general"><summary id="genh"></summary><p class="tip" data-t="gentip">These affect the whole body, so they are not tied to a spot. Choose only what you already know about. They appear at the top of the report.</p>
+  <div id="genset"></div><div id="genlist"></div><label class="f" for="genown" data-t="genown">Something else</label><div class="ownrow"><input type="text" id="genown" maxlength="120" autocomplete="off"><button type="button" id="genadd" data-t="add">Add</button></div></details>
+ <details id="history"><summary id="histh"></summary><p class="tip" data-t="histtip">Add what you know. It is saved in this browser only and appears at the top of the report.</p>
   <div role="group" aria-labelledby="h_med"><h3 id="h_med" data-t="med">Medicines</h3><div id="l_med"></div><label class="f" for="a_med" data-t="meda">Name of the medicine</label><div class="ownrow"><input type="text" id="a_med" maxlength="120" autocomplete="off"></div><label class="f" for="b_med" data-t="medb">Dose and how often (optional)</label><div class="ownrow"><input type="text" id="b_med" maxlength="120" autocomplete="off"><button type="button" id="add_med" data-t="add">Add</button></div></div>
   <div role="group" aria-labelledby="h_alg"><h3 id="h_alg" data-t="alg">Allergies</h3><div id="l_alg"></div><label class="f" for="a_alg" data-t="alga">What you are allergic to</label><div class="ownrow"><input type="text" id="a_alg" maxlength="120" autocomplete="off"></div><label class="f" for="b_alg" data-t="algb">What happens (optional)</label><div class="ownrow"><input type="text" id="b_alg" maxlength="120" autocomplete="off"><button type="button" id="add_alg" data-t="add">Add</button></div></div>
   <div role="group" aria-labelledby="h_ops"><h3 id="h_ops" data-t="ops">Past operations</h3><div id="l_ops"></div><label class="f" for="a_ops" data-t="opsa">Which operation</label><div class="ownrow"><input type="text" id="a_ops" maxlength="120" autocomplete="off"></div><label class="f" for="b_ops" data-t="opsb">Year (optional)</label><div class="ownrow"><input type="text" id="b_ops" maxlength="120" autocomplete="off"><button type="button" id="add_ops" data-t="add">Add</button></div></div>
-</details></section>
- <section id="sugsec" hidden><h2 data-t="sugh">Something missing or wrong?</h2><p class="tip" data-t="sugtip"></p><div class="row"><button type="button" id="suggo" data-t="suggo">Make a suggestion</button></div></section>
- <section id="instsec" hidden><h2 data-t="inst">Put it on your home screen</h2><p class="tip" data-t="insttip"></p><p class="tip" id="instios" data-t="instios" hidden></p><div class="row"><button type="button" class="main" id="instgo" data-t="instgo" hidden>Install</button></div></section>
+</details></details></section>
  <section style="border:0" id="data"><details><summary data-t="data">Your data</summary><p class="tip" data-t="datatip"></p><p class="tip" id="bakon"></p><div class="row"><button type="button" id="bsave" data-t="bsave">Save my data</button><button type="button" id="bload" data-t="bload">Load my data</button></div><div class="row"><button type="button" id="wipe" class="danger" data-t="wipe">Delete everything</button></div><input type="file" id="bfile" accept=".json,application/json" hidden></details></section>
 </aside>
 <dialog id="dclear" aria-labelledby="dc1"><h2 id="dc1" data-t="clearq">Clear all spots?</h2><p data-t="clearw">This removes every marked spot and its notes from this browser. General conditions, medicines, allergies and operations stay.</p><div class="row"><button id="clearno" data-t="cancel">Keep spots</button><button id="clearyes" class="danger" data-t="clear">Clear all spots</button></div></dialog>

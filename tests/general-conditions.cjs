@@ -10,6 +10,7 @@ const ok = (c, m, x = '') => {
     w = (t) => p.waitForTimeout(t),
     ready = () => p.waitForSelector('#load', { state: 'hidden' });
   await p.click('[data-l=en]');
+  ok(!(await p.isVisible('#genh')), 'folded away at first');
   await p.click('#genh');
   ok((await p.locator('#genlist .chips button').count()) === 29, '29 choices');
   await p.locator('#genlist button', { hasText: 'Rheumatoid arthritis' }).click();
@@ -20,8 +21,10 @@ const ok = (c, m, x = '') => {
   await p.fill('#genown', '<I>my own</i> illness');
   await p.click('#genadd');
   ok((await S()).gen.length === 2, 'own words added once');
+  await p.evaluate(() => (document.querySelector('#extra').open = false));
   await p.fill('#find', 'fibro');
   await p.locator('#found button', { hasText: 'General conditions' }).click();
+  ok(await p.isVisible('#genset'), 'search opens the section');
   let g = (await S()).gen;
   ok(
     g.length === 3 && g[0].by === 'dx' && g[2].id === 'fibro' && g[2].by === 'sus',
@@ -61,6 +64,7 @@ const ok = (c, m, x = '') => {
   await p.reload();
   await ready();
   ok(/\(3\)/.test(await p.textContent('#genh')), 'survives reload');
+  ok(/optional.*\(3\)/.test(await p.textContent('#extrah')), 'the closed section says how much is in it');
   await p.click('[data-l=de]');
   ok(/Allgemeine/.test(await p.textContent('#genh')), 'German');
   await p.evaluate(() => {

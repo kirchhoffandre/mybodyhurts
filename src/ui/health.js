@@ -47,8 +47,15 @@ export function flush() {
   $('genadd').onclick();
   HK.forEach(addHist);
 }
+const histCount = () => HK.reduce((s, k) => s + state.hist[k].items.length, 0);
+/** The closed section says how much is in it, so that nothing written there is forgotten. */
+function extraUI() {
+  const n = state.gen.length + histCount();
+  $('extrah').textContent = ui('extra') + (n ? ` (${n})` : '');
+}
 export function histUI() {
-  const n = HK.reduce((s, k) => s + state.hist[k].items.length, 0);
+  const n = histCount();
+  extraUI();
   $('histh').textContent = ui('hist') + (n ? ` (${n})` : '');
   for (const k of HK) {
     const I = state.hist[k].items;
@@ -97,6 +104,7 @@ export function addGen(v) {
   else setGen([...state.gen, { by: 'sus', ...v }]);
 }
 export function genUI() {
+  extraUI();
   $('genh').textContent = ui('gen') + (state.gen.length ? ` (${state.gen.length})` : '');
   $('genset').replaceChildren(
     ...state.gen.map((j, i) => {

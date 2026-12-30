@@ -71,6 +71,18 @@ const ok = (c, m, x = '') => {
     return r.top + ((1 - v.y) / 2) * r.height;
   });
   ok(feet < d.t, 'feet above the bar', feet + ' ' + d.t);
+  const who = await p.locator('#who').innerText();
+  ok(
+    de ? /Körper: Mann\s+Sprache: Deutsch/.test(who) : /Body: Male\s+Language: English/.test(who),
+    'top bar names body and language',
+    who,
+  );
+  const bar = await Promise.all(['h1', '#who', '.menu > .main'].map(box));
+  ok(
+    bar[0].r <= bar[1].l && bar[1].r <= bar[2].l && bar[2].r <= w && bar[2].b - bar[0].t < 60,
+    'top bar on one line',
+    JSON.stringify(bar),
+  );
   // a tap beside an open menu only closes it
   await p.locator('#who').tap();
   ok(await p.isVisible('#sex'), 'menu opens');
