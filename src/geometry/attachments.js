@@ -479,7 +479,7 @@ function series() {
         'tsHood',
         'Aponeurosis dorsalis digitorum manus',
         'Extensor hoods of the fingers',
-        'Streckaponeurosen der Finger',
+        'Dorsalaponeurosen der Finger',
         '8 5',
         0.9,
         FING.map((f) =>
