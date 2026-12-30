@@ -60,7 +60,7 @@ const ok = (c, m, x = '') => {
     c = await box('#cams'),
     l = await box('#layers');
   ok(
-    d.l >= 0 && d.r <= w && c.r <= w && c.b <= d.t + 4 && l.b <= c.t + 4,
+    d.l >= 0 && d.r <= w && c.r <= w && c.b <= d.t + 4 && (l.b <= c.t + 4 || l.r <= c.l),
     'bar, view buttons and layers do not overlap',
   );
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');

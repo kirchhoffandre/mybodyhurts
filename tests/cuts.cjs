@@ -20,7 +20,7 @@ const sx = process.argv[2] || 'm',
   await p.tap('[data-l=en]');
   await p.tap(`[data-s=${sx}]`);
   await p.waitForTimeout(400);
-  const open = () => p.locator('#layers summary').tap(),
+  const open = () => p.locator('#layers > summary').tap(),
     btn = async (x) => {
       await p.locator(`[data-x=${x}]`).scrollIntoViewIfNeeded();
       await p.tap(`[data-x=${x}]`);

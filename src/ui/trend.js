@@ -1,6 +1,6 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { ui } from '../data/texts.js';
-import { label, names } from '../data/names.js';
+import { LI, label, names } from '../data/names.js';
 import { clamp } from '../geometry/math.js';
 import { $ } from '../scene/view.js';
 import { record, sameDay } from '../pins/clean.js';
@@ -202,7 +202,7 @@ export function todayUI() {
       r.value = state.tod[p.key] ?? p.v ?? 5;
       r.id = 'day_' + i;
       l.htmlFor = r.id;
-      l.textContent = `${i + 1}. ${state.lang === 'all' ? names(p.id, p.side)[1] : label(p.id, p.side)}`;
+      l.textContent = `${i + 1}. ${nameLang() === 'all' ? names(p.id, p.side)[LI[state.lang]] : label(p.id, p.side)}`;
       r.oninput = () => {
         state.tod[p.key] = +r.value;
         put();

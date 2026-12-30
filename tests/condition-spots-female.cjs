@@ -21,7 +21,7 @@ const fs = require('fs'),
               o.unseen.push(id);
               continue;
             }
-            document.querySelector('#toast button').onclick();
+            document.querySelector('#markit').onclick();
             const q = s.pins[s.pins.length - 1];
             if (q.inj?.id !== id) o.lost.push(id + '!');
             const C = s.common(q);

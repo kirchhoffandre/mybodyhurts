@@ -1,4 +1,4 @@
-import { state } from '../state.ts';
+import { nameLang, state } from '../state.ts';
 import { DICT } from './terms.js';
 
 /* Muscle chains: a way of thinking used in training and therapy, not structures of the anatomical nomenclature.
@@ -48,4 +48,4 @@ fron|0|Not supported: none of the links was found in dissection studies (7 studi
 }
 for (const t of Object.values(TRAILS)) t.has = new Map(t.st.flatMap((q) => q.m).map((m) => [m.id, m.x]));
 export const trailName = (id) =>
-  state.lang === 'all' ? `${TRAILS[id].en} / ${TRAILS[id].de}` : TRAILS[id][state.lang === 'de' ? 'de' : 'en'];
+  nameLang() === 'all' ? `${TRAILS[id].en} / ${TRAILS[id].de}` : TRAILS[id][state.lang === 'de' ? 'de' : 'en'];

@@ -54,14 +54,15 @@ const sx = process.argv[2] || 'm';
       if (!T && !s.hasTen(m)) continue;
       const id = s.tenName(m.userData.id),
         n = s.show(m, null, true),
-        t = document.querySelector('#toast');
+        t = document.querySelector('#shown');
       if (t.hidden || !t.firstElementChild.textContent.includes(s.label(id)) || n < 1) {
         o.push(id + ' not offered ' + n);
         continue;
       }
       const k = s.pins.length;
-      t.lastElementChild.onclick();
+      document.querySelector('#markit').onclick();
       const q = s.pins[k];
+      document.querySelector('#save').click();
       if (q?.id !== id) o.push(id + ' marked as ' + q?.id);
     }
     const n = s.pins.length;
@@ -111,7 +112,7 @@ const sx = process.argv[2] || 'm';
   await p.locator('#found button', { hasText: /^Biceps tendon \(left/ }).tap();
   await p.waitForTimeout(900);
   ok(await p.evaluate(() => __s().tendV), 'opens the tendon view');
-  await p.tap('#toast button');
+  await p.tap('#markit');
   await p.screenshot({ path: `w2${sx}_biceps.png` });
   await p.waitForTimeout(300);
   d = await st();

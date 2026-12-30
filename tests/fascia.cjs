@@ -53,7 +53,7 @@ const sx = process.argv[2] || 'm';
     for (const id of s.FASC)
       for (const sd of ['l', 'r']) {
         const n = s.show(s.structs.find((m) => m.userData.id === id && m.userData.side === sd));
-        const t = document.querySelector('#toast');
+        const t = document.querySelector('#shownt');
         o.push([id + sd, n, !!s.solo, t.textContent.slice(0, 40)]);
       }
     return o;
@@ -127,7 +127,7 @@ const sx = process.argv[2] || 'm';
     p.evaluate((id) => {
       const s = __s();
       s.show(s.structs.find((m) => m.userData.id === id && m.userData.side !== 'r'));
-      document.querySelector('#toast').lastElementChild.onclick();
+      document.querySelector('#markit').onclick();
       document.querySelector('#about').open = true;
       document.querySelector('#links').open = true;
       document.querySelector('#injlist .more')?.click();

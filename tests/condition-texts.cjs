@@ -25,10 +25,8 @@ const ok = (c, m, x = '') => {
     }),
     'every entry says what usually helps, in both languages',
   );
-  for (const l of ['en', 'de', 'all', 'la']) {
-    const q = p.locator(`[data-l=${l}]`);
-    if (!(await q.count())) continue;
-    await q.evaluate((e) => e.click());
+  for (const l of ['l=en', 'l=de', 'n=all', 'n=la']) {
+    await p.locator(`[data-${l}]`).evaluate((e) => e.click());
     const x = await p.evaluate(() => {
       const s = __s();
       return Object.keys(s.INFO).filter((k) => {
@@ -42,7 +40,7 @@ const ok = (c, m, x = '') => {
   await p.fill('#find', 'Anterior cruciate');
   await p.locator('#found button').first().click();
   await w(1200);
-  await p.locator('#toast button').click();
+  await p.locator('#markit').click();
   await w(400);
   ok(await p.locator('#injlist .sug').first().isVisible(), 'suggestions visible right away');
   ok(
@@ -74,7 +72,7 @@ const ok = (c, m, x = '') => {
   await p.fill('#find', 'calf strain');
   await p.locator('#found button').first().click();
   await w(1200);
-  await p.locator('#toast button').click();
+  await p.locator('#markit').click();
   await w(500);
   await p.click('[data-l=de]');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll on phone');

@@ -42,7 +42,7 @@ const ok = (c, m, x = '') => {
   await p.mouse.click(480, 240);
   await w(200);
   ok((await n()) === 1 && (await p.locator('#entry').isVisible()), 'clicking a pin selects it');
-  ok((await p.locator('#save').innerText()) === 'Update', 'button reads Update');
+  ok((await p.locator('#save').innerText()) === 'Save', 'button reads Save');
   await p.locator('#int').fill('3');
   await p.mouse.click(425, 520);
   await w(200);
@@ -62,8 +62,8 @@ const ok = (c, m, x = '') => {
   await p.click('#log li:nth-child(1)');
   await w(1300);
   await p.screenshot({ path: process.cwd() + '/u1.png' });
-  for (const l of ['la', 'de', 'all']) {
-    await p.click(`[data-l=${l}]`);
+  for (const l of ['n=la', 'l=de', 'n=all']) {
+    await p.click(`[data-${l}]`);
     console.log(
       '    ',
       l,
@@ -76,7 +76,11 @@ const ok = (c, m, x = '') => {
   await p.reload();
   await p.waitForSelector('#load', { state: 'hidden', timeout: 60000 });
   ok((await n()) === 3, 'pins survive a reload');
-  ok((await p.locator('[data-l=all]').getAttribute('aria-pressed')) === 'true', 'language survives');
+  ok(
+    (await p.locator('[data-n=all]').getAttribute('aria-pressed')) === 'true' &&
+      (await p.locator('[data-l=de]').getAttribute('aria-pressed')) === 'true',
+    'language and names survive',
+  );
   await p.click('[data-l=de]');
   await p.click('#txt');
   await p.click('#copy');

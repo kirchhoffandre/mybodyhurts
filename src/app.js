@@ -41,7 +41,7 @@ import { HOME, applyOpacity } from './scene/layers.js';
 import { build, fit } from './scene/build.js';
 import { dress, sexUI } from './scene/figure.js';
 import './scene/cut.js';
-import { CAMS, stepMove } from './scene/camera.js';
+import { CAMS, stepMove, zoomUI } from './scene/camera.js';
 import './pins/clean.js';
 import { restore } from './pins/store.js';
 import './pins/spread.js';
@@ -75,6 +75,7 @@ function loop_(now) {
   }
   if (state.dirty) {
     state.dirty = false;
+    zoomUI();
     draw();
   }
 }

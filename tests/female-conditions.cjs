@@ -37,9 +37,9 @@ const ok = (c, m, x = '') => {
     if (!phone) {
       await p.click('[data-p=pSkin]');
     } else {
-      await p.click('#layers summary');
+      await p.click('#layers > summary');
       await p.click('[data-p=pSkin]');
-      await p.click('#layers summary');
+      await p.click('#layers > summary');
     }
     await w(300);
   };
@@ -165,7 +165,7 @@ const ok = (c, m, x = '') => {
   await p.fill('#find', 'period pain');
   await p.locator('#found button').first().click();
   await w(1000);
-  await p.locator('#toast button').click();
+  await p.locator('#markit').click();
   await p.screenshot({ path: D + 'f_show' + (phone ? '_ph' : '') + '.png' });
   await w(400);
   ok((await p.textContent('#injname')) === 'Period pain', 'mark from search');
