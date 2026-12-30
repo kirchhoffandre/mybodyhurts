@@ -41,6 +41,7 @@ exports.open = async ({ first = false, ...options } = {}, inside = '') => {
         // the tests mean the names as well when they choose a language
         if (/^\[data-l=(en|de)\]$/.test(q)) document.querySelector('[data-n=own]').click();
         let e = document.querySelector(q);
+        if (e?.closest('#general, #history')) document.querySelector('#extra').open = true;
         if (e?.tagName === 'SUMMARY') return false;
         const d = e?.closest('.menu, #layers, #data details');
         if (d) d.open = true;

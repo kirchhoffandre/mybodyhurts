@@ -112,7 +112,7 @@ export function findUI() {
       b.onclick = () => {
         $('find').value = '';
         box.replaceChildren();
-        $('general').open = true;
+        $('extra').open = $('general').open = true;
         if (!state.gen.some((g) => g.id === id)) addGen({ id });
         $('general').scrollIntoView({ block: 'start' });
       };

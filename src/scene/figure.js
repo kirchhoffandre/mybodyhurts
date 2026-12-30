@@ -75,15 +75,15 @@ export function setSex(v) {
 }
 export const sexUI = () => {
   for (const b of $('sex').children) b.setAttribute('aria-pressed', b.dataset.s === state.sex);
-  const n = document.createElement('span'),
-    l = document.createElement('span'),
-    c = document.createElement('span'); // the short form on phones, where the bar is narrow
-  n.className = 'sx';
-  n.textContent = ui(state.sex);
-  l.className = 'long';
-  l.textContent = `, ${ui('l_' + state.lang)}`;
-  c.className = 'short';
-  c.textContent = state.lang.toUpperCase();
-  $('who').replaceChildren(n, l, c);
-  $('who').setAttribute('aria-label', ui(state.sex) + l.textContent);
+  const parts = [`${ui('bodys')}: ${ui(state.sex)}`, `${ui('names')}: ${ui('l_' + state.lang)}`],
+    box = document.createElement('span');
+  box.append(
+    ...parts.map((t) => {
+      const s = document.createElement('span'); // two lines on phones, where the bar is narrow
+      s.textContent = t;
+      return s;
+    }),
+  );
+  $('who').replaceChildren(box);
+  $('who').setAttribute('aria-label', parts.join(', '));
 };
