@@ -8,7 +8,7 @@ Zyg|Arcus zygomaticus|Cheekbone arch|Jochbogen|os_zygomaticum|9|62 1672 27|masse
 JawAng|Angulus mandibulae|Angle of the jaw|Kieferwinkel|mandibula|9|52 1611 8||masseter medPterygoid|lgStylomand
 JawHead|Caput mandibulae|Head of the lower jaw (jaw joint)|Kiefergelenkköpfchen|mandibula|6|55 1665 2||latPterygoid|lgTMJ tmjDisc
 Coron|Processus coronoideus mandibulae|Front prong of the lower jaw (coronoid process)|Muskelfortsatz des Unterkiefers|mandibula|7|47 1662 25||temporalis|
-Chin|Protuberantia mentalis|Tip of the chin|Kinnvorsprung|mandibula|9|0 1597 76|mentalis||
+Chin|Protuberantia mentalis|Tip of the chin|Kinnvorsprung|mandibula|9|0 1597 76|||
 Dens|Dens axis|Tooth of the 2nd neck vertebra (dens)|Zahn des 2. Halswirbels (Dens)|C2|6|v:C1 0 4 10|||lgAlar lgApicis lgTransAtl
 C7|Processus spinosus vertebrae prominentis (C7)|Tip of the 7th neck vertebra (bump at the base of the neck)|Dornfortsatz des 7. Halswirbels (Vertebra prominens)|C7|7|v:C7 0 -7 -46|trapezius rhomboidMin serrPostSup splenius||lgNuchae lgSupraspin
 Promont|Promontorium ossis sacri|Upper front edge of the sacrum (promontory)|Vorderkante des Kreuzbeins (Promontorium)|sacrum|10|0 988 -24|||lgLongAnt
@@ -50,7 +50,7 @@ AIIS|Spina iliaca anterior inferior|Front lower hip spine (AIIS)|Vorderer untere
 PSIS|Spina iliaca posterior superior|Back upper hip spine (PSIS, dimple of the lower back)|Hinterer oberer Darmbeinstachel (SIPS)|coxae|9|45 1004 -88|multifidus||lgSIpost lgSacrotub
 IliacF|Fossa iliaca|Inner hollow of the hip bone|Darmbeingrube|coxae|16|106 1016 -10|iliacus||
 Ischium|Tuber ischiadicum|Sit bone (ischial tuberosity)|Sitzbeinhöcker|coxae|13|66 860 -42|bicepsFem semitend semimemb addMag quadFem gemInf||lgSacrotub buIsch
-PubTub|Tuberculum pubicum|Bump of the pubic bone|Schambeinhöcker|coxae|8|18 915 54||psoasMin|lgInguinal
+PubTub|Tuberculum pubicum|Bump of the pubic bone|Schambeinhöcker|coxae|8|18 915 54|||lgInguinal
 PubRam|Ramus inferior ossis pubis|Lower branch of the pubic bone|Unterer Schambeinast|coxae|10|34 878 8|gracilis addBrev addMag ischiocav obtExt||
 TrochMaj|Trochanter major|Outer hip bump (greater trochanter)|Großer Rollhügel|femur|13|157 915 -10|vastusLat|gluteMed gluteMin piriformis obtInt gemSup gemInf|buTroch lgIliofem
 TrochMin|Trochanter minor|Inner bump of the upper thigh bone (lesser trochanter)|Kleiner Rollhügel|femur|8|111 866 -24||iliopsoas psoas iliacus|

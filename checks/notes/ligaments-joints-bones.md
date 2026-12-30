@@ -2,14 +2,18 @@
 
 ## For the owner to decide
 
-- `lgSupraspin`: the app lets it run from the 7th neck vertebra to the 5th lumbar vertebra. [Kenhub](https://www.kenhub.com/en/library/anatomy/supraspinous-ligament) lets it end at the 3rd or 4th lumbar vertebra, [Kenhub, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule) at the sacrum. Not changed.
-- `lmPubTub` (bump of the pubic bone): the app says the small psoas muscle ends here. [Kenhub](https://www.kenhub.com/en/library/anatomy/psoas-minor-muscle) puts its end a little further out, at the ridge of the pubic bone. The entry would have to be removed. Not changed.
-- `lmChin` (tip of the chin): the app says the chin muscle starts here. [Kenhub](https://www.kenhub.com/en/library/anatomy/mentalis-muscle) lets it start in a small hollow just above, below the front teeth. The entry would have to be removed or the point moved. Not changed.
-- Chest vertebrae: in the model the rear tips in the middle of the back look cut off flat, close to the skin. Should this be changed?
+Nothing at the moment.
+
+## Decided by the owner
+
+- `lgSupraspin`: the app lets it run from the 7th neck vertebra to the 5th lumbar vertebra. [Kenhub](https://www.kenhub.com/en/library/anatomy/supraspinous-ligament) lets it end at the 3rd or 4th lumbar vertebra, [Kenhub, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule) at the sacrum. Decided: leave it as it is.
+- `lmPubTub` (bump of the pubic bone): the app said the small psoas muscle ends here. [Kenhub](https://www.kenhub.com/en/library/anatomy/psoas-minor-muscle) puts its end a little further out, at the ridge of the pubic bone. Decided and done: the entry was removed.
+- `lmChin` (tip of the chin): the app said the chin muscle starts here. [Kenhub](https://www.kenhub.com/en/library/anatomy/mentalis-muscle) lets it start in a small hollow just above, below the front teeth. Decided and done: the entry was removed.
+- Chest vertebrae: in the model the rear tips in the middle of the back looked cut off flat, close to the skin. Decided and done: the tips are now whole and lie just under the skin, also at the upper lumbar vertebrae.
 
 ## Could not be checked yet
 
-Nothing. Two bone points stay unticked because they are questions above: `lmPubTub` and `lmChin`.
+Nothing.
 
 ## Checked
 
@@ -18,7 +22,7 @@ Ligaments: all were compared with the bones in pictures from the front or back a
 - `lgLongAnt`: correct. Simplified: in the model it starts at the 2nd neck vertebra and stops at the 5th lumbar vertebra. Sources, Kenhub: [intervertebral joints](https://www.kenhub.com/en/library/anatomy/intervertebral-joints), [the vertebral column spine](https://www.kenhub.com/en/library/anatomy/the-vertebral-column-spine), [wirbelsaule, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule)
 - `lgLongPost`: correct. Sources, Kenhub: [intervertebral joints](https://www.kenhub.com/en/library/anatomy/intervertebral-joints), [the vertebral column spine](https://www.kenhub.com/en/library/anatomy/the-vertebral-column-spine), [wirbelsaule, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule)
 - `lgFlava`: correct. Sources, Kenhub: [intervertebral joints](https://www.kenhub.com/en/library/anatomy/intervertebral-joints), [the vertebral column spine](https://www.kenhub.com/en/library/anatomy/the-vertebral-column-spine), [wirbelsaule, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule)
-- `lgSupraspin`: parts and position correct; its lower end is a question above. Sources, Kenhub: [supraspinous ligament](https://www.kenhub.com/en/library/anatomy/supraspinous-ligament), [wirbelsaule, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule)
+- `lgSupraspin`: parts and position correct; sources differ on its lower end, see "Decided by the owner". Sources, Kenhub: [supraspinous ligament](https://www.kenhub.com/en/library/anatomy/supraspinous-ligament), [wirbelsaule, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule)
 - `lgInterspin`: correct. Sources, Kenhub: [interspinous ligament](https://www.kenhub.com/en/library/anatomy/interspinous-ligament), [wirbelsaule, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule)
 - `lgIntertrans`: correct. Sources, Kenhub: [intervertebral joints](https://www.kenhub.com/en/library/anatomy/intervertebral-joints), [the vertebral column spine](https://www.kenhub.com/en/library/anatomy/the-vertebral-column-spine), [wirbelsaule, German](https://www.kenhub.com/de/library/anatomie/wirbelsaule)
 - `lgCostotrans`: correct. Sources, Kenhub: [costovertebral joints](https://www.kenhub.com/en/library/anatomy/costovertebral-joints), [brustwirbelsaule bws, German](https://www.kenhub.com/de/library/anatomie/brustwirbelsaule-bws)
@@ -240,7 +244,7 @@ The wrist and foot bones are drawn as simple rounded shapes. Group names such as
 - `sesH`: correct. Sources, Kenhub: [metacarpophalangeal mcp joints](https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints)
 - `rib1`: correct: twelve pairs. Sources, Kenhub: [the ribs](https://www.kenhub.com/en/library/anatomy/the-ribs), [rippen, German](https://www.kenhub.com/de/library/anatomie/rippen)
 - `C1`: correct. Sources, Kenhub: [cervical spine](https://www.kenhub.com/en/library/anatomy/cervical-spine), [halswirbelsaule hws, German](https://www.kenhub.com/de/library/anatomie/halswirbelsaule-hws), [atlas](https://www.kenhub.com/en/library/anatomy/atlas), [atlas c1, German](https://www.kenhub.com/de/library/anatomie/atlas-c1), [axis](https://www.kenhub.com/en/library/anatomy/axis)
-- `T1`: correct. In the middle of the back the rear tips are cut off flat at the skin, see the questions above. Sources, Kenhub: [thoracic vertebrae](https://www.kenhub.com/en/library/anatomy/thoracic-vertebrae), [brustwirbelsaule bws, German](https://www.kenhub.com/de/library/anatomie/brustwirbelsaule-bws)
+- `T1`: correct. The rear tips were cut off flat in the middle of the back; now they are whole, see "Decided by the owner". Sources, Kenhub: [thoracic vertebrae](https://www.kenhub.com/en/library/anatomy/thoracic-vertebrae), [brustwirbelsaule bws, German](https://www.kenhub.com/de/library/anatomie/brustwirbelsaule-bws)
 - `L1`: correct. Sources, Kenhub: [lumbar vertebrae](https://www.kenhub.com/en/library/anatomy/lumbar-vertebrae), [lendenwirbelsaule lws, German](https://www.kenhub.com/de/library/anatomie/lendenwirbelsaule-lws)
 
 ### Bone points
@@ -259,6 +263,8 @@ Each point was looked at on its bone from two sides. The muscles listed at a poi
 - `lmPromont`: correct. Sources, Kenhub: [pubic crest](https://www.kenhub.com/en/library/anatomy/pubic-crest), [sacroiliac joint](https://www.kenhub.com/en/library/anatomy/sacroiliac-joint)
 - `lmSacCrest`: correct. Sources, Kenhub: [sacrum](https://www.kenhub.com/en/library/anatomy/sacrum)
 - `lmJugul`: correct. Sources, Kenhub: [manubrium of sternum](https://www.kenhub.com/en/library/anatomy/manubrium-of-sternum)
+- `lmChin`: changed: the chin muscle was removed here. Sources, Kenhub: [mentalis muscle](https://www.kenhub.com/en/library/anatomy/mentalis-muscle)
+- `lmPubTub`: changed: the small psoas muscle was removed here. Sources, Kenhub: [psoas minor muscle](https://www.kenhub.com/en/library/anatomy/psoas-minor-muscle)
 - `lmLouis`: correct. Sources, Kenhub: [sternal angle](https://www.kenhub.com/en/library/anatomy/sternal-angle)
 - `lmXiph`: correct. Sources, Kenhub: [xiphoid process of steru](https://www.kenhub.com/en/library/anatomy/xiphoid-process-of-steru)
 - `lmClavSt`: correct. Sources, Kenhub: [the clavicle](https://www.kenhub.com/en/library/anatomy/the-clavicle)

@@ -1,7 +1,7 @@
 import { V, clamp } from './math.js';
 import { Shape, merge } from './shape.js';
 import { E, FING, THUMB, TOE, W, hn, hp, ht } from './body.js';
-import { F, crom, rad } from './muscles.js';
+import { F, K, crom, rad } from './muscles.js';
 
 const spinePts = [
   [1.612, -0.012],
@@ -148,6 +148,9 @@ export const B = (k, fn) => {
 const long = (s, pts, rs) => {
   for (let i = 1; i < pts.length; i++) s.cap(pts[i - 1], rs[i - 1], pts[i], rs[i], i > 1 ? 0.002 : undefined);
 };
+/** How deep the rear tips of the vertebrae lie under the skin, and how firmly they are kept there (see tuck). */
+export const SPINE_TUCK = 0.5;
+const SPINE_SKIN = 0.006;
 // [id, midline?, grid size, builder]
 export const BONES = [
   [
@@ -283,19 +286,25 @@ export const BONES = [
           return;
         }
         s.ell([0, y + hh * 0.36, z], [w, hh * 0.62, d], 0.008).ell([0, y - hh * 0.36, z], [w, hh * 0.62, d], 0.008);
-        const b = z - d - (c ? 0.006 : 0.01);
+        const b = z - d - (c ? 0.006 : 0.01),
+          sp = c ? (i === 6 ? 0.03 : 0.018) : t ? 0.024 : 0.026,
+          tipR = t ? 0.0034 : 0.0045,
+          tipY = y - (t ? 0.022 : c ? 0.006 : 0.007),
+          // The rear tip lies just under the skin; the arch stays in front of it.
+          tipZ = Math.max(b - sp, K(0, tipY)[2] + SPINE_SKIN + tipR),
+          archZ = Math.max(b - 0.01, tipZ + 0.0045);
         s.cap([w * 0.6, y, z - d * 0.7], 0.0042, [w * 0.8, y, b], 0.0048).cap(
           [w * 0.8, y, b],
           0.0042,
-          [0, y - 0.003, b - 0.01],
+          [0, y - 0.003, archZ],
           0.0042,
         );
         const tp = c ? 0.024 : t ? 0.031 - (i - 7) * 0.0009 : 0.037;
-        s.cap([w * 0.7, y, b + 0.002], 0.0042, [tp, y + (t ? 0.003 : 0), b - (t ? 0.012 : 0.001)], 0.0036);
+        const tpZ = Math.max(b - (t ? 0.012 : 0.001), K(tp, y)[2] + 0.0145);
+        s.cap([w * 0.7, y, b + 0.002], 0.0042, [tp, y + (t ? 0.003 : 0), tpZ], 0.0036);
         if (i === 1) s.cap([0, y, z + 0.001], 0.0048, [0, VERT[0].y + 0.004, VERT[0].z + 0.003], 0.0036);
-        const sp = c ? (i === 6 ? 0.03 : 0.018) : t ? 0.024 : 0.026;
-        s.cap([0, y - 0.003, b - 0.008], 0.0042, [0, y - (t ? 0.02 : c ? 0.006 : 0.007), b - sp], t ? 0.0034 : 0.0045);
-        if (!c && !t) s.cap([0, y + 0.003, b - 0.012], 0.0038, [0, y + 0.001, b - sp], 0.0038);
+        s.cap([0, y - 0.003, archZ + 0.002], 0.0042, [0, tipY, tipZ], tipR);
+        if (!c && !t) s.cap([0, y + 0.003, archZ - 0.002], 0.0038, [0, y + 0.001, tipZ], 0.0038);
       }),
   ]),
   ...VERT.slice(1).map((v, j) => {
