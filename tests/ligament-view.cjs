@@ -113,8 +113,11 @@ const fs = require('fs'),
       for (let y = 560; y < 720; y += 4)
         for (let x = r.width * 0.4; x < r.width * 0.6; x += 5) {
           n++;
-          const h = s.pick({ clientX: r.left + x, clientY: r.top + y });
-          if (!out && h && h.object.userData.layer === 'lig') out = [r.left + x, r.top + y, h.object.userData.id];
+          const at = (dx, dy) => s.pick({ clientX: r.left + x + dx, clientY: r.top + y + dy })?.object.userData,
+            u = at(0, 0);
+          // not at the edge of the ligament: the mouse may land a fraction of a pixel beside the spot
+          const inside = () => [-3, 3].every((d) => at(d, 0)?.id === u.id && at(0, d)?.id === u.id);
+          if (!out && u?.layer === 'lig' && inside()) out = [r.left + x, r.top + y, u.id];
         }
       return [out, (performance.now() - t) / n];
     });
