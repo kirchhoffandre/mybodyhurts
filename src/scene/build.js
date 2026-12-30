@@ -7,7 +7,7 @@ import { Shape, clip, grad, merge, mirror, polygonize } from '../geometry/shape.
 import { body, skinD } from '../geometry/body.js';
 import { jointy, thick } from '../geometry/figure.js';
 import { DEEP, DEEPM, MUSCLES, TEN, belly, rad, tuck } from '../geometry/muscles.js';
-import { BONES, tube } from '../geometry/skeleton.js';
+import { BONES, SPINE_TUCK, tube } from '../geometry/skeleton.js';
 import { EXTRA, course, point, reachOut } from '../geometry/attachments.js';
 import { diaphragm } from '../geometry/diaphragm.js';
 import { NERVES } from '../data/nerves.js';
@@ -168,7 +168,7 @@ export async function build() {
         g = polygonize((x, y, z) => s.d(mid ? Math.abs(x) : x, y, z), b, h);
       }
       if (id === 'cranium') g = clip(g, 0, 1, 0);
-      tuck(g, id === 'coccyx' || id === 'sacrum' ? 0.2 : 1);
+      tuck(g, id === 'coccyx' || id === 'sacrum' ? 0.2 : /^[CTL]\d+$/.test(id) ? SPINE_TUCK : 1);
       paint(g, (x, y, z) => {
         const n = 0.93 + 0.09 * wave(x * 1.7, y * 1.7, z * 1.7) + 0.03 * hash(x, y, z);
         return (cart ? [0.5, 0.63, 0.66] : [0.8, 0.715, 0.555]).map((c) => c * n);
