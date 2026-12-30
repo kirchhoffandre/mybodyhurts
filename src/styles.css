@@ -1308,7 +1308,7 @@ dialog textarea {
   .menu > summary {
     display: flex;
     align-items: center;
-    line-height: 1.2;
+    line-height: 1.15;
   }
   #who > span > span {
     display: block;
